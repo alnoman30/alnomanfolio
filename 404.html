@@ -60,14 +60,7 @@
 
       .e404__hand { margin-top: 22px; }
 
-      .e404__actions .btn, .e404__actions .btn:hover { box-shadow: none; }
-      .e404__actions .btn svg { box-shadow: none; }
-      .e404__actions .btn:hover svg { transform: none; }
       .e404__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
-      .btn--ghost { background: transparent; border: 1px solid var(--line-2); animation: none; box-shadow: none; }
-      .btn--ghost:hover { border-color: var(--accent-2); box-shadow: none; }
-      .btn--ghost svg { background: var(--ink-3); animation: none; box-shadow: none; }
-      .btn--ghost:hover svg { background: var(--accent); transform: none; }
 
       .e404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
       .e404__links a {
@@ -126,7 +119,7 @@
         <span class="nav__mark" aria-hidden="true">N</span><span class="nav__logo-text">Noman<span>.</span></span>
       </a>
       <div class="nav__right">
-        <a href="/#contact" class="btn btn--accent btn--small"><span class="btn__label">Let's talk</span></a>
+        <a href="/#contact" class="btn btn--accent btn--small" data-magnetic><span class="btn__label">Let's talk</span></a>
       </div>
     </header>
     <nav class="nav__links nav-float" aria-label="Main navigation">
@@ -158,8 +151,8 @@
         <span class="hand e404__hand e404__rise" style="--r:-4deg">happens to the best of us</span>
 
         <div class="e404__actions e404__rise">
-          <a href="/" class="btn"><svg aria-hidden="true"><use href="#i-arrow" /></svg><span class="btn__label">Back to home</span></a>
-          <a href="/#work" class="btn btn--ghost"><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg><span class="btn__label">See my work</span></a>
+          <a href="/" class="btn btn--accent" data-magnetic><span class="btn__label">Back to home</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          <a href="/#work" class="btn btn--accent" data-magnetic><span class="btn__label">See my work</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
         </div>
 
         <ul class="e404__links e404__rise" aria-label="Popular sections">
@@ -271,6 +264,18 @@
         gsap.from(".e404__rise:not(.e404__code)", { opacity: 0, y: 26, duration: 1, ease: "power4.out", stagger: .07, delay: .25, clearProps: "transform" });
 
         if (!fine) return;
+
+        /* ---- magnetic buttons (same as the home page) ---- */
+        $$("[data-magnetic]").forEach(function (el) {
+          var xTo = gsap.quickTo(el, "x", { duration: .6, ease: "elastic.out(1, .4)" });
+          var yTo = gsap.quickTo(el, "y", { duration: .6, ease: "elastic.out(1, .4)" });
+          el.addEventListener("mousemove", function (e) {
+            var r = el.getBoundingClientRect();
+            xTo((e.clientX - r.left - r.width / 2) * .3);
+            yTo((e.clientY - r.top - r.height / 2) * .4);
+          });
+          el.addEventListener("mouseleave", function () { xTo(0); yTo(0); });
+        });
 
         /* ---- custom cursor (same as the home page) ---- */
         doc.classList.add("has-cursor");

@@ -516,10 +516,11 @@
     });
     // cards rise in with a clip reveal
     gsap.set(cards, { y: 70, opacity: 0 });
-    gsap.set($$(".pcard__media", tr), { clipPath: "inset(18% 0 0 0 round 22px)" });
+    gsap.set($$(".pcard__media", tr), { clipPath: "inset(18% 0% 0% 0% round 22px)" });
     whenVisible(pin, function () {
       gsap.to(cards, { y: 0, opacity: 1, stagger: 0.1, duration: 1.3, ease: "power3.out" });
-      gsap.to($$(".pcard__media", tr), { clipPath: "inset(0% 0 0 0 round 22px)", stagger: 0.1, duration: 1.4, ease: "expo.out" });
+      // from and to must use the same value format, or GSAP can't blend them and the clip snaps open at the end
+      gsap.fromTo($$(".pcard__media", tr), { clipPath: "inset(18% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", stagger: 0.1, duration: 1.4, ease: "expo.out" });
     }, 0.8);
     return function () { gsap.set(cards.concat($$(".pcard__media", tr)), { clearProps: "all" }); };
   });

@@ -47,6 +47,48 @@
       <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-hehe-holding-white-cat.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/bob-marley-cafe.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/daffodil-kathaltola.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/bob-marley-street-wall.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/daffodil-rooftop.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/cse-batch-55-ragday.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/cse-batch-55-rag-day.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/Noman-final-deffence.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/daffodil-museum.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-in-chittagong-with-friends.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-in-coxbazar-sea-beach.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-graduate-with-friends.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-graduation-1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-graduation-2.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/eid-night-with-friends.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/noman-face.webp</image:loc>
     </image:image>
     <image:image>
@@ -116,6 +158,27 @@
       <video:title>Ocean waves</video:title>
       <video:description>A short clip of ocean waves from Abdullah Al Noman's off-screen gallery.</video:description>
       <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/ocean-wave.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/daffodil-friendship-poster.webp</video:thumbnail_loc>
+      <video:title>Daffodil friendship</video:title>
+      <video:description>A short clip with friends at Daffodil International University from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/Daffodil-friendship.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/noman-graduation-cap-fly-poster.webp</video:thumbnail_loc>
+      <video:title>Graduation cap toss</video:title>
+      <video:description>A short graduation day cap toss clip from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/noman-graduation-cap-fly.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/friends-hangout-poster.webp</video:thumbnail_loc>
+      <video:title>Friends hangout</video:title>
+      <video:description>A short hangout clip with friends from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/friends-hangout.mp4</video:content_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://alnoman.vercel.app/</loc>
     <lastmod>2026-11-30</lastmod>
@@ -64,6 +65,9 @@
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/laravel-ecommerce-ultras.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/react-js-task-manager.webp</image:loc>
     </image:image>
     <image:image>
@@ -93,5 +97,26 @@
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/tormuz.webp</image:loc>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/bike-ride-poster.webp</video:thumbnail_loc>
+      <video:title>Bike ride</video:title>
+      <video:description>A short bike ride clip from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/bike-ride.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/night-ocean-poster.webp</video:thumbnail_loc>
+      <video:title>Night ocean</video:title>
+      <video:description>A short clip of the ocean at night from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/night-ocean.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/ocean-wave-poster.webp</video:thumbnail_loc>
+      <video:title>Ocean waves</video:title>
+      <video:description>A short clip of ocean waves from Abdullah Al Noman's off-screen gallery.</video:description>
+      <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/ocean-wave.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Abdullah Al Noman</title>
+    <meta name="description" content="This page doesn't exist. Head back to Abdullah Al Noman's portfolio." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0e1726" />
+
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon/favicon-512.png" />
+    <link rel="icon" href="/assets/images/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/favicon-180.png" />
+
+    <!-- All paths start with "/" so the page works at any broken URL depth -->
+    <link rel="preload" href="/assets/fonts/big-shoulders-display-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+
+    <style>
+      /* ---------- 404 page (page-only styles, built on the site tokens) ---------- */
+      body.e404 { min-height: 100svh; display: flex; flex-direction: column; }
+
+      .e404__stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+      .e404__stars i {
+        position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%;
+        background: #eef6ff; opacity: var(--o, .5); animation: twinkle var(--d, 4s) ease-in-out infinite var(--dl, 0s);
+      }
+      @keyframes twinkle { 50% { opacity: .08; } }
+
+      .e404__main {
+        position: relative; z-index: 1; flex: 1; display: grid; place-items: center; text-align: center;
+        padding: clamp(96px, 12vh, 140px) var(--gutter) 40px;
+      }
+      .e404__inner { max-width: 980px; display: flex; flex-direction: column; align-items: center; }
+      .e404__inner .eyebrow { margin-bottom: 10px; }
+
+      /* 404 animation (LottieFiles "404 error page with cat", used as-is)  */
+      .e404__code { width: min(500px, 86vw, 62vh); margin: 4px 0 18px; }
+      .e404__card { position: relative; }
+      .e404__lottie { width: 100%; aspect-ratio: 4 / 3; }
+      .e404__lottie svg { display: block; }
+      .e404__fallback {
+        position: absolute; inset: 0; display: none; place-items: center;
+        font-family: var(--f-head); font-weight: 900; font-size: clamp(110px, 20vw, 220px); line-height: 1; color: var(--bone);
+      }
+      .e404__card.is-failed .e404__fallback { display: grid; }
+
+      .e404__title { font-size: clamp(40px, 5.4vw, 84px); }
+      .e404__lead { max-width: 560px; margin: 18px auto 0; color: var(--bone-2); font-size: clamp(15.5px, 1.25vw, 18px); }
+      .e404__path {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: middle;
+        padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--ink-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: var(--accent-text);
+      }
+      .e404__path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; text-decoration: line-through; text-decoration-color: rgba(255, 216, 77, .8); }
+      .e404__caret { width: 2px; height: 1em; background: var(--accent-text); animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .e404__hand { margin-top: 22px; }
+
+      .e404__actions .btn, .e404__actions .btn:hover { box-shadow: none; }
+      .e404__actions .btn svg { box-shadow: none; }
+      .e404__actions .btn:hover svg { transform: none; }
+      .e404__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+      .btn--ghost { background: transparent; border: 1px solid var(--line-2); animation: none; box-shadow: none; }
+      .btn--ghost:hover { border-color: var(--accent-2); box-shadow: none; }
+      .btn--ghost svg { background: var(--ink-3); animation: none; box-shadow: none; }
+      .btn--ghost:hover svg { background: var(--accent); transform: none; }
+
+      .e404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+      .e404__links a {
+        display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+        border: 1px solid var(--line); font-size: 14px; color: var(--bone-2);
+        transition: color .3s, border-color .3s;
+      }
+            .e404__links a:hover { color: #ffffff; border-color: rgba(169, 155, 255, .5); }
+
+      .e404__key { margin: 22px 0 0; font-size: 13px; color: var(--mute); }
+      .e404__key kbd {
+        display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; margin: 0 2px;
+        border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--ink-2);
+        font: 600 12px/1 var(--f-body); color: var(--bone);
+      }
+      .e404__key kbd.is-down { transform: translateY(1px); border-bottom-width: 1px; background: var(--accent); color: #fff; }
+
+      .e404__foot {
+        position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        padding: 18px var(--gutter) 22px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
+      }
+      .e404__social { display: flex; gap: 14px; }
+      .e404__social a { display: inline-flex; transition: color .3s; }
+      .e404__social a:hover { color: var(--bone); }
+      .e404__social svg { width: 16px; height: 16px; fill: currentColor; }
+
+      @media (max-width: 900px) {
+        .e404__key { display: none; }
+      }
+      @media (max-width: 560px) {
+        .e404__actions .btn { width: 100%; }
+        .e404__foot { justify-content: center; text-align: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .e404__stars i, .e404__caret { animation: none; }
+      }
+    </style>
+  </head>
+
+  <body class="e404">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></symbol>
+    </svg>
+
+    <div class="e404__stars" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+    <header class="nav">
+      <a href="/" class="nav__logo" aria-label="Abdullah Al Noman, home">
+        <span class="nav__mark" aria-hidden="true">N</span><span class="nav__logo-text">Noman<span>.</span></span>
+      </a>
+      <div class="nav__right">
+        <a href="/#contact" class="btn btn--accent btn--small"><span class="btn__label">Let's talk</span></a>
+      </div>
+    </header>
+    <nav class="nav__links nav-float" aria-label="Main navigation">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#resume">Resume</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <main class="e404__main" id="main">
+      <div class="e404__inner">
+        <p class="eyebrow eyebrow--dot e404__rise">Error 404 · Page not found</p>
+
+        <h1 class="visually-hidden">404, page not found</h1>
+        <div class="e404__code e404__rise">
+          <div class="e404__card" id="planet" aria-hidden="true">
+            <div class="e404__lottie" id="lottie-404"></div>
+            <span class="e404__fallback" aria-hidden="true">404</span>
+          </div>
+        </div>
+
+        <h2 class="title e404__title e404__rise">This page <span class="serif">wandered off.</span></h2>
+        <p class="e404__lead e404__rise">
+          <span class="e404__path"><span id="bad-path">/this-page</span><i class="e404__caret" aria-hidden="true"></i></span>
+          doesn't exist, or it moved. Let's get you back home.
+        </p>
+
+        <span class="hand e404__hand e404__rise" style="--r:-4deg">happens to the best of us</span>
+
+        <div class="e404__actions e404__rise">
+          <a href="/" class="btn"><svg aria-hidden="true"><use href="#i-arrow" /></svg><span class="btn__label">Back to home</span></a>
+          <a href="/#work" class="btn btn--ghost"><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg><span class="btn__label">See my work</span></a>
+        </div>
+
+        <ul class="e404__links e404__rise" aria-label="Popular sections">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#resume">Resume</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+
+        <p class="e404__key e404__rise">Press <kbd id="key-h">H</kbd> to fly home</p>
+      </div>
+    </main>
+
+    <footer class="e404__foot">
+      <p style="margin:0">© <span data-year>2026</span> Abdullah Al Noman</p>
+      <div class="e404__social">
+        <a href="https://www.linkedin.com/in/abdullah-al-noman30/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+        <a href="https://github.com/alnoman30" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github" /></svg></a>
+        <a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram" /></svg></a>
+        <a href="https://www.facebook.com/alnoman30/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook" /></svg></a>
+      </div>
+      <p style="margin:0">Designed &amp; built in Dhaka</p>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap.min.js"></script>
+    <script src="/assets/js/vendor/lottie_light.min.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var doc = document.documentElement;
+        var $ = function (s) { return document.querySelector(s); };
+        var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var hasGSAP = typeof window.gsap !== "undefined";
+        var motion = hasGSAP && !reduce;
+
+        $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+        /* ---- show the broken path, typed out ---- */
+        var raw = decodeURIComponent(location.pathname || "/");
+        if (raw === "/404" || raw === "/404.html") raw = "/this-page";
+        var pathEl = $("#bad-path");
+        if (motion) {
+          pathEl.textContent = "";
+          var i = 0;
+          setTimeout(function type() {
+            pathEl.textContent = raw.slice(0, ++i);
+            if (i < raw.length) setTimeout(type, 45 + Math.random() * 50);
+          }, 900);
+        } else {
+          pathEl.textContent = raw;
+        }
+
+        /* ---- starfield ---- */
+        var stars = $(".e404__stars");
+        var count = window.innerWidth < 700 ? 40 : 90;
+        for (var s = 0; s < count; s++) {
+          var st = document.createElement("i");
+          st.style.left = Math.random() * 100 + "%";
+          st.style.top = Math.random() * 100 + "%";
+          st.style.setProperty("--s", (Math.random() < .85 ? 1 + Math.random() * 1.5 : 2.5 + Math.random()) + "px");
+          st.style.setProperty("--o", (.2 + Math.random() * .6).toFixed(2));
+          st.style.setProperty("--d", (2.5 + Math.random() * 4).toFixed(2) + "s");
+          st.style.setProperty("--dl", (-Math.random() * 5).toFixed(2) + "s");
+          st.dataset.depth = (Math.random() * 1.6 + .2).toFixed(2);
+          stars.appendChild(st);
+        }
+
+        /* ---- Lottie: "404 error page with cat" by Abdul Latif (LottieFiles, Lottie Simple License) ---- */
+        var planet = $("#planet");
+        var box = $("#lottie-404");
+        var anim = null;
+        if (window.lottie) {
+          anim = lottie.loadAnimation({
+            container: box, renderer: "svg", loop: true, autoplay: !reduce,
+            path: "/assets/lottie/404-cat.json",
+            rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
+          });
+          anim.addEventListener("data_ready", function () {
+            var d = anim.animationData;
+            if (d && d.w && d.h) box.style.aspectRatio = d.w + " / " + d.h;
+            if (reduce) anim.goToAndStop(Math.round(anim.totalFrames / 3), true);
+          });
+          anim.addEventListener("data_failed", function () { planet.classList.add("is-failed"); });
+        } else {
+          planet.classList.add("is-failed");
+        }
+
+        /* ---- press H to fly home ---- */
+        var key = $("#key-h");
+        document.addEventListener("keydown", function (e) {
+          if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            key.classList.add("is-down");
+            if (hasGSAP && !reduce) {
+              gsap.to(".e404__code", { y: -40, scale: .9, opacity: 0, duration: .45, ease: "power3.in" });
+              setTimeout(function () { location.href = "/"; }, 420);
+            } else {
+              location.href = "/";
+            }
+          }
+        });
+
+        if (!motion) return;
+
+        /* ---- entrance ---- */
+        gsap.from(".e404__code", { opacity: 0, scale: .9, y: 30, duration: 1.2, ease: "power4.out", delay: .1 });
+        gsap.from(".e404__rise:not(.e404__code)", { opacity: 0, y: 26, duration: 1, ease: "power4.out", stagger: .07, delay: .25, clearProps: "transform" });
+
+        if (!fine) return;
+
+        /* ---- custom cursor (same as the home page) ---- */
+        doc.classList.add("has-cursor");
+        var cur = $(".cursor"), dot = $(".cursor__dot"), ring = $(".cursor__ring"), label = $(".cursor__label");
+        var dX = gsap.quickTo(dot, "x", { duration: .1 }), dY = gsap.quickTo(dot, "y", { duration: .1 });
+        var rX = gsap.quickTo(ring, "x", { duration: .45, ease: "power3" }), rY = gsap.quickTo(ring, "y", { duration: .45, ease: "power3" });
+        window.addEventListener("mousemove", function (e) { dX(e.clientX); dY(e.clientY); rX(e.clientX); rY(e.clientY); }, { passive: true });
+        document.addEventListener("mouseover", function (e) {
+          var v = e.target.closest("[data-cursor]");
+          var h = e.target.closest("a, button, [role=button]");
+          cur.classList.toggle("is-view", !!v);
+          cur.classList.toggle("is-hover", !v && !!h);
+          if (v) label.textContent = v.dataset.cursor;
+        });
+        document.addEventListener("mouseleave", function () { gsap.to(cur, { opacity: 0, duration: .2 }); });
+        document.addEventListener("mouseenter", function () { gsap.to(cur, { opacity: 1, duration: .2 }); });
+      })();
+    </script>
+  </body>
+</html>

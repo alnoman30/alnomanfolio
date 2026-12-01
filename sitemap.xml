@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://alnoman.vercel.app/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -113,6 +113,9 @@
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/openloop-ai-assistant-nextjs-app-cover.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/react-js-task-manager.webp</image:loc>
     </image:image>
     <image:image>
@@ -138,6 +141,9 @@
     </image:image>
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/memoryvault-ai-nextjs-app.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/openloop-ai-assistant-nextjs-app.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/tormuz.webp</image:loc>

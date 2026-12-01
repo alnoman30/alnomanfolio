@@ -18,6 +18,7 @@ HTML, Tailwind CSS v4, JavaScript, GSAP, Lenis, Matter.js · hosted on Vercel
  
 | Project | Stack | Link |
 | --- | --- | --- |
+| OpenLoop, AI personal assistant for unfinished tasks | Next.js, Supabase, Gemini AI | [Live app](https://openloop-alnoman.vercel.app/) |
 | MemoryVault AI, document vault with AI chat | Next.js, Supabase, Gemini AI | [Live app](https://memoryvault-ai-alnoman30s-projects.vercel.app/) |
 | Tormuz, startup agency website | HTML, Tailwind CSS v4, Vite | [Live site](https://alnoman30.github.io/Tormuz/) |
 | Panto, furniture store website | React.js | [Live site](https://alnoman-panto-design.vercel.app/) |

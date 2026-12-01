@@ -2,8 +2,10 @@
    WELCOME CHAT POPUP
    Opens a few seconds after the intro loader finishes. Three messages type
    in one by one, then quick replies. Picking a reply shows a short answer
-   and two links (contact section, email). Shown once per browser session;
-   closing it keeps it closed for that session.
+   and two links (contact section, email). The close button minimises it
+   to a small avatar button; clicking that opens the chat again with the
+   conversation kept. Auto-opens once per browser session; after that only
+   the avatar button shows.
    ========================================================================== */
 (function () {
   "use strict";
@@ -35,7 +37,6 @@
 
   function seen() { try { return sessionStorage.getItem(CONFIG.storageKey) === "1"; } catch (e) { return false; } }
   function markSeen() { try { sessionStorage.setItem(CONFIG.storageKey, "1"); } catch (e) {} }
-  if (seen()) return;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -45,7 +46,7 @@
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
 
-  var root, body, footer;
+  var root, body, footer, launcher, started = false;
 
   function build() {
     root = el("aside", "wchat");
@@ -67,9 +68,9 @@
 
     var close = el("button", "wchat__close");
     close.type = "button";
-    close.setAttribute("aria-label", "Close");
+    close.setAttribute("aria-label", "Minimise chat");
     close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    close.addEventListener("click", hide);
+    close.addEventListener("click", minimise);
 
     body = el("div", "wchat__body");
     body.setAttribute("aria-live", "polite");
@@ -78,7 +79,17 @@
     root.appendChild(close); root.appendChild(head); root.appendChild(body); root.appendChild(footer);
     document.body.appendChild(root);
 
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("is-open")) hide(); });
+    // minimised state: a round avatar button in the same corner
+    launcher = el("button", "wchat-launcher");
+    launcher.type = "button";
+    launcher.setAttribute("aria-label", "Open chat with " + CONFIG.name);
+    var limg = el("img");
+    limg.src = CONFIG.avatar; limg.alt = ""; limg.width = 58; limg.height = 58;
+    launcher.appendChild(limg);
+    launcher.addEventListener("click", open);
+    document.body.appendChild(launcher);
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("is-open")) minimise(); });
   }
 
   function scrollDown() { body.scrollTop = body.scrollHeight; }
@@ -145,31 +156,43 @@
             else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
           }
         }
-        hide();
       });
       wrap.appendChild(link);
     });
     footer.appendChild(wrap);
   }
 
-  function show() {
-    build();
+  function open() {
+    if (!root) build();
     markSeen();
+    launcher.classList.remove("is-shown");
     requestAnimationFrame(function () { root.classList.add("is-open"); });
-    wait(500).then(function () { return series(CONFIG.messages); }).then(showReplies);
+    if (!started) {
+      started = true;
+      wait(500).then(function () { return series(CONFIG.messages); }).then(showReplies);
+    }
   }
 
-  function hide() {
-    if (!root) return;
+  function minimise() {
     root.classList.remove("is-open");
-    setTimeout(function () { if (root) root.remove(); root = null; }, 600);
+    launcher.classList.add("is-shown");
+    launcher.focus({ preventScroll: true });
+  }
+
+  // already opened earlier in this session: only show the avatar button
+  function showLauncher() {
+    build();
+    launcher.classList.add("is-shown");
   }
 
   // wait until the intro loader has been removed, then a few more seconds
   function start() {
     var tries = 0;
     (function check() {
-      if (!document.querySelector(".loader") || tries > 40) setTimeout(show, CONFIG.delay);
+      if (!document.querySelector(".loader") || tries > 40) {
+        if (seen()) showLauncher();
+        else setTimeout(open, CONFIG.delay);
+      }
       else { tries++; setTimeout(check, 250); }
     })();
   }

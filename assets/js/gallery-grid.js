@@ -40,7 +40,7 @@
     return {
       video: isVideo,
       src: el.getAttribute("src"),
-      poster: isVideo ? el.getAttribute("poster") : null,
+      poster: isVideo ? (el.getAttribute("data-poster") || el.getAttribute("poster")) : null,
       alt: (isVideo ? el.getAttribute("aria-label") : el.getAttribute("alt")) || ""
     };
   });
@@ -71,7 +71,7 @@
       if (s.video) {
         m = document.createElement("video");
         m.src = s.src; if (s.poster) m.poster = s.poster;
-        m.muted = true; m.loop = true; m.playsInline = true; m.preload = "metadata";
+        m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
         m.setAttribute("muted", ""); m.setAttribute("playsinline", "");
       } else {
         m = document.createElement("img");
@@ -278,7 +278,7 @@
     numEl.textContent = pad(t.index + 1) + " / " + pad(n);
 
     open.classList.add("is-active");
-    open.setAttribute("aria-hidden", "false");
+    open.setAttribute("aria-hidden", "false"); open.inert = false;
     var d = reduce ? 0 : 1;
     gsap.to(open, { opacity: 1, duration: d * 0.8, ease: "power2.out" });
     gsap.set(texts, { yPercent: 110 });
@@ -308,7 +308,7 @@
         gsap.set(t.el, { clearProps: "opacity" });
         f.remove();
         open.classList.remove("is-active");
-        open.setAttribute("aria-hidden", "true");
+        open.setAttribute("aria-hidden", "true"); open.inert = true;
         isOpen = false; current = null;
         idleUntil = performance.now() + 800;
         if (window.__lenis) window.__lenis.start();

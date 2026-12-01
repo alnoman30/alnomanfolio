@@ -211,6 +211,20 @@
 
   function refresh() { if (hasGSAP) ScrollTrigger.refresh(); }
 
+  /* ---------- footer water effect: load its script only near the footer ---------- */
+  (function () {
+    var foot = $(".footer__big");
+    if (!foot || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      var sc = document.createElement("script");
+      sc.src = "assets/js/footer-water.js";
+      document.head.appendChild(sc);
+    }, { rootMargin: "600px 0px" });
+    io.observe(foot);
+  })();
+
   /* ---------- stop here without GSAP or with reduced motion ---------- */
   if (!animate) {
     var ld = $(".loader");
@@ -259,10 +273,10 @@
       });
     })(root);
   }
-  $$(".split").forEach(splitChars);
   // the contact title holds two split rows: label the heading as a whole
   var ct = $(".contact__title");
   if (ct) ct.setAttribute("aria-label", "Have a project? Let's build it.");
+  $$(".split").forEach(splitChars);
 
   /* ---------- reveal engine ----------
      Checks real positions every scroll frame, so nothing can stay hidden
@@ -285,7 +299,7 @@
   /* ---------- hero start state ---------- */
   var heroWords = $$(".hero__word");
   gsap.set(heroWords, { yPercent: 70, opacity: 0 });
-  gsap.set(".hero__portrait img", { yPercent: 28, opacity: 0 });
+  gsap.set(".hero__portrait img", { yPercent: 28 });
   gsap.set(".tile", { opacity: 0, scale: 0.6 });
   gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
 
@@ -298,13 +312,13 @@
     if (!im || im.complete) return res();
     im.addEventListener("load", res);
     im.addEventListener("error", res);
-    setTimeout(res, 2500);
+    setTimeout(res, 1500);
   });
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   var loadTl = gsap.timeline();
-  loadTl.from(".loader__name span", { yPercent: 100, opacity: 0, stagger: 0.1, duration: 0.9, ease: "expo.out" })
-    .to(counter, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: function () { num.textContent = Math.round(counter.v); } }, 0)
-    .to(".loader__bar span", { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 0);
+  loadTl.from(".loader__name span", { yPercent: 100, opacity: 0, stagger: 0.08, duration: 0.6, ease: "expo.out" })
+    .to(counter, { v: 100, duration: 0.7, ease: "power2.inOut", onUpdate: function () { num.textContent = Math.round(counter.v); } }, 0)
+    .to(".loader__bar span", { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 0);
 
   Promise.all([new Promise(function (r) { loadTl.eventCallback("onComplete", r); }), imgReady, fontsReady]).then(intro);
 
@@ -321,7 +335,7 @@
     tl.to(".loader__inner, .loader__bar", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" })
       .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "expo.inOut" }, "-=.1")
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
-      .to(".hero__portrait img", { yPercent: 0, opacity: 1, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
+      .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
       .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")
       .to([".nav", ".hero__intro > *", ".hero__actions > *", ".hero__note"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1");
   }

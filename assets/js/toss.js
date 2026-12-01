@@ -7,8 +7,25 @@
 (function () {
   "use strict";
   var wrap = document.querySelector("[data-toss]");
-  if (!wrap || !window.Matter) return;
+  if (!wrap) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Matter.js (82 KB) is only downloaded when the section gets close to the screen.
+  if (!window.Matter) {
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      var sc = document.createElement("script");
+      sc.src = "assets/js/vendor/matter.min.js";
+      sc.onload = init;
+      document.head.appendChild(sc);
+    }, { rootMargin: "800px 0px" });
+    io.observe(wrap);
+    return;
+  }
+  init();
+
+  function init() {
 
   var M = window.Matter;
   var section = wrap.closest(".toss");
@@ -108,4 +125,5 @@
   new IntersectionObserver(function (en, obs) {
     if (en[0].isIntersecting) { start(); obs.disconnect(); }
   }, { threshold: 0.35 }).observe(section);
+  }
 })();

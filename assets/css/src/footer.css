@@ -52,3 +52,11 @@
   .marquee__track { animation: none !important; flex-wrap: wrap; width: auto; }
   .marquee__item[aria-hidden="true"] { display: none; }
 }
+
+/* ---------- Phones / touch: pause the looping gradient effects ----------
+   These animate a custom property or background-position every frame, which
+   the GPU can't take over, so on phones they keep the main thread busy.
+   They freeze on their first frame; everything else still moves. */
+@media (max-width: 900px), (hover: none) {
+  .pill, .btn, .btn svg, .music__btn, .nav__mark, .hero__word, .footer__big { animation-play-state: paused !important; }
+}

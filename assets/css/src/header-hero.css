@@ -9,6 +9,14 @@
   padding: 18px var(--gutter); transition: transform .6s var(--ease), background .4s, backdrop-filter .4s;
 }
 .nav.is-hidden { transform: translateY(-110%); }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.nav.is-scrolled::before { opacity: 1; }
 .nav__logo { display: inline-flex; align-items: center; gap: 12px; justify-self: start; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
 .nav__mark {
   display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;

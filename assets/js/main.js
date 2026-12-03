@@ -227,6 +227,7 @@
 
   /* ---------- stop here without GSAP or with reduced motion ---------- */
   if (!animate) {
+    doc.classList.remove("anim"); // the inline head script turns it on early; no motion here
     var ld = $(".loader");
     if (ld) ld.remove();
     return;
@@ -237,6 +238,7 @@
      ===================================================================== */
   gsap.registerPlugin(ScrollTrigger);
   doc.classList.add("anim");
+  doc.dataset.motion = "1"; // tells the inline head script the preloader is running
   body.classList.add("is-loading");
   if (lenis) lenis.stop();
 

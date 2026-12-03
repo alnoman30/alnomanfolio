@@ -65,7 +65,19 @@
     <link rel="preload" href="assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/syne-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/images/noman-hero.webp" as="image" fetchpriority="high" imagesrcset="assets/images/noman-hero-800.webp 800w, assets/images/noman-hero.webp 1127w" imagesizes="(max-width: 900px) min(100vw, 520px), min(96vh, 64vw)" />
-    <link rel="stylesheet" href="assets/css/style.css?v=3" />
+    <script>
+      /* show the preloader from the very first paint (main.js is deferred, so waiting for it
+         let the homepage flash first). If main.js / GSAP never starts, drop it again. */
+      (function (d) {
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("anim");
+        setTimeout(function () {
+          if (d.dataset.motion) return;
+          d.classList.remove("anim"); // CSS hides the loader again; main.js can still turn it on
+        }, 8000);
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css?v=4" />
     <link rel="stylesheet" href="assets/css/chat-popup.css?v=2" />
 
     <!-- Structured data -->

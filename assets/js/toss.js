@@ -41,14 +41,16 @@
     var pills = Array.prototype.slice.call(wrap.querySelectorAll(".pill"));
     var sizes = pills.map(function (el) { return { w: el.offsetWidth, h: el.offsetHeight }; });
     var W = wrap.clientWidth, H = wrap.clientHeight, T = 120;
+    // pills spawn above the drop zone (-60px, -110px, ...), so the ceiling must sit above the highest one
+    var ceilY = Math.min(-H * 1.5, -60 - pills.length * 50 - 200);
 
     var engine = M.Engine.create({ gravity: { y: 1.1 } });
     var world = engine.world;
     var walls = [
       M.Bodies.rectangle(W / 2, H + T / 2, W * 3, T, { isStatic: true }),     // floor
-      M.Bodies.rectangle(-T / 2, H / 2, T, H * 4, { isStatic: true }),        // left
-      M.Bodies.rectangle(W + T / 2, H / 2, T, H * 4, { isStatic: true }),     // right
-      M.Bodies.rectangle(W / 2, -H * 1.5, W * 3, T, { isStatic: true })       // ceiling (far above)
+      M.Bodies.rectangle(-T / 2, H / 2, T, (H - ceilY) * 2, { isStatic: true }),   // left
+      M.Bodies.rectangle(W + T / 2, H / 2, T, (H - ceilY) * 2, { isStatic: true }), // right
+      M.Bodies.rectangle(W / 2, ceilY, W * 3, T, { isStatic: true })          // ceiling (far above)
     ];
     M.Composite.add(world, walls);
 

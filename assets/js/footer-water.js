@@ -77,7 +77,7 @@
     "  vec2 md = p - uMouse;" +
     "  float ml = length(md) / scale;" +
     "  float lens = exp(-ml * ml * 18.0) * uHover;" +
-    "  vec2 off = disp * 0.011 * scale - md * lens * 0.06;" +
+    "  vec2 off = disp * 0.015 * scale - md * lens * 0.08;" +
     "  vec2 uv = (p + off) / uSize;" +
     "  float a = texture2D(uMask, uv).a;" +
     "  vec3 col = grad((p.x + off.x - uGrad.y) / uGrad.x - uTime / 9.0);" +
@@ -198,7 +198,7 @@
     var dx = p.x - last.x, dy = p.y - last.y, dist = Math.sqrt(dx * dx + dy * dy);
     if (dist > H * 0.1 || t - lastT > 180) {
       var speed = dist / Math.max(t - lastT, 16);
-      addDrop(p.x, p.y, Math.min(0.25 + speed * 0.2, 0.6));
+      addDrop(p.x, p.y, Math.min(0.3 + speed * 0.25, 0.75));
       last = p; lastT = t;
     }
     wake();

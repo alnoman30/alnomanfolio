@@ -278,6 +278,20 @@
   if (ct) ct.setAttribute("aria-label", "Have a project? Let's build it.");
   $$(".split").forEach(splitChars);
 
+  /* gradient accent words: give every letter its slice of one shared gradient */
+  function gradChars() {
+    $$(".split .serif").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      el.style.setProperty("--gw", box.width + "px");
+      $$(".c", el).forEach(function (c) {
+        c.style.setProperty("--gx", (c.getBoundingClientRect().left - box.left) + "px");
+      });
+    });
+  }
+  gradChars();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gradChars);
+  window.addEventListener("resize", gradChars);
+
   /* ---------- reveal engine ----------
      Checks real positions every scroll frame, so nothing can stay hidden
      because of stale trigger positions (lazy images, fonts, pinned sections). */

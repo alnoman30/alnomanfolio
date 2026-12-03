@@ -2,7 +2,7 @@
    FOOTER WATER
    The giant "AL NOMAN" in the footer is redrawn in WebGL. The letters are
    painted once into a mask texture; a fragment shader fills them with the
-   same flowing violet gradient as before and bends them with water ripples
+   flowing "Let's talk" gradient and bends them with water ripples
    that spread out from the cursor (or a finger) as it moves over the text.
    Falls back to the plain CSS version when WebGL is missing or the visitor
    prefers reduced motion.
@@ -39,18 +39,20 @@
     "uniform float uHover;" +
     "uniform vec2 uGrad;" +            // x = gradient tile width, y = bleed offset (css px)
     "vec3 grad(float x){" +
-    // same stops as the CSS footer gradient, tiled so it loops seamlessly
+    // same stops as the CSS footer gradient ("Let's talk" colours), tiled so it loops seamlessly
     "  x = fract(x);" +
-    "  vec3 c0 = vec3(1.0);" +
-    "  vec3 c1 = vec3(0.788, 0.749, 1.0);" +
-    "  vec3 c2 = vec3(0.369, 0.161, 1.0);" +
-    "  vec3 c3 = vec3(0.561, 0.482, 1.0);" +
-    "  vec3 c4 = vec3(0.616, 0.549, 1.0);" +
-    "  if (x < 0.18) return mix(c0, c1, x / 0.18);" +
-    "  if (x < 0.40) return mix(c1, c2, (x - 0.18) / 0.22);" +
-    "  if (x < 0.62) return mix(c2, c3, (x - 0.40) / 0.22);" +
-    "  if (x < 0.82) return mix(c3, c4, (x - 0.62) / 0.20);" +
-    "  return mix(c4, c0, (x - 0.82) / 0.18);" +
+    "  vec3 c0 = vec3(1.0, 0.541, 0.122);" +   // #ff8a1f orange
+    "  vec3 c1 = vec3(1.0, 0.302, 0.302);" +   // #ff4d4d coral
+    "  vec3 c2 = vec3(1.0, 0.310, 0.639);" +   // #ff4fa3 pink
+    "  vec3 c3 = vec3(0.769, 0.247, 0.941);" + // #c43ff0 magenta
+    "  vec3 c4 = vec3(0.357, 0.235, 0.878);" + // #5b3ce0 violet
+    "  vec3 c5 = vec3(0.165, 0.184, 0.604);" + // #2a2f9a navy
+    "  if (x < 0.17) return mix(c0, c1, x / 0.17);" +
+    "  if (x < 0.34) return mix(c1, c2, (x - 0.17) / 0.17);" +
+    "  if (x < 0.50) return mix(c2, c3, (x - 0.34) / 0.16);" +
+    "  if (x < 0.66) return mix(c3, c4, (x - 0.50) / 0.16);" +
+    "  if (x < 0.83) return mix(c4, c5, (x - 0.66) / 0.17);" +
+    "  return mix(c5, c0, (x - 0.83) / 0.17);" +
     "}" +
     "void main(){" +
     "  vec2 p = vUv * uSize;" +

@@ -1,10 +1,10 @@
 /* ==========================================================================
    FOOTER
    A dark closing band: big email, back-to-top, a giant name whose hero-colour
-   gradient flows left to right in a smooth wave, then a quiet bottom row.
+   "Let's talk" gradient flows left to right in a smooth wave, then a quiet bottom row.
    ========================================================================== */
 
-.footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #0a1220; }
+.footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #ff7ab8; --accent-2-text: #ffa04d; }
 .footer__top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer__hello { margin: 0 0 6px; color: var(--mute); font-weight: 600; font-size: 15px; }
 .footer__mail { display: inline-block; font-size: clamp(24px, 3.4vw, 52px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; overflow-wrap: anywhere; background: var(--grad) 0 100% / 0 2px no-repeat; transition: background-size .6s var(--ease), color .3s; }
@@ -20,10 +20,10 @@
    in an endless, smooth wave. */
 .footer__big {
   display: flex; justify-content: space-between; gap: .16em; margin: 46px 0 30px; user-select: none;
-  font-family: var(--f-head); font-weight: 900; text-transform: uppercase; font-size: clamp(76px, 23vw, 440px); line-height: .9;
+  font-family: var(--f-head); font-weight: 400; text-transform: none; font-size: clamp(64px, 18.6vw, 360px); line-height: .95; letter-spacing: -.03em;
   padding: .04em 0 .06em;
   color: transparent; -webkit-text-fill-color: transparent;
-  background: linear-gradient(90deg, #ffffff 0%, #c9bfff 18%, #5e29ff 40%, #8f7bff 62%, #9d8cff 82%, #ffffff 100%);
+  background: linear-gradient(90deg, #ff8a1f 0%, #ff4d4d 17%, #ff4fa3 34%, #c43ff0 50%, #5b3ce0 66%, #2a2f9a 83%, #ff8a1f 100%);
   background-size: 50% 100%; background-repeat: repeat-x;
   -webkit-background-clip: text; background-clip: text;
   animation: footer-wave 9s linear infinite;

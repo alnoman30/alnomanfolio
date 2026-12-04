@@ -314,6 +314,11 @@
 
   /* ---------- hero start state ---------- */
   var heroWords = $$(".hero__word");
+  /* one continuous name gradient: each word shifts its background by its own left offset */
+  function setWordOffsets() { heroWords.forEach(function (w) { w.style.setProperty("--wx", w.offsetLeft + "px"); }); }
+  setWordOffsets();
+  window.addEventListener("resize", setWordOffsets);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setWordOffsets);
   gsap.set(heroWords, { yPercent: 70, opacity: 0 });
   gsap.set(".hero__portrait img", { yPercent: 28 });
   gsap.set(".tile", { opacity: 0, scale: 0.6 });

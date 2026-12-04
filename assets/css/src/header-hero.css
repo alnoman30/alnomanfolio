@@ -135,12 +135,16 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 .hero__name { z-index: 2; }
 .hero__word {
   display: inline-block; padding: .08em .02em .1em; margin: -.08em -.02em -.1em; /* room so the clipped gradient never cuts the glyph edges */
-  background: linear-gradient(165deg, #fff3e6 0%, #ffcfae 20%, #ffadc9 42%, #e4b4ff 64%, #b3e3ec 84%, #fff3e6 100%);
-  background-size: 100% 220%; background-position: 50% 0%;
+  /* same colours as the footer name: orange > coral > pink > magenta > violet > navy.
+     One wide tile runs across the whole name: main.js sets --wx (each word's left
+     offset) so "Al" and "Noman" read as one continuous sweep, sliding left to right. */
+  --tile: 6.5em;
+  background: linear-gradient(90deg, #ff8a1f 0%, #ff4d4d 17%, #ff4fa3 34%, #c43ff0 50%, #5b3ce0 66%, #2a2f9a 83%, #ff8a1f 100%);
+  background-size: var(--tile) 100%; background-repeat: repeat-x; background-position: calc(0px - var(--wx, 0px)) 0;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  animation: name-flow 7s ease-in-out infinite alternate;
+  animation: name-flow 12s linear infinite;
 }
-@keyframes name-flow { to { background-position: 50% 100%; } }
+@keyframes name-flow { from { background-position: calc(0px - var(--wx, 0px)) 0; } to { background-position: calc(var(--tile) - var(--wx, 0px)) 0; } }
 .hero__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 182, 207, .6); opacity: 0; }
 

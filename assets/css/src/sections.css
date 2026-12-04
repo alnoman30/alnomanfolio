@@ -324,7 +324,6 @@ a.crow:hover { padding-left: 12px; color: var(--accent-2-text); }
 .contact__card p { margin: 0 0 24px; color: rgba(244, 245, 243, .82); max-width: 420px; }
 .contact__card .status { display: inline-flex; align-items: center; gap: 10px; position: absolute; top: 22px; left: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(18, 18, 18, .6); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; }
 .contact__card .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
-.contact__card .btn { align-self: flex-start; }
 
 /* ---------- Generic reveal start state (only while JS animates) ---------- */
 html.anim [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }

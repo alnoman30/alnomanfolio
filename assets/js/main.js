@@ -161,7 +161,7 @@
     btn.addEventListener("click", function () {
       var f = btn.dataset.filter;
       filters.forEach(function (b) { var on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
-      var show = rows.filter(function (r) { return f === "all" || r.dataset.cat === f; });
+      var show = rows.filter(function (r) { return f === "all" || (r.dataset.cat || "").split(" ").indexOf(f) !== -1; });
       rows.forEach(function (r) { r.classList.toggle("is-hidden", show.indexOf(r) === -1); });
       if (animate) {
         gsap.fromTo(show, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "power3.out", clearProps: "transform,opacity" });

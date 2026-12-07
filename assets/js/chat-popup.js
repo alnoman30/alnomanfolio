@@ -14,7 +14,7 @@
     name: "Al Noman",
     avatar: "assets/images/chat-avatar.webp",   // cropped from gallery/bob-marley-street-wall.webp
     status: "Web developer · Dhaka",
-    delay: 3500,              // ms after the loader is gone
+    delay: 60000,             // ms after the loader is gone (1 minute)
     messages: [
       "Assalamu alaikum! 👋",
       "Thanks for stopping by, it's really nice to have you here.",

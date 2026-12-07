@@ -8,7 +8,7 @@ My personal portfolio. I'm a web developer from Dhaka, Bangladesh, building webs
  
 **Live site:** [alnoman.vercel.app](https://alnoman.vercel.app/)
  
-![Portfolio preview](assets/images/abdullah-al-noman-web-developer.jpg)
+![Portfolio preview](assets/images/abdullah-al-noman-web-developer-thumbnail.jpg)
  
 ## Built with
  

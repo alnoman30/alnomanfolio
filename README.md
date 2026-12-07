@@ -18,6 +18,7 @@ HTML, Tailwind CSS v4, JavaScript, GSAP, Lenis, Matter.js · hosted on Vercel
  
 | Project | Stack | Link |
 | --- | --- | --- |
+| Aahari, restaurant ordering website with admin panel | React, Laravel 12, Tailwind CSS | [Live site](https://aahari.vercel.app/) |
 | OpenLoop, AI personal assistant for unfinished tasks | Next.js, Supabase, Gemini AI | [Live app](https://openloop-alnoman.vercel.app/) |
 | MemoryVault AI, document vault with AI chat | Next.js, Supabase, Gemini AI | [Live app](https://memoryvault-ai-alnoman30s-projects.vercel.app/) |
 | Tormuz, startup agency website | HTML, Tailwind CSS v4, Vite | [Live site](https://alnoman30.github.io/Tormuz/) |

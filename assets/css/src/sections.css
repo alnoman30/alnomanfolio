@@ -208,6 +208,8 @@ body.zg-dragging, body.zg-dragging .zg__viewport { cursor: grabbing; }
 .zg__item, .zg__media { position: absolute; margin: 0; overflow: hidden; background: var(--ink-3); border-radius: 6px; cursor: pointer; }
 .zg__item { transition: opacity .6s ease; }
 .zg__item.is-out { opacity: .12; }
+.zg__item.is-wait { opacity: 0; pointer-events: none; }      /* picture still loading (weak network) */
+.zg__item.is-broken { display: none; }                      /* file failed: never show an empty tile */
 .zg__item img, .zg__item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
 .zg__item:has(video)::after {      /* small "video" badge */
   content: ""; position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%;

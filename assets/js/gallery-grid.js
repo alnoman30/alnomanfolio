@@ -10,6 +10,8 @@
      and caption on the right. Videos open with sound. Esc / click to close.
    - Videos in the grid only play while they are on screen.
    - Reduced motion: no drift, no intro; dragging and opening still work.
+   - Every photo / video poster is loaded first; files that fail are left
+     out of the grid, so there are no empty tiles.
    Needs gsap + Draggable (+ InertiaPlugin for the throw). Without them the
    source list stays a simple static grid (see CSS).
    ========================================================================= */
@@ -34,8 +36,9 @@
   var isPhone = function () { return window.innerWidth < 700; };
 
   /* ---------- source list → data ---------- */
-  var sources = Array.prototype.slice.call(canvas.querySelectorAll(".zg__media")).map(function (fig) {
+  var allSources = Array.prototype.slice.call(canvas.querySelectorAll(".zg__media")).map(function (fig) {
     var el = fig.querySelector("img, video");
+    if (!el) return null;
     var isVideo = el.tagName === "VIDEO";
     return {
       video: isVideo,
@@ -43,10 +46,42 @@
       poster: isVideo ? (el.getAttribute("data-poster") || el.getAttribute("poster")) : null,
       alt: (isVideo ? el.getAttribute("aria-label") : el.getAttribute("alt")) || ""
     };
-  });
-  var n = sources.length;
-  if (!n) return;
+  }).filter(function (s) { return s && s.src; });
+  if (!allSources.length) return;
+
+  /* ---------- load every photo (and video poster) first ----------
+     The grid is built only from files that really loaded, so a missing or
+     broken file never shows up as an empty tile. A file that is just slow
+     (very weak network) is kept, but its tiles stay hidden until it arrives. */
+  var PROBE_TIMEOUT = 8000;
+  function probe(s) {
+    return new Promise(function (resolve) {
+      var url = s.video ? s.poster : s.src;
+      if (!url) { resolve("ok"); return; }            // video without a poster: let it through
+      var img = new Image(), done = false;
+      var finish = function (state) { if (!done) { done = true; resolve(state); } };
+      img.onload = function () { finish(img.naturalWidth > 0 ? "ok" : "fail"); };
+      img.onerror = function () { finish("fail"); };
+      setTimeout(function () { finish("slow"); }, PROBE_TIMEOUT);
+      img.decoding = "async";
+      img.src = url;
+    });
+  }
+
   canvas.innerHTML = "";
+  vp.classList.add("is-ready");
+  Promise.all(allSources.map(probe)).then(function (states) {
+    var loaded = allSources.filter(function (s, i) { return states[i] === "ok"; });
+    var usableList = allSources.filter(function (s, i) { s.slow = states[i] === "slow"; return states[i] !== "fail"; });
+    // Enough photos arrived: use only those, so no tile waits empty.
+    // Very weak network: also keep the slow ones (hidden until they arrive).
+    var list = loaded.length >= 8 ? loaded : usableList;
+    if (!list.length) { sec.hidden = true; return; }  // nothing to show: hide the whole section
+    init(list);
+  });
+
+  function init(sources) {
+  var n = sources.length;
 
   /* ---------- grid ---------- */
   var W = 300, H = 375;                 // tile size at 100% (4:5 like the photos)
@@ -75,13 +110,33 @@
         m.setAttribute("muted", ""); m.setAttribute("playsinline", "");
       } else {
         m = document.createElement("img");
-        m.src = s.src; m.alt = s.alt; m.loading = "lazy"; m.decoding = "async"; m.draggable = false;
+        m.alt = s.alt; m.decoding = "async"; m.draggable = false;   // already loaded above, so no lazy loading
       }
+      watchMedia(tile, m, s);
+      if (!s.video) m.src = s.src;
       tile.appendChild(m);
       canvas.appendChild(tile);
       tiles.push({ el: tile, media: m, src: s, index: si, row: r, col: c });
     }
   }
+
+  // Slow files: tile stays hidden until the picture arrives.
+  // Broken files (or a video that fails to play): tile is removed from view and can't be clicked.
+  function watchMedia(tile, m, s) {
+    if (s.slow) {
+      tile.classList.add("is-wait");
+      if (s.video) {
+        var poster = new Image();
+        poster.onload = function () { tile.classList.remove("is-wait"); };
+        poster.onerror = function () { tile.classList.add("is-broken"); };
+        poster.src = s.poster;
+      } else {
+        m.addEventListener("load", function () { tile.classList.remove("is-wait"); });
+      }
+    }
+    m.addEventListener("error", function () { tile.classList.remove("is-wait"); tile.classList.add("is-broken"); });
+  }
+  function usable(t) { return t && !t.el.classList.contains("is-wait") && !t.el.classList.contains("is-broken"); }
 
   function placeTiles(g) {
     tiles.forEach(function (t) {
@@ -251,7 +306,7 @@
   function pad(x) { return (x < 10 ? "0" : "") + x; }
 
   function openTile(t) {
-    if (!t || isOpen) return;
+    if (!usable(t) || isOpen) return;
     isOpen = true; current = t;
     if (window.__lenis) window.__lenis.stop();
     tiles.forEach(function (x) { if (x.media.tagName === "VIDEO") x.media.pause(); });
@@ -337,4 +392,5 @@
       drag.applyBounds(b); drag.update();
     }, 150);
   });
+  } // end init
 })();

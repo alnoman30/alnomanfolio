@@ -504,11 +504,21 @@
   onFrame();
 
   /* ---------- counters ---------- */
+  // The real number stays in the HTML. It only drops to 0 at the moment the
+  // count-up starts, so if the animation never runs (slow phone, reduced
+  // motion, script error) the page still shows the right number, never "0".
   $$("[data-count]").forEach(function (el) {
     var end = parseInt(el.dataset.count, 10);
-    var o = { v: 0 };
-    el.textContent = "0";
-    whenVisible(el, function () { gsap.to(o, { v: end, duration: 1.8, ease: "power3.out", onUpdate: function () { el.textContent = Math.round(o.v); } }); }, 0.95);
+    if (isNaN(end)) return;
+    var finalText = el.textContent;
+    whenVisible(el, function () {
+      var o = { v: 0 };
+      gsap.to(o, {
+        v: end, duration: 1.8, ease: "power3.out",
+        onUpdate: function () { el.textContent = Math.round(o.v); },
+        onComplete: function () { el.textContent = finalText; }
+      });
+    }, 0.95);
   });
 
   /* ---------- marquee: endless loop that speeds up and skews with scroll velocity ---------- */

@@ -557,34 +557,65 @@
   /* Light sections are styled in CSS ([data-theme="light"]) and stay light;
      there is no scroll-driven page colour change any more. */
 
-  /* ---------- about statement: GSAP SplitText, word colour fills on scroll ----------
-     Words start in a faint tint of the text colour and turn full dark one
-     after another as the paragraph scrolls through the viewport (scrubbed,
-     so scrolling back up fades them again). */
+  /* ---------- about statement: letter-by-letter fill + photo reveal on scroll ----------
+     Split into words + characters. Every character starts faint (opacity .2)
+     and turns solid one after another as the paragraph scrolls through the
+     viewport (scrubbed, so scrolling back up fades them again).
+     - characters, not whole words: at 66px a whole word switching on reads
+       as a jump; a short run of letters fading together reads as a sweep
+     - opacity, not colour: no colour maths and repaint on every frame
+     - each letter fades over 10 letters' worth of scroll (duration 1,
+       stagger .1), so the edge of the fill is a soft gradient
+     - the small photo inside the sentence sits on the same scrubbed
+       timeline: it opens (clip + scale + untilt) exactly when the fill
+       reaches it, and closes again when scrolling back up
+     - split only after the web fonts have loaded, so line breaks and the
+       ScrollTrigger start/end points don't move afterwards */
+  var faces = $$(".about__face");
+  var FACE_FROM = { clipPath: "inset(50% 50% 50% 50% round 30%)", scale: 0.4, rotate: -18 }; // CSS keeps its own -6deg tilt
+  var FACE_TO = { clipPath: "inset(0% 0% 0% 0% round 30%)", scale: 1, rotate: 0 };
+  faces.forEach(function (face) {
+    gsap.set(face, FACE_FROM);
+    var img = face.querySelector("img");
+    if (img) gsap.set(img, { scale: 1.6 });
+  });
+
   if (typeof window.SplitText !== "undefined") {
     gsap.registerPlugin(SplitText);
-    $$("[data-split-color]").forEach(function (el) {
-      var rgb = (getComputedStyle(el).color.match(/\d+(\.\d+)?/g) || [18, 18, 18]).slice(0, 3).join(", ");
-      var split = SplitText.create(el, { type: "words", wordsClass: "word" });
-      gsap.fromTo(split.words,
-        { color: "rgba(" + rgb + ", 0.18)" },
-        {
-          color: "rgba(" + rgb + ", 1)",
-          ease: "none",
-          stagger: 0.1,
-          scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.6 }
+    var initStatementFill = function () {
+      $$("[data-split-color]").forEach(function (el) {
+        var split = SplitText.create(el, { type: "words,chars", wordsClass: "word", charsClass: "char" });
+        var STEP = 0.1;
+        var tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 50%", scrub: 0.6 }
         });
-    });
+        tl.fromTo(split.chars, { opacity: 0.2 }, { opacity: 1, duration: 1, ease: "none", stagger: STEP }, 0);
+
+        $$(".about__face", el).forEach(function (face) {
+          // start the reveal when the letters just before the photo start filling
+          var before = split.chars.filter(function (c) {
+            return c.compareDocumentPosition(face) & Node.DOCUMENT_POSITION_FOLLOWING;
+          }).length;
+          var at = Math.max(0, before - 3) * STEP;
+          var img = face.querySelector("img");
+          tl.fromTo(face, FACE_FROM, Object.assign({ duration: 1.6, ease: "power3.out" }, FACE_TO), at);
+          if (img) tl.fromTo(img, { scale: 1.6 }, { scale: 1, duration: 1.9, ease: "power3.out" }, at);
+        });
+      });
+      ScrollTrigger.refresh();
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(initStatementFill);
+    else initStatementFill();
   }
 
-  /* ---------- about face photo: clip reveal when it comes into view ---------- */
-  $$(".about__face").forEach(function (face) {
+  /* photos outside a split statement (or if SplitText is missing): one-off
+     clip reveal when they come into view */
+  faces.forEach(function (face) {
+    if (face.closest("[data-split-color]") && typeof window.SplitText !== "undefined") return;
     var img = face.querySelector("img");
-    gsap.set(face, { clipPath: "inset(50% 50% 50% 50% round 30%)", scale: 0.4, rotate: -18 }); // CSS keeps its own -6deg tilt
-    if (img) gsap.set(img, { scale: 1.6 });
     whenVisible(face, function (d) {
       var tl = gsap.timeline({ delay: (d || 0) + 0.15 });
-      tl.to(face, { clipPath: "inset(0% 0% 0% 0% round 30%)", scale: 1, rotate: 0, duration: 1.1, ease: "expo.out", clearProps: "clipPath,scale,rotate" }, 0);
+      tl.to(face, Object.assign({ duration: 1.1, ease: "expo.out", clearProps: "clipPath,scale,rotate" }, FACE_TO), 0);
       if (img) tl.to(img, { scale: 1, duration: 1.4, ease: "expo.out", clearProps: "scale" }, 0);
     }, 0.85);
   });

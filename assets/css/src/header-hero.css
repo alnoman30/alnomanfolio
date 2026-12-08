@@ -105,6 +105,12 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 /* ---------- Hero (desktop: pinned parallax stage) ---------- */
 .hero { position: relative; }
 .hero__stage { position: relative; height: 100svh; min-height: 660px; overflow: hidden; }
+/* The stage clips its content (overflow: hidden), so the glow and the bottom of
+   the portrait used to end in a hard horizontal line once the stage scrolled
+   up after the pin. This fade blends that edge into the page background. */
+@media (min-width: 901px) {
+  .hero__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 5; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ink) 92%); }
+}
 
 .hero__glow {
   position: absolute; left: 50%; top: 52%; width: 70vw; height: 70vw; max-width: 1000px; max-height: 1000px;

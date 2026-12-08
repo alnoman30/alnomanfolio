@@ -154,23 +154,24 @@ html:not(.anim) .blur-words .word { filter: none; opacity: 1; }
 .tcat__menu sup { font-size: 10px; margin-left: 2px; }
 
 .tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
-.tcard { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
+/* every card uses the same border colour (Aahari's orange); --glow still colours each card's logo dot */
+.tcard { --edge: #ff8a1f; position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
-              linear-gradient(color-mix(in srgb, var(--glow) 45%, transparent), color-mix(in srgb, var(--glow) 45%, transparent)) border-box;
+              linear-gradient(color-mix(in srgb, var(--edge) 45%, transparent), color-mix(in srgb, var(--edge) 45%, transparent)) border-box;
   transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .tcard::before { content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 60px; z-index: 0; pointer-events: none; border-radius: 50%;
-  background: var(--glow); filter: blur(28px); opacity: 0; transition: opacity .5s; /* glow only shows on hover */ }
-/* each card has its own single border colour (--glow); on hover a bright band of that colour keeps travelling around the card */
-.tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--glow) 70%, transparent);
+  background: var(--edge); filter: blur(28px); opacity: 0; transition: opacity .5s; /* glow only shows on hover */ }
+/* on hover a bright band of the border colour keeps travelling around the card */
+.tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--edge) 70%, transparent);
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
-              conic-gradient(from var(--spin), color-mix(in srgb, var(--glow) 30%, transparent) 0deg, var(--glow) 70deg, var(--glow) 130deg,
-                color-mix(in srgb, var(--glow) 30%, transparent) 200deg, color-mix(in srgb, var(--glow) 30%, transparent) 360deg) border-box;
+              conic-gradient(from var(--spin), color-mix(in srgb, var(--edge) 30%, transparent) 0deg, var(--edge) 70deg, var(--edge) 130deg,
+                color-mix(in srgb, var(--edge) 30%, transparent) 200deg, color-mix(in srgb, var(--edge) 30%, transparent) 360deg) border-box;
   animation: spin-grad 3s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .tcard:hover { animation: none; } }
 .tcard:hover::before { opacity: .8; }
 .tcard.is-more, .tcard.is-hidden { display: none; }
 
-.tcard__media { position: relative; z-index: 1; aspect-ratio: 1 / 1.08; border-radius: 13px; overflow: hidden; background: var(--ink-3); }
+.tcard__media { position: relative; z-index: 1; aspect-ratio: 1 / 1.08; border-radius: 13px 13px 0 0; overflow: hidden; background: var(--ink-3); }
 .tcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
 .tcard__shot { transition: transform 1.2s var(--ease), opacity .5s; }
 .tcard__full { opacity: 0; transition: opacity .5s, object-position 1s var(--ease); }

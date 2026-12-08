@@ -12,7 +12,7 @@
   border-radius: 24px;
   background: rgba(30, 30, 30, .94);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(255, 122, 184, .4);
+  border: 1px solid transparent; /* the moving border is drawn by .wchat::before */
   box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .03) inset, 0 0 40px -12px rgba(255, 79, 163, .35);
   color: #f4f5f3; font-family: var(--f-body, "Syne", system-ui, sans-serif);
   opacity: 0; transform: translateY(18px) scale(.96); transform-origin: bottom right;
@@ -20,6 +20,20 @@
   transition: opacity .45s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .55s;
 }
 .wchat.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+
+/* Moving border: the same conic gradient and spin as the header "Let's talk"
+   button (.btn in src/base.css). Drawn on a masked layer so the card keeps
+   its see-through blurred background. --spin and spin-grad live in base.css. */
+.wchat::before {
+  content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
+  padding: 1px; border-radius: inherit;
+  background: conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, #ff8a1f 50deg, #ffffff 85deg, #ff4fa3 120deg, rgba(255, 255, 255, .1) 170deg,
+    rgba(255, 255, 255, .1) 230deg, #c43ff0 290deg, rgba(255, 255, 255, .1) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin-grad 4s linear infinite;
+}
 
 .wchat__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-right: 34px; }
 .wchat__avatar { position: relative; flex: none; width: 46px; height: 46px; }
@@ -111,7 +125,13 @@
   .wchat__replies { flex-wrap: wrap; }
 }
 
+/* phones / touch: freeze the border spin, same as the header buttons */
+@media (max-width: 900px), (hover: none) {
+  .wchat::before { animation-play-state: paused; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .wchat::before { animation: none; }
   .wchat, .wchat__msg, .wchat__hint, .wchat__reply, .wchat-launcher { transition: none; animation: none; }
   .wchat__typing span { animation: none; opacity: .6; }
 }

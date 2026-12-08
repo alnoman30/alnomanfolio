@@ -557,44 +557,37 @@
   /* Light sections are styled in CSS ([data-theme="light"]) and stay light;
      there is no scroll-driven page colour change any more. */
 
-  /* ---------- about statement: words sharpen from blurred as you scroll ---------- */
-  var blurSets = $$(".blur-words").map(function (el) {
-    var words = [];
-    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) {
-        var frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-          var w = document.createElement("span");
-          w.className = "word";
-          w.textContent = part;
-          frag.appendChild(w);
-          words.push(w);
+  /* ---------- about statement: GSAP SplitText, word colour fills on scroll ----------
+     Words start in a faint tint of the text colour and turn full dark one
+     after another as the paragraph scrolls through the viewport (scrubbed,
+     so scrolling back up fades them again). */
+  if (typeof window.SplitText !== "undefined") {
+    gsap.registerPlugin(SplitText);
+    $$("[data-split-color]").forEach(function (el) {
+      var rgb = (getComputedStyle(el).color.match(/\d+(\.\d+)?/g) || [18, 18, 18]).slice(0, 3).join(", ");
+      var split = SplitText.create(el, { type: "words", wordsClass: "word" });
+      gsap.fromTo(split.words,
+        { color: "rgba(" + rgb + ", 0.18)" },
+        {
+          color: "rgba(" + rgb + ", 1)",
+          ease: "none",
+          stagger: 0.1,
+          scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.6 }
         });
-        el.replaceChild(frag, n);
-      } else if (n.nodeType === 1) { n.classList.add("word"); words.push(n); }
-    });
-    return { el: el, words: words, last: [] };
-  });
-  function blurCheck() {
-    var vh = window.innerHeight;
-    blurSets.forEach(function (b) {
-      var r = b.el.getBoundingClientRect();
-      var P = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (r.height + vh * 0.4)));
-      var n = b.words.length, k = 6;
-      b.words.forEach(function (w, i) {
-        var v = Math.round(Math.min(1, Math.max(0, (P * (n + k) - i) / k)) * 100) / 100;
-        if (b.last[i] !== v) { b.last[i] = v; w.style.setProperty("--p", v); }
-      });
     });
   }
-  var frameQueued = false;
-  function onFrame() { frameQueued = false; blurCheck(); }
-  function queueFrame() { if (!frameQueued) { frameQueued = true; requestAnimationFrame(onFrame); } }
-  window.addEventListener("scroll", queueFrame, { passive: true });
-  window.addEventListener("resize", queueFrame);
-  onFrame();
+
+  /* ---------- about face photo: clip reveal when it comes into view ---------- */
+  $$(".about__face").forEach(function (face) {
+    var img = face.querySelector("img");
+    gsap.set(face, { clipPath: "inset(50% 50% 50% 50% round 30%)", scale: 0.4, rotate: -18 }); // CSS keeps its own -6deg tilt
+    if (img) gsap.set(img, { scale: 1.6 });
+    whenVisible(face, function (d) {
+      var tl = gsap.timeline({ delay: (d || 0) + 0.15 });
+      tl.to(face, { clipPath: "inset(0% 0% 0% 0% round 30%)", scale: 1, rotate: 0, duration: 1.1, ease: "expo.out", clearProps: "clipPath,scale,rotate" }, 0);
+      if (img) tl.to(img, { scale: 1, duration: 1.4, ease: "expo.out", clearProps: "scale" }, 0);
+    }, 0.85);
+  });
 
   /* ---------- counters ---------- */
   // The real number stays in the HTML. It only drops to 0 at the moment the

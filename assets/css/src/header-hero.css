@@ -47,8 +47,7 @@
 }
 .nav__links a::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
-  background: var(--grad-loop); background-size: 200% 100%;
-  animation: flow-grad 3s linear infinite;
+  background: var(--grad-loop); background-size: 200% 100%; /* still gradient, no colour shift */
   transition: opacity .35s var(--ease);
 }
 .nav__links a:hover::before { opacity: 1; }

@@ -163,6 +163,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--grad-loop); background-size: 200% 100%;
   animation: flow-grad 3s linear infinite;
 }
+/* header logo and music button keep a still gradient (no colour shift) */
+.nav__mark, .music__btn { animation: none; }
 
 /* ---------- Buttons ----------
    Dark pill with a thin border of light that travels around it, and a round

@@ -130,31 +130,91 @@ html:not(.anim) .blur-words .word { filter: none; opacity: 1; }
 .pcard--end p { margin: 0; font-size: clamp(34px, 3.4vw, 56px); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
 
 
-/* ---------- Project index (hover preview) ---------- */
-.pfilters { display: flex; flex-wrap: wrap; gap: 8px; }
-.pfilter { height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; transition: background .3s, color .3s, border-color .3s; }
-.pfilter sup { font-size: 10px; margin-left: 2px; }
-.pfilter:hover { border-color: var(--bone); }
-.pfilter.is-active { background: var(--bone); color: var(--ink); border-color: var(--bone); }
-.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.prow { border-bottom: 1px solid var(--line); }
-.prow.is-hidden { display: none; }
-.prow a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr) 40px; align-items: center; gap: 20px; padding: 26px 0; transition: padding .5s var(--ease), color .35s; }
-.prow a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bone); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
-.prow a:hover { color: var(--ink); padding-inline: 22px; }
-.prow a:hover::before { transform: scaleY(1); }
-.prow a:hover .prow__type, .prow a:hover .prow__stack { color: color-mix(in srgb, var(--ink) 70%, transparent); }
-.prow__name { font-size: clamp(26px, 3.2vw, 50px); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
-.prow__type { color: var(--bone-2); font-size: 15px; }
-.prow__stack { color: var(--mute); font-size: 13px; font-weight: 600; }
-.prow__arrow { justify-self: end; transition: transform .5s var(--ease); }
-.prow__arrow svg { width: 24px; height: 24px; }
-.prow a:hover .prow__arrow { transform: rotate(45deg); }
-.prow__thumb { display: none; }
-.preview { position: fixed; left: 0; top: 0; z-index: 60; width: 360px; aspect-ratio: 4 / 3; pointer-events: none; opacity: 0; scale: .6; translate: -50% -50%; }
-.preview__inner { width: 100%; height: 100%; overflow: hidden; border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
-.preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.index__more { margin: 32px 0 0; color: var(--bone-2); }
+/* ---------- All work: card grid (search, category menu, load more, quick look) ----------
+   Each card carries its own --glow colour from the hero gradient: it tints the
+   top rim of the card and a soft light behind the screenshot. */
+.allwork__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 28px; flex-wrap: wrap; }
+.allwork__tools { display: flex; align-items: center; gap: 10px; }
+
+.tsearch { position: relative; display: flex; align-items: center; width: 320px; max-width: 100%; height: 48px; border-radius: 999px; background: var(--bone); color: #1e1e1e; }
+.tsearch svg { position: absolute; left: 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .6; pointer-events: none; }
+.tsearch input { width: 100%; height: 100%; padding: 0 20px 0 46px; border: 0; border-radius: inherit; background: transparent; color: inherit; font: 500 15px/1 var(--f-body); outline: none; }
+.tsearch input::placeholder { color: #6b6c68; }
+.tsearch:focus-within { box-shadow: 0 0 0 3px rgba(196, 63, 240, .45); }
+
+.tcat { position: relative; }
+.tcat__btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 999px; color: #fff; font-size: 15px; font-weight: 700;
+  background: linear-gradient(110deg, #5b3ce0, #c43ff0, #5b3ce0); background-size: 200% 100%; animation: flow-grad 4s linear infinite; }
+.tcat__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.tcat__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tcat__menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 220px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: #2a2a2a; border: 1px solid var(--line-2); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); }
+.tcat__menu button { width: 100%; padding: 11px 14px; border-radius: 10px; text-align: left; font-size: 14px; font-weight: 600; color: var(--bone-2); transition: background .25s, color .25s; }
+.tcat__menu button:hover, .tcat__menu button:focus-visible { background: rgba(255, 255, 255, .07); color: var(--bone); outline: none; }
+.tcat__menu button[aria-checked="true"] { color: #fff; background: rgba(196, 63, 240, .22); }
+.tcat__menu sup { font-size: 10px; margin-left: 2px; }
+
+.tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.tcard { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
+  background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
+              linear-gradient(color-mix(in srgb, var(--glow) 45%, transparent), color-mix(in srgb, var(--glow) 45%, transparent)) border-box;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.tcard::before { content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 60px; z-index: 0; pointer-events: none; border-radius: 50%;
+  background: var(--glow); filter: blur(28px); opacity: 0; transition: opacity .5s; /* glow only shows on hover */ }
+/* each card has its own single border colour (--glow); on hover a bright band of that colour keeps travelling around the card */
+.tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--glow) 70%, transparent);
+  background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
+              conic-gradient(from var(--spin), color-mix(in srgb, var(--glow) 30%, transparent) 0deg, var(--glow) 70deg, var(--glow) 130deg,
+                color-mix(in srgb, var(--glow) 30%, transparent) 200deg, color-mix(in srgb, var(--glow) 30%, transparent) 360deg) border-box;
+  animation: spin-grad 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tcard:hover { animation: none; } }
+.tcard:hover::before { opacity: .8; }
+.tcard.is-more, .tcard.is-hidden { display: none; }
+
+.tcard__media { position: relative; z-index: 1; aspect-ratio: 1 / 1.08; border-radius: 13px; overflow: hidden; background: var(--ink-3); }
+.tcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.tcard__shot { transition: transform 1.2s var(--ease), opacity .5s; }
+.tcard__full { opacity: 0; transition: opacity .5s, object-position 1s var(--ease); }
+.tcard:hover .tcard__shot { transform: scale(1.03); }
+.tcard.is-scrolling .tcard__full { opacity: 1; object-position: 50% 100%; transition: opacity .4s, object-position var(--dur, 6s) linear .2s; }
+.tcard.is-scrolling .tcard__shot { opacity: 0; }
+.tcard__tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 5px 11px; border-radius: 999px; background: rgba(20, 20, 20, .82); color: var(--bone); font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); }
+
+.tcard__body { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; padding: 14px 6px 4px; }
+.tcard__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tcard__brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--bone-2); }
+.tcard__logo { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--glow); color: #fff; font-size: 12px; font-weight: 700; }
+.tcard__badge { font-size: 15px; font-weight: 700; color: var(--bone); }
+.tcard__title { margin: 12px 0 0; font-family: var(--f-body); font-size: clamp(16px, 1.25vw, 19px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.tcard__stack { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--mute); }
+.tcard__desc { display: none; }
+.tcard__btns { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
+
+/* card buttons reuse the site's "Let's talk" button (.btn .btn--small): dark pill with a travelling light border */
+.tcard__btns .btn { flex: 1; min-width: 0; height: 42px; padding: 0 12px; font-size: 14px; }
+.tbtn--more svg { transform: rotate(90deg); }
+.tbtn--more:hover svg { transform: rotate(90deg) scale(1.08); }
+
+.tgrid__empty { margin: 30px 0 0; padding: 40px; border: 1px dashed var(--line-2); border-radius: 20px; text-align: center; color: var(--bone-2); }
+.tgrid__foot { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: clamp(36px, 4vw, 56px); text-align: center; }
+
+/* quick look: a browser window showing the whole page screenshot */
+.tlook { width: min(1100px, 94vw); height: min(86vh, 900px); max-width: none; max-height: none; margin: auto; padding: 0; border: 1px solid var(--line-2); border-radius: 20px; background: #1b1b1b; color: var(--bone); overflow: hidden; }
+.tlook[open] { display: flex; flex-direction: column; animation: look-in .45s var(--ease); }
+.tlook::backdrop { background: rgba(10, 10, 12, .72); backdrop-filter: blur(6px); }
+.tlook__bar { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--line); }
+.tlook__dots { display: flex; gap: 6px; }
+.tlook__dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.tlook__dots i:nth-child(2) { background: #febc2e; }
+.tlook__dots i:nth-child(3) { background: #28c840; }
+.tlook__title { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tlook__close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); transition: background .3s; }
+.tlook__close:hover { background: rgba(255, 255, 255, .08); }
+.tlook__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tlook__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.tlook__body img { display: block; width: 100%; height: auto; }
+@keyframes look-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1200px) { .tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Resume ---------- */
 .resume__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); }
@@ -362,14 +422,11 @@ html.anim [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }
   .pcard--end { width: 72vw; }
   .work__hint { margin-left: 0; }
 
-  .prow a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 20px 0; }
-  .prow a:hover { padding-inline: 0; color: inherit; }
-  .prow a::before { display: none; }
-  .prow__type { grid-column: 1; grid-row: 2; font-size: 14px; }
-  .prow__stack { display: none; }
-  .prow__arrow { grid-column: 2; grid-row: 1 / span 2; }
-  .prow__thumb { display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 14px; margin-top: 12px; }
-  .preview { display: none; }
+  .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .allwork__tools { width: 100%; flex-wrap: wrap; }
+  .tsearch { flex: 1 1 260px; width: auto; }
+  .tcat__btn { white-space: nowrap; }
+  .tlook { width: 100vw; height: 92svh; margin-bottom: 0; border-radius: 20px 20px 0 0; }
 
   .marquee { padding: 18px 0; }
   .contact__card { min-height: 440px; }
@@ -386,3 +443,6 @@ html.anim [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }
   .pill { font-size: 14px; padding: .6em 1.05em; }
   .toss__pills { min-height: 380px; }
 }
+
+/* all work grid: one card per row on small phones (kept last so it wins) */
+@media (max-width: 560px) { .tgrid { grid-template-columns: minmax(0, 1fr); } .tsearch { flex-basis: 100%; } .tcat { flex: 1 1 100%; } .tcat__btn { width: 100%; justify-content: space-between; } .tcat__menu { left: 0; right: 0; } }

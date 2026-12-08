@@ -44,27 +44,18 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Registered so the page can fade smoothly between dark and light sections */
-@property --ink { syntax: "<color>"; inherits: true; initial-value: #1e1e1e; }
-@property --ink-2 { syntax: "<color>"; inherits: true; initial-value: #252525; }
-@property --ink-3 { syntax: "<color>"; inherits: true; initial-value: #2e2e2e; }
-@property --bone { syntax: "<color>"; inherits: true; initial-value: #f4f5f3; }
-@property --bone-2 { syntax: "<color>"; inherits: true; initial-value: #c4c5c1; }
-@property --mute { syntax: "<color>"; inherits: true; initial-value: #8d8e8a; }
-@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(244, 245, 243, .12); }
-@property --line-2 { syntax: "<color>"; inherits: true; initial-value: rgba(244, 245, 243, .24); }
-@property --accent-text { syntax: "<color>"; inherits: true; initial-value: #ff7ab8; }
-@property --accent-2-text { syntax: "<color>"; inherits: true; initial-value: #ffa04d; }
-
-html {
-  transition: --ink .8s ease, --ink-2 .8s ease, --ink-3 .8s ease, --bone .8s ease, --bone-2 .8s ease,
-    --mute .8s ease, --line .8s ease, --line-2 .8s ease, --accent-text .8s ease, --accent-2-text .8s ease;
-}
-html.is-light {
+/* Light sections (About, Resume, FAQ) are always light — no scroll-driven
+   colour change. The tokens are swapped on the section itself, and the white
+   background is painted edge to edge across the full screen width (the
+   border-image trick), not only inside the 1440px content box. */
+[data-theme="light"] {
   --ink: #ffffff; --ink-2: #f4f5f3; --ink-3: #eceee9;
   --bone: #121212; --bone-2: #3d3d3d; --mute: #6e6e6a;
   --line: rgba(18, 18, 18, .12); --line-2: rgba(18, 18, 18, .22);
   --accent-text: #b42fd6; --accent-2-text: #e0560f;
+  background-color: var(--ink);
+  color: var(--bone);
+  border-image: linear-gradient(var(--ink) 0 0) fill 0 / / 0 100vw;
 }
 
 /* ---------- Reset & base ---------- */

@@ -554,16 +554,8 @@
     whenVisible(e, function () { gsap.to(e, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }); }, 0.94);
   });
 
-  /* ---------- page theme: light while a light section fills the middle of the screen ---------- */
-  var lightSecs = $$('[data-theme="light"]');
-  function themeCheck() {
-    var mid = window.innerHeight * 0.5, light = false;
-    for (var i = 0; i < lightSecs.length; i++) {
-      var r = lightSecs[i].getBoundingClientRect();
-      if (r.top < mid && r.bottom > mid) { light = true; break; }
-    }
-    if (light !== doc.classList.contains("is-light")) doc.classList.toggle("is-light", light);
-  }
+  /* Light sections are styled in CSS ([data-theme="light"]) and stay light;
+     there is no scroll-driven page colour change any more. */
 
   /* ---------- about statement: words sharpen from blurred as you scroll ---------- */
   var blurSets = $$(".blur-words").map(function (el) {
@@ -598,7 +590,7 @@
     });
   }
   var frameQueued = false;
-  function onFrame() { frameQueued = false; themeCheck(); blurCheck(); }
+  function onFrame() { frameQueued = false; blurCheck(); }
   function queueFrame() { if (!frameQueued) { frameQueued = true; requestAnimationFrame(onFrame); } }
   window.addEventListener("scroll", queueFrame, { passive: true });
   window.addEventListener("resize", queueFrame);

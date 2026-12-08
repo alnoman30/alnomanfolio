@@ -51,6 +51,30 @@
 
   root.classList.add("has-cursor");
 
+  // A modal <dialog> (quick look) opens in the browser's "top layer", which sits
+  // above every z-index on the page, so the cursor ended up hidden behind it.
+  // Making the cursor a manual popover puts it in the top layer too; re-showing
+  // it after a dialog opens moves it back to the very top.
+  var canTop = typeof cur.showPopover === "function";
+  function raise() {
+    if (!canTop) return;
+    try {
+      if (cur.matches(":popover-open")) cur.hidePopover();
+      cur.showPopover();
+    } catch (err) { /* ignore */ }
+  }
+  if (canTop) {
+    cur.setAttribute("popover", "manual");
+    root.classList.add("cursor-top");
+    raise();
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i].target;
+        if (t.tagName === "DIALOG" && t.open) { raise(); return; }
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ["open"], subtree: true });
+  }
+
   function setState(target) {
     var field = target && target.closest ? target.closest(FIELD_SEL) : null;
     var view = !field && target && target.closest ? target.closest("[data-cursor]") : null;

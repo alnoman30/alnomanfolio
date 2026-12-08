@@ -212,6 +212,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Custom cursor: liquid blob (fine pointers only) ---------- */
 .cursor { display: none; }
 html.has-cursor .cursor { display: block; position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; mix-blend-mode: difference; }
+/* cursor.js turns .cursor into a manual popover so it lives in the browser's top layer,
+   above modal <dialog>s like the quick look. Undo the default popover box styles. */
+html.has-cursor .cursor[popover] { inset: auto; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+/* fallback for browsers without popover support: show the normal cursor inside open modals */
+html.has-cursor:not(.cursor-top) dialog[open], html.has-cursor:not(.cursor-top) dialog[open] * { cursor: revert !important; }
 /* hide the system cursor, but keep the normal text cursor in form fields */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable=true]) { cursor: text !important; }

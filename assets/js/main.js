@@ -711,23 +711,7 @@
     });
   }
 
-  /* ---------- custom cursor ---------- */
-  if (finePointer) {
-    doc.classList.add("has-cursor");
-    var cur = $(".cursor"), dot = $(".cursor__dot"), ring = $(".cursor__ring"), label = $(".cursor__label");
-    var dX = gsap.quickTo(dot, "x", { duration: 0.1 }), dY = gsap.quickTo(dot, "y", { duration: 0.1 });
-    var rX = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" }), rY = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
-    window.addEventListener("mousemove", function (e) { dX(e.clientX); dY(e.clientY); rX(e.clientX); rY(e.clientY); }, { passive: true });
-    document.addEventListener("mouseover", function (e) {
-      var v = e.target.closest("[data-cursor]");
-      var h = e.target.closest("a, button, summary, label, .pill");
-      cur.classList.toggle("is-view", !!v);
-      cur.classList.toggle("is-hover", !v && !!h);
-      if (v) label.textContent = v.dataset.cursor;
-    });
-    document.addEventListener("mouseleave", function () { gsap.to(cur, { opacity: 0, duration: 0.2 }); });
-    document.addEventListener("mouseenter", function () { gsap.to(cur, { opacity: 1, duration: 0.2 }); });
-  }
+  /* custom cursor lives in assets/js/cursor.js */
 
   /* ---------- keep trigger positions honest ---------- */
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });

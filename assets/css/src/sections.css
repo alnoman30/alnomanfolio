@@ -207,10 +207,11 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .tlook[open] { display: flex; flex-direction: column; animation: look-in .45s var(--ease); }
 .tlook::backdrop { background: rgba(10, 10, 12, .72); backdrop-filter: blur(6px); }
 .tlook__bar { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--line); }
-.tlook__dots { display: flex; gap: 6px; }
-.tlook__dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-.tlook__dots i:nth-child(2) { background: #febc2e; }
-.tlook__dots i:nth-child(3) { background: #28c840; }
+/* window "dots" are the site's doodles (red, yellow, green order kept) */
+.tlook__dots { display: flex; gap: 6px; flex: none; }
+.tlook__dots i { width: 20px; height: 20px; background: url(../images/doodles/doodle-3.svg) center / contain no-repeat; }
+.tlook__dots i:nth-child(2) { background-image: url(../images/doodles/doodle-1.svg); }
+.tlook__dots i:nth-child(3) { background-image: url(../images/doodles/doodle-4.svg); }
 .tlook__title { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tlook__close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); transition: background .3s; }
 .tlook__close:hover { background: rgba(255, 255, 255, .08); }

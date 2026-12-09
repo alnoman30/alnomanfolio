@@ -1,137 +1,210 @@
 /* ==========================================================================
-   WELCOME CHAT POPUP  (assets/js/chat-popup.js)
-   A scripted "hello" chat card: Noman's photo and name, three short
-   messages that type in one by one, and quick replies. No third-party
-   service, nothing is sent anywhere.
+   CHAT ASSISTANT  (assets/js/chat-popup.js)
+   Always dark, whatever the section theme, so it reads the same over the
+   light and dark sections. Charcoal, Syne type, off-white buttons and a
+   soft white spinning border, no pink (--spin and spin-grad live in
+   src/base.css).
    ========================================================================== */
-
 .wchat {
-  position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 140;
-  width: min(400px, calc(100vw - 28px));
-  padding: 18px 18px 16px;
-  border-radius: 24px;
-  background: rgba(30, 30, 30, .94);
-  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid transparent; /* the moving border is drawn by .wchat::before */
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .03) inset, 0 0 40px -12px rgba(255, 79, 163, .35);
-  color: #f4f5f3; font-family: var(--f-body, "Syne", system-ui, sans-serif);
-  opacity: 0; transform: translateY(18px) scale(.96); transform-origin: bottom right;
-  pointer-events: none; visibility: hidden;
-  transition: opacity .45s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .55s;
+  --w-bg: #1e1e1e; --w-bg-2: #262626; --w-bg-3: #2e2e2e; --w-line: rgba(244, 245, 243, .09);
+  --w-text: #f4f5f3; --w-mute: #8d8e8a; --w-accent: #f4f5f3; --w-accent-ink: #1e1e1e; --w-accent-hover: #ffffff;
+  --w-wa: #25d366; --w-wa-ink: #062b16;
+  --w-ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed; right: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-right)); bottom: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-bottom)); z-index: 140;
+  font-family: var(--f-body, "Syne", system-ui, sans-serif); color: var(--w-text);
+  -webkit-font-smoothing: antialiased;
 }
-.wchat.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.wchat * { box-sizing: border-box; }
 
-/* Moving border: the same conic gradient and spin as the header "Let's talk"
-   button (.btn in src/base.css). Drawn on a masked layer so the card keeps
-   its see-through blurred background. --spin and spin-grad live in base.css. */
-.wchat::before {
+/* ---------- launcher: Noman's photo, turns into a close button when open ---------- */
+.wchat__launch {
+  position: relative; display: block; width: 62px; height: 62px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(244, 245, 243, .35); background: var(--w-bg); color: var(--w-accent-ink);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .5s var(--w-ease), transform .6s var(--w-ease), box-shadow .3s, background .3s;
+}
+.wchat.is-ready .wchat__launch { opacity: 1; transform: none; pointer-events: auto; }
+.wchat.is-ready .wchat__launch:hover { transform: scale(1.06); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6), 0 0 0 4px rgba(244, 245, 243, .12); }
+.wchat__launch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.wchat__launch img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: opacity .3s, transform .4s var(--w-ease); }
+.wchat__icon { position: absolute; display: grid; place-items: center; border-radius: 50%; transition: opacity .3s, transform .4s var(--w-ease); }
+.wchat__icon svg { width: 100%; height: 100%; }
+.wchat__icon--chat { right: -5px; bottom: -5px; width: 24px; height: 24px; padding: 4px; background: var(--w-accent); color: var(--w-accent-ink); box-shadow: 0 0 0 3px var(--w-bg); }
+.wchat__icon--close { inset: 0; padding: 19px; opacity: 0; transform: rotate(-90deg) scale(.6); }
+.wchat__dot { position: absolute; top: 1px; right: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px var(--w-bg); }
+.wchat__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: wchat-ping 2.4s ease-out infinite; }
+@keyframes wchat-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+.wchat[data-open="true"] .wchat__launch { background: var(--w-accent); border-color: var(--w-accent); color: var(--w-accent-ink); }
+.wchat[data-open="true"] .wchat__launch img, .wchat[data-open="true"] .wchat__icon--chat, .wchat[data-open="true"] .wchat__dot { opacity: 0; transform: scale(.6); }
+.wchat[data-open="true"] .wchat__icon--close { opacity: 1; transform: none; }
+
+/* ---------- greeting bubble ---------- */
+.wchat__nudge {
+  position: absolute; right: 0; bottom: 78px; width: 262px; padding: 14px 34px 14px 16px; border-radius: 18px 18px 5px 18px;
+  background: var(--w-bg-2); border: 1px solid var(--w-line); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); cursor: pointer;
+  opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 100% 100%; pointer-events: none;
+  transition: opacity .4s var(--w-ease), transform .5s var(--w-ease);
+}
+.wchat__nudge.is-in { opacity: 1; transform: none; pointer-events: auto; }
+.wchat__nudge p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #c4c5c1; }
+.wchat__nudge strong { display: block; margin-bottom: 2px; color: var(--w-text); font-weight: 700; }
+.wchat__nudge-x { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; padding: 4px; border: 0; border-radius: 50%; background: transparent; color: var(--w-mute); cursor: pointer; }
+.wchat__nudge-x:hover { background: var(--w-bg-3); color: var(--w-text); }
+.wchat__nudge-x svg { width: 100%; height: 100%; }
+.wchat__nudge-short { display: none; }
+
+/* ---------- window ---------- */
+.wchat__panel {
+  position: absolute; right: 0; bottom: 78px; width: 392px; height: min(610px, calc(100vh - 124px));
+  display: flex; flex-direction: column; border-radius: 24px;
+  background: rgba(30, 30, 30, .95); border: 1px solid transparent; /* the moving border is drawn by ::before */
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 30px 80px -18px rgba(0, 0, 0, .7);
+  opacity: 0; transform: translateY(14px) scale(.97); transform-origin: 100% 100%; pointer-events: none; visibility: hidden;
+  transition: opacity .35s var(--w-ease), transform .5s var(--w-ease), visibility 0s .5s;
+}
+.wchat[data-open="true"] .wchat__panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .35s var(--w-ease), transform .5s var(--w-ease), visibility 0s; }
+.wchat__panel::before {
   content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
   padding: 1px; border-radius: inherit;
-  background: conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, #ff8a1f 50deg, #ffffff 85deg, #ff4fa3 120deg, rgba(255, 255, 255, .1) 170deg,
-    rgba(255, 255, 255, .1) 230deg, #c43ff0 290deg, rgba(255, 255, 255, .1) 360deg);
+  background: conic-gradient(from var(--spin, 0deg), rgba(255, 255, 255, .1) 0deg, rgba(255, 255, 255, .45) 60deg, #ffffff 90deg, rgba(255, 255, 255, .45) 120deg, rgba(255, 255, 255, .1) 180deg,
+    rgba(255, 255, 255, .1) 240deg, rgba(255, 255, 255, .5) 290deg, rgba(255, 255, 255, .1) 340deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: spin-grad 4s linear infinite;
 }
+.wchat__panel > * { position: relative; z-index: 1; }
 
-.wchat__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-right: 34px; }
-.wchat__avatar { position: relative; flex: none; width: 46px; height: 46px; }
-.wchat__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 122, 184, .6); }
-.wchat__avatar::after {
-  content: ""; position: absolute; right: -1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%;
-  background: #22c55e; border: 2px solid #1e1e1e;
+.wchat__head {
+  display: flex; align-items: center; gap: 11px; padding: 15px 14px 14px 16px; border-bottom: 1px solid var(--w-line);
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(135deg, rgba(244, 245, 243, .07), rgba(244, 245, 243, 0) 75%);
 }
-.wchat__name { margin: 0; font-weight: 700; font-size: 16px; letter-spacing: -.01em; line-height: 1.2; }
-.wchat__time { margin-left: 6px; font-weight: 400; font-size: 12px; color: #8d8e8a; }
-.wchat__status { margin: 2px 0 0; font-size: 12px; color: #8d8e8a; }
-
-.wchat__close {
-  position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 30px; height: 30px;
-  border-radius: 50%; border: 0; background: transparent; color: #c4c5c1; cursor: pointer;
-  transition: background .25s, color .25s;
+.wchat__avatar { position: relative; flex: none; width: 42px; height: 42px; }
+.wchat__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(244, 245, 243, .3); }
+.wchat__avatar i { position: absolute; right: -1px; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: #f5b83d; border: 2px solid var(--w-bg); }
+.wchat__avatar i.is-on { background: #22c55e; }
+.wchat__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wchat__who strong { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.wchat__status { font-size: 12px; line-height: 1.35; color: var(--w-mute); }
+.wchat__wa {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px;
+  background: rgba(37, 211, 102, .14); color: var(--w-wa); font-size: 12.5px; font-weight: 700; text-decoration: none;
+  transition: background .25s;
 }
-.wchat__close:hover, .wchat__close:focus-visible { background: rgba(244, 245, 243, .1); color: #fff; }
-.wchat__close svg { width: 16px; height: 16px; }
+.wchat__wa:hover { background: rgba(37, 211, 102, .24); }
+.wchat__wa svg { width: 15px; height: 15px; }
+.wchat__x { flex: none; width: 32px; height: 32px; padding: 8px; border: 0; border-radius: 50%; background: transparent; color: #c4c5c1; cursor: pointer; transition: background .25s, color .25s; }
+.wchat__x:hover { background: rgba(244, 245, 243, .1); color: #fff; }
+.wchat__x svg { width: 100%; height: 100%; }
 
-.wchat__body {
-  display: flex; flex-direction: column; gap: 8px; max-height: min(52vh, 360px); overflow-y: auto;
-  overscroll-behavior: contain; scrollbar-width: none;
+/* ---------- messages ---------- */
+.wchat__log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; scrollbar-color: var(--w-bg-3) transparent; }
+.wchat__msg { display: flex; flex-direction: column; max-width: 86%; animation: wchat-in .45s var(--w-ease) both; }
+.wchat__msg--bot { align-self: flex-start; }
+.wchat__msg--me { align-self: flex-end; align-items: flex-end; }
+@keyframes wchat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.wchat__bubble { padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.wchat__msg--bot .wchat__bubble { background: var(--w-bg-3); border: 1px solid rgba(244, 245, 243, .08); border-top-left-radius: 6px; color: #e9eae6; }
+.wchat__msg--me .wchat__bubble { background: var(--w-accent); color: var(--w-accent-ink); border-top-right-radius: 6px; }
+.wchat__bubble a { color: var(--w-text); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(244, 245, 243, .45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.wchat__bubble a:hover { text-decoration-color: var(--w-text); }
+.wchat__msg--typing .wchat__bubble { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.wchat__msg--typing i { width: 6px; height: 6px; border-radius: 50%; background: #c4c5c1; animation: wchat-dots 1s infinite ease-in-out; }
+.wchat__msg--typing i:nth-child(2) { animation-delay: .15s; }
+.wchat__msg--typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes wchat-dots { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+/* cards inside the assistant's messages */
+.wchat__plans, .wchat__work, .wchat__card { margin-top: 6px; width: 100%; min-width: 252px; }
+.wchat__plans { display: grid; gap: 6px; }
+.wchat__plans div { padding: 10px 12px; border-radius: 12px; background: var(--w-bg-2); border: 1px solid var(--w-line); }
+.wchat__plans b { display: block; font-size: 13.5px; font-weight: 700; }
+.wchat__plans span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--w-mute); }
+.wchat__work { display: grid; gap: 6px; }
+.wchat__work a {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 10px 12px; border-radius: 12px;
+  background: var(--w-bg-2); border: 1px solid var(--w-line); color: var(--w-text); text-decoration: none; transition: border-color .25s, background .25s;
 }
-.wchat__body::-webkit-scrollbar { display: none; }
-
-.wchat__msg {
-  align-self: flex-start; max-width: 88%; margin: 0; padding: 10px 14px;
-  border-radius: 6px 18px 18px 18px;
-  background: #2e2e2e; border: 1px solid rgba(244, 245, 243, .08);
-  font-size: 15px; line-height: 1.45; overflow-wrap: anywhere;
-  animation: wchat-in .45s cubic-bezier(.22, 1, .36, 1) both;
+.wchat__work a:hover { border-color: rgba(244, 245, 243, .35); background: rgba(244, 245, 243, .06); }
+.wchat__work b { font-size: 13.5px; font-weight: 700; }
+.wchat__work span { grid-column: 1; font-size: 12.5px; color: var(--w-mute); }
+.wchat__work svg { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--w-mute); }
+.wchat__card { padding: 12px; border-radius: 14px; background: var(--w-bg-2); border: 1px solid var(--w-line); display: grid; gap: 8px; }
+.wchat__preview {
+  margin: 0; max-height: 150px; overflow: auto; padding: 10px 11px; border-radius: 10px; background: #171717;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c4c5c1; white-space: pre-wrap;
 }
-.wchat__msg + .wchat__msg:not(.wchat__msg--me) { border-top-left-radius: 18px; }
-.wchat__msg--me {
-  align-self: flex-end; border-radius: 18px 6px 18px 18px;
-  background: var(--accent, #c43ff0); border-color: transparent; color: #fff;
+.wchat__go, .wchat__alt {
+  display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .2s, filter .2s, background .25s, color .25s;
 }
+.wchat__go { background: var(--w-wa); color: var(--w-wa-ink); }
+.wchat__go--cv { background: var(--w-accent); color: var(--w-accent-ink); }
+.wchat__go:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.wchat__alt { height: 36px; background: transparent; color: var(--w-mute); font-weight: 600; font-size: 13px; }
+.wchat__alt:hover { color: var(--w-text); background: var(--w-bg-3); }
+.wchat__go svg, .wchat__alt svg { width: 17px; height: 17px; }
 
-/* typing dots */
-.wchat__typing { display: inline-flex; gap: 4px; align-items: center; padding: 14px 16px; }
-.wchat__typing span { width: 6px; height: 6px; border-radius: 50%; background: #c4c5c1; animation: wchat-dot 1s infinite ease-in-out; }
-.wchat__typing span:nth-child(2) { animation-delay: .15s; }
-.wchat__typing span:nth-child(3) { animation-delay: .3s; }
-
-.wchat__hint { display: flex; align-items: center; gap: 6px; margin: 14px 0 8px; font-size: 12px; color: #8d8e8a; animation: wchat-in .45s cubic-bezier(.22, 1, .36, 1) both; }
-.wchat__hint svg { width: 13px; height: 13px; }
-
-.wchat__replies { display: flex; flex-wrap: nowrap; gap: 6px; }
-.wchat__reply {
-  flex: none; white-space: nowrap;
-  padding: 9px 13px; border-radius: 999px; cursor: pointer;
-  border: 1px solid rgba(244, 245, 243, .14); background: rgba(244, 245, 243, .06); color: #f4f5f3;
-  font: 600 14px/1.2 var(--f-body, "Syne", system-ui, sans-serif); text-decoration: none;
-  animation: wchat-in .45s cubic-bezier(.22, 1, .36, 1) both;
+/* ---------- quick replies and input ---------- */
+.wchat__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 4px 16px 10px; }
+.wchat__chips:empty { display: none; }
+.wchat__chip {
+  padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(244, 245, 243, .14); background: rgba(244, 245, 243, .06);
+  color: var(--w-text); font: 600 13px/1.2 var(--f-body, "Syne", system-ui, sans-serif); cursor: pointer;
+  animation: wchat-in .4s var(--w-ease) both; animation-delay: calc(var(--i, 0) * 45ms);
   transition: background .25s, border-color .25s, transform .25s;
 }
-.wchat__reply:hover, .wchat__reply:focus-visible { background: rgba(255, 122, 184, .18); border-color: rgba(255, 122, 184, .6); transform: translateY(-1px); }
-.wchat__reply--accent { background: var(--accent, #c43ff0); border-color: var(--accent, #c43ff0); color: #fff; }
-.wchat__reply--accent:hover, .wchat__reply--accent:focus-visible { background: #d65af5; border-color: #d65af5; }
+.wchat__chip:hover { background: rgba(244, 245, 243, .14); border-color: rgba(244, 245, 243, .4); transform: translateY(-1px); }
+.wchat__chip--primary { background: var(--w-accent); border-color: var(--w-accent); color: var(--w-accent-ink); }
+.wchat__chip--primary:hover { background: var(--w-accent-hover); border-color: var(--w-accent-hover); }
+.wchat__chip:focus-visible, .wchat__x:focus-visible, .wchat__wa:focus-visible, .wchat__go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-@keyframes wchat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes wchat-dot { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.wchat__form { display: flex; align-items: center; gap: 8px; margin: 0 12px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--w-bg-2); border: 1px solid var(--w-line); transition: border-color .25s; }
+.wchat__form:focus-within { border-color: rgba(244, 245, 243, .4); }
+.wchat__form input { flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: transparent; color: var(--w-text); font: 500 14px/1.4 var(--f-body, "Syne", system-ui, sans-serif); }
+.wchat__form input::placeholder { color: #6f706c; }
+.wchat__form button { flex: none; width: 36px; height: 36px; padding: 9px; border: 0; border-radius: 50%; background: var(--w-accent); color: var(--w-accent-ink); cursor: pointer; transition: background .2s, transform .2s; }
+.wchat__form button:hover { background: var(--w-accent-hover); transform: scale(1.05); }
+.wchat__form button svg { width: 100%; height: 100%; }
+.wchat__foot { margin: 0; padding: 9px 16px 12px; font-size: 11px; color: #6f706c; text-align: center; }
+.wchat__foot a { color: var(--w-mute); }
 
-/* ---------- minimised: round avatar button ---------- */
-.wchat-launcher {
-  position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 140;
-  width: 62px; height: 62px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 2px solid rgba(255, 122, 184, .7); background: #1e1e1e;
-  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .6), 0 0 28px -6px rgba(255, 79, 163, .45);
-  opacity: 0; transform: scale(.6); pointer-events: none; visibility: hidden;
-  transition: opacity .35s cubic-bezier(.22, 1, .36, 1), transform .45s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .45s;
+/* ---------- phones: the window fills the screen ---------- */
+@media (max-width: 560px) {
+  .wchat { right: 12px; bottom: 12px; }
+  .wchat__launch { width: 56px; height: 56px; }
+  .wchat__icon--close { padding: 17px; }
+  .wchat__panel {
+    position: fixed; inset: 0; width: auto; height: 100%; border-radius: 0;
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(24px);
+  }
+  .wchat__panel::before { display: none; }
+  .wchat__head { border-radius: 0; }
+  .wchat[data-open="true"] .wchat__launch { opacity: 0; pointer-events: none; }
+  .wchat__status { font-size: 11.5px; }
+  .wchat__wa span { display: none; }
+  .wchat__wa { width: 32px; padding: 0; justify-content: center; }
+  /* a one-line pill instead of a three-line card, so it doesn't cover the page */
+  .wchat__nudge { width: auto; max-width: calc(100vw - 90px); bottom: 66px; padding: 8px 30px 8px 12px; border-radius: 14px 14px 4px 14px; white-space: nowrap; }
+  .wchat__nudge p { font-size: 13px; line-height: 1.25; }
+  .wchat__nudge strong { display: inline; margin: 0 2px 0 0; }
+  .wchat__nudge-long { display: none; }
+  .wchat__nudge-short { display: inline; }
+  .wchat__nudge-x { top: 50%; right: 6px; width: 20px; height: 20px; margin-top: -10px; }
 }
-.wchat-launcher.is-shown { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: .15s, .15s, 0s; }
-.wchat-launcher.is-shown:hover { transform: scale(1.06); }
-.wchat-launcher img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-.wchat-launcher::after {
-  content: ""; position: absolute; right: 1px; bottom: 3px; width: 14px; height: 14px; border-radius: 50%;
-  background: #22c55e; border: 2px solid #1e1e1e;
-}
-
-@media (max-width: 480px) {
-  .wchat { right: 10px; left: 10px; bottom: 10px; width: auto; padding: 16px 14px 14px; border-radius: 20px; }
-  .wchat__msg { font-size: 14px; }
-  .wchat__reply { font-size: 13px; padding: 8px 11px; }
-  .wchat-launcher { right: 12px; bottom: 12px; width: 56px; height: 56px; }
-}
-@media (max-width: 359px) {
-  .wchat__replies { flex-wrap: wrap; }
-}
+html.wchat-lock, html.wchat-lock body { overflow: hidden; }
 
 /* phones / touch: freeze the border spin, same as the header buttons */
 @media (max-width: 900px), (hover: none) {
-  .wchat::before { animation-play-state: paused; }
+  .wchat__panel::before { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wchat::before { animation: none; }
-  .wchat, .wchat__msg, .wchat__hint, .wchat__reply, .wchat-launcher { transition: none; animation: none; }
-  .wchat__typing span { animation: none; opacity: .6; }
+  .wchat__msg, .wchat__chip, .wchat__panel::before, .wchat__dot::after { animation: none; }
+  .wchat__panel, .wchat__launch, .wchat__nudge { transition: opacity .2s; transform: none !important; }
 }
+@media print { .wchat { display: none; } }

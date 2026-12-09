@@ -8,6 +8,8 @@
 
    Desktop: the card drops down right under the header "Music" button.
    Phones / small screens: the card opens in the middle of the screen.
+   The page behind keeps scrolling while the player is open, and the card
+   stays on screen even when the header slides away on scroll.
    ========================================================================= */
 (function () {
   "use strict";
@@ -55,7 +57,6 @@
     var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
-  function lenis(method) { if (window.__lenis && window.__lenis[method]) window.__lenis[method](); }
 
   /* iTunes Search API via JSONP (works on any static host, no CORS setup) */
   var jsonpId = 0;
@@ -325,11 +326,21 @@
 
   /* ---------- placement: under the button on desktop, centred on phones ---------- */
   var desktop = window.matchMedia("(min-width: 901px)");
+  var nav = trigger.closest(".nav");
+  // how far the header is currently slid up (it hides on scroll down)
+  function navShift() {
+    if (!nav) return 0;
+    var t = getComputedStyle(nav).transform;
+    if (!t || t === "none") return 0;
+    try { return new DOMMatrixReadOnly(t).m42; } catch (err) { return 0; }
+  }
   function place() {
     card.style.left = card.style.top = "";
     var r = trigger.getBoundingClientRect();
     var w = card.offsetWidth, h = card.offsetHeight, gap = 12, edge = 16;
-    var top = r.bottom + gap;
+    // measure from where the button sits when the header is shown, so the
+    // card keeps its place even if the header is hidden at that moment
+    var top = r.bottom - navShift() + gap;
     var fits = desktop.matches && top + h <= window.innerHeight - edge;
     root.classList.toggle("is-anchored", fits);
     if (!fits) return;
@@ -351,10 +362,6 @@
     root.setAttribute("aria-hidden", "false");
     root.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
-    // keep the page scrollbar visible: the CSS for html.mp-open overrides
-    // Lenis's "overflow: hidden" while it is stopped
-    document.documentElement.classList.add("mp-open");
-    lenis("stop");
     setTimeout(function () { playBtn.focus({ preventScroll: true }); }, 60);
   }
   function close() {
@@ -364,35 +371,21 @@
     root.setAttribute("aria-hidden", "true");
     root.setAttribute("inert", "");
     trigger.setAttribute("aria-expanded", "false");
-    lenis("start");
-    document.documentElement.classList.remove("mp-open");
-    trigger.focus({ preventScroll: true });
+    if (card.contains(document.activeElement)) trigger.focus({ preventScroll: true });
   }
 
-  /* While open, the page behind must not scroll. The scrollbar stays visible,
-     so block wheel / touch / keyboard scrolling here instead of hiding it
-     (also covers the case where Lenis is off, e.g. reduced motion). */
-  function onSeek(t) { return t && t.closest && t.closest(".mplayer__seek"); }
-  root.addEventListener("wheel", function (e) { if (isOpen) e.preventDefault(); }, { passive: false });
-  root.addEventListener("touchmove", function (e) { if (isOpen && !onSeek(e.target)) e.preventDefault(); }, { passive: false });
-  var SCROLL_KEYS = { " ": 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
-  document.addEventListener("keydown", function (e) {
-    if (!isOpen || !SCROLL_KEYS[e.key]) return;
-    var t = e.target;
-    if (onSeek(t)) return;                                         // the seek bar uses these keys
-    if (e.key === " " && t && t.closest && t.closest("button")) return;   // space presses buttons
-    e.preventDefault();
-  });
+  /* The page behind is NOT locked: wheel, touch, keyboard and the scrollbar
+     all keep scrolling it while the player is open. The header may hide on
+     scroll; the card is fixed to the screen, so it stays where it is.
+     A click anywhere outside the card (except the Music button) closes it. */
   trigger.addEventListener("click", function () { isOpen ? close() : open(); });
-  document.addEventListener("keydown", function (e) {
+  document.addEventListener("click", function (e) {
     if (!isOpen) return;
-    if (e.key === "Escape") { e.preventDefault(); close(); return; }
-    if (e.key === "Tab") {
-      var f = $$("button:not([disabled]), input", card).filter(function (el) { return el.tabIndex !== -1; });
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
+    if (card.contains(e.target) || trigger.contains(e.target)) return;
+    close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (isOpen && e.key === "Escape") { e.preventDefault(); close(); }
   });
 
   layout();

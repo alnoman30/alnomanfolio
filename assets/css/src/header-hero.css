@@ -82,8 +82,11 @@
 
 /* ---------- Music player modal (frosted glass card) ---------- */
 .mplayer { position: fixed; inset: 0; z-index: 145; display: grid; place-items: center; padding: 20px; visibility: hidden; pointer-events: none; transition: visibility 0s linear .5s; }
-.mplayer.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
-.mplayer__scrim { position: absolute; inset: 0; background: rgba(8, 8, 8, .38); opacity: 0; transition: opacity .45s var(--ease); }
+/* the page behind stays scrollable and clickable while the player is open:
+   only the card itself takes pointer events, the scrim is just a tint */
+.mplayer.is-open { visibility: visible; transition-delay: 0s; }
+.mplayer.is-open .mplayer__card { pointer-events: auto; }
+.mplayer__scrim { position: absolute; inset: 0; background: rgba(8, 8, 8, .38); opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
 .mplayer.is-open .mplayer__scrim { opacity: 1; }
 .mplayer__card {
   position: relative; width: min(340px, 100%); padding: 22px 22px 20px; border-radius: 40px; color: #ffffff;
@@ -97,15 +100,11 @@
 /* desktop: dropdown under the header button */
 .mplayer.is-anchored { display: block; padding: 0; }
 .mplayer.is-anchored .mplayer__scrim { background: transparent; }
-.mplayer.is-anchored .mplayer__card { position: absolute; transform-origin: var(--arrow-x, 50%) 0; transform: translateY(-10px) scale(.96); }
+.mplayer.is-anchored .mplayer__card { position: absolute; top: 80px !important; transform-origin: var(--arrow-x, 50%) 0; transform: translateY(-10px) scale(.96); }
 .mplayer.is-anchored.is-open .mplayer__card { transform: none; }
 .mplayer__close { position: absolute; top: 14px; right: 14px; z-index: 20; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .1); transition: background .3s; }
 .mplayer__close:hover { background: rgba(255, 255, 255, .22); }
 .mplayer__close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-
-/* While the player is open, Lenis is stopped (wheel/touch scrolling is blocked)
-   but the page scrollbar stays visible: no hidden scrollbar, no layout jump. */
-html.mp-open.lenis.lenis-stopped { overflow: visible; overflow-x: clip; }
 
 /* the deck: front cover bottom-left, the rest fan out up and to the right.
    Swipe / drag the covers left or right to change the song. */

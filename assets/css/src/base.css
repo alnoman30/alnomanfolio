@@ -122,9 +122,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
   font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--mute);
 }
-.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
-.eyebrow--dot::before { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(255, 106, 61, .2); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(255, 106, 61, 0); } }
+/* small doodle badge in front of every eyebrow label */
+.eyebrow::before {
+  content: ""; flex: none; width: 18px; height: 18px;
+  background: url("../images/doodles/doodle-5.svg") center / contain no-repeat;
+}
+/* "available" eyebrows: the doodle keeps a soft pulsing ring */
+.eyebrow--dot::before { border-radius: 50%; box-shadow: 0 0 0 3px rgba(1, 180, 253, .22); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(1, 180, 253, 0); } }
 
 /* Handwritten sticker: a tilted marker-yellow label */
 .hand {

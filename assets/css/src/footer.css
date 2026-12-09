@@ -5,6 +5,25 @@
    ========================================================================== */
 
 .footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #ff7ab8; --accent-2-text: #ffa04d; }
+/* ---------- Soft navy haze ----------
+   A quiet dark-to-navy glow that only sits in the empty band at the top of
+   the footer (above the big name). Navy is the deep blue from the name's
+   gradient; it fades to the plain dark background well before the letters. */
+.footer::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: -10%; right: -10%; top: -60px; height: clamp(220px, 24vw, 380px);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(42, 47, 154, .55), transparent 75%),
+    linear-gradient(to bottom, rgba(30, 33, 92, .45), transparent);
+  filter: blur(50px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%);
+}
+.footer > * { position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .footer::before { height: 200px; filter: blur(36px); }
+}
+
 .footer__top { display: flex; justify-content: flex-end; align-items: center; }
 .footer__up { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 1px solid var(--line-2); transition: background .35s, color .35s, border-color .35s; }
 .footer__up svg { width: 22px; height: 22px; transition: transform .5s var(--ease); }

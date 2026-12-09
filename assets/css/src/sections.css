@@ -158,21 +158,22 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .tcat__menu sup { font-size: 10px; margin-left: 2px; }
 
 .tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
-/* every card uses the same border colour (Aahari's orange); --glow still colours each card's logo dot */
-.tcard { --edge: #ff8a1f; position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
+/* every card has the same soft white border; on hover a white light travels around it,
+   the same moving border as the chat popup (--glow still colours each card's logo dot) */
+.tcard { --edge: #ffffff; position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
-              linear-gradient(color-mix(in srgb, var(--edge) 45%, transparent), color-mix(in srgb, var(--edge) 45%, transparent)) border-box;
+              linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) border-box;
   transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .tcard::before { content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 60px; z-index: 0; pointer-events: none; border-radius: 50%;
-  background: var(--edge); filter: blur(28px); opacity: 0; transition: opacity .5s; /* glow only shows on hover */ }
-/* on hover a bright band of the border colour keeps travelling around the card */
-.tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--edge) 70%, transparent);
+  background: var(--edge); filter: blur(28px); opacity: 0; transition: opacity .5s; /* soft white glow only shows on hover */ }
+/* on hover a bright white band keeps travelling around the card (same gradient as .wchat__panel::before) */
+.tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(255, 255, 255, .28);
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
-              conic-gradient(from var(--spin), color-mix(in srgb, var(--edge) 30%, transparent) 0deg, var(--edge) 70deg, var(--edge) 130deg,
-                color-mix(in srgb, var(--edge) 30%, transparent) 200deg, color-mix(in srgb, var(--edge) 30%, transparent) 360deg) border-box;
-  animation: spin-grad 3s linear infinite; }
+              conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, rgba(255, 255, 255, .45) 60deg, #ffffff 90deg, rgba(255, 255, 255, .45) 120deg, rgba(255, 255, 255, .1) 180deg,
+                rgba(255, 255, 255, .1) 240deg, rgba(255, 255, 255, .5) 290deg, rgba(255, 255, 255, .1) 340deg) border-box;
+  animation: spin-grad 4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .tcard:hover { animation: none; } }
-.tcard:hover::before { opacity: .8; }
+.tcard:hover::before { opacity: .22; }
 .tcard.is-more, .tcard.is-hidden { display: none; }
 
 .tcard__media { position: relative; z-index: 1; aspect-ratio: 1 / 1.08; border-radius: 13px 13px 0 0; overflow: hidden; background: var(--ink-3); }

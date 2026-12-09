@@ -698,6 +698,15 @@
     gsap.fromTo(cardImg, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".contact__card", start: "top bottom", end: "bottom top", scrub: true } });
   }
 
+  /* ---------- footer: the navy haze fades in as the footer scrolls into view ---------- */
+  var footer = $(".footer");
+  if (footer) {
+    gsap.fromTo(footer, { "--haze": 0 }, {
+      "--haze": 1, ease: "none",
+      scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
+    });
+  }
+
   /* ---------- magnetic buttons ---------- */
   if (finePointer) {
     $$("[data-magnetic]").forEach(function (el) {

@@ -650,7 +650,7 @@
         if (v !== 0) dir = v > 0 ? 1 : -1;
         var boost = 1 + Math.min(Math.abs(v) / 300, 5);
         gsap.to(loop, { timeScale: dir * boost, duration: 0.2, overwrite: true, onComplete: function () { gsap.to(loop, { timeScale: dir, duration: 1.2, ease: "power2.out" }); } });
-        gsap.to(".marquee__item", { skewX: gsap.utils.clamp(-8, 8, v / -250), duration: 0.4, overwrite: true });
+        gsap.to(".marquee__item span", { skewX: gsap.utils.clamp(-8, 8, v / -250), duration: 0.4, overwrite: true });
       }
     });
   }

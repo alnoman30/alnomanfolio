@@ -9,8 +9,12 @@
 .marquee__track { display: flex; width: max-content; }
 .marquee__item { display: flex; align-items: center; gap: 42px; padding-right: 42px; white-space: nowrap; font-family: var(--f-head); font-weight: 400; text-transform: none; font-size: clamp(38px, 5.6vw, 86px); line-height: 1.05; }
 .marquee__item .serif { text-transform: none; font-size: 1em; }
-.marquee__item b { display: inline-grid; color: var(--accent-2); }
-.marquee__item b svg { width: .42em; height: .42em; }
+/* doodle badges between the words, sized to the text height */
+.marquee__doodle { display: block; flex: none; width: .82em; height: .82em; }
+/* soft fade on both edges (overlays, so the dark band itself stays solid) */
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; width: clamp(70px, 14vw, 240px); pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--ink) 0%, transparent 100%); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--ink) 0%, transparent 100%); }
 html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 

@@ -36,26 +36,7 @@
   var hint = $(".work__hint");
   if (hint && window.innerWidth <= 900) hint.firstChild.textContent = "Swipe to explore ";
 
-  /* ---------- background music (kept from the previous site) ---------- */
-  var musicBtn = $("#music-toggle");
-  var audio = $("#bg-audio");
-  if (musicBtn && audio) {
-    audio.volume = 0.5;
-    musicBtn.addEventListener("click", function () {
-      if (audio.paused) {
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () { setMusic(false); });
-        setMusic(true);
-      } else {
-        audio.pause();
-        setMusic(false);
-      }
-    });
-  }
-  function setMusic(on) {
-    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    musicBtn.setAttribute("aria-label", on ? "Pause background music" : "Play background music");
-  }
+  /* background music: see music-player.js */
 
   /* ---------- mobile menu ---------- */
   var burger = $(".nav__burger");

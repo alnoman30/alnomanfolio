@@ -77,7 +77,7 @@
         }, 8000);
       })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=13" />
+    <link rel="stylesheet" href="assets/css/style.css?v=15" />
     <link rel="stylesheet" href="assets/css/chat-popup.css?v=3" />
 
     <!-- Structured data -->
@@ -379,7 +379,7 @@
         <span class="nav__mark" aria-hidden="true">N</span><span class="nav__logo-text">Noman<span>.</span></span>
       </a>
       <div class="nav__right">
-        <button id="music-toggle" class="music" type="button" aria-pressed="false" aria-label="Play background music">
+        <button id="music-toggle" class="music" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mplayer" aria-label="Open music player">
           <span class="music__btn" aria-hidden="true">
             <svg class="music__play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg class="music__pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -387,7 +387,6 @@
           <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="music__label" aria-hidden="true">Music</span>
         </button>
-        <audio id="bg-audio" src="assets/sounds/track.mp3" loop preload="none"></audio>
         <a href="#contact" class="btn btn--accent btn--small" data-magnetic><span class="btn__label">Let's talk</span></a>
         <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
       </div>
@@ -1122,12 +1121,53 @@
       </div>
     </footer>
 
+    <!-- ============================================================
+         MUSIC PLAYER (opens from the header "Music" button)
+    ============================================================= -->
+    <div class="mplayer" id="mplayer" role="dialog" aria-modal="true" aria-labelledby="mplayer-title" aria-hidden="true" inert>
+      <div class="mplayer__scrim" data-mp-close></div>
+      <div class="mplayer__card">
+        <button class="mplayer__close" type="button" aria-label="Close music player" data-mp-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="mplayer__stack" aria-hidden="true"></div>
+        <div class="mplayer__meta">
+          <p class="mplayer__title" id="mplayer-title">&nbsp;</p>
+          <p class="mplayer__artist">&nbsp;</p>
+        </div>
+        <div class="mplayer__controls">
+          <button type="button" class="mplayer__skip" data-mp="back" aria-label="Back 15 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 1 1-7.1 5.1" /><path d="M12 1.8 8.6 4.5 12 7.2" /><text x="12" y="15.6" text-anchor="middle">15</text></svg>
+          </button>
+          <button type="button" data-mp="prev" aria-label="Previous song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M11.5 6.2v11.6L3.6 12zM20.4 6.2v11.6L12.5 12z" /></svg>
+          </button>
+          <button type="button" class="mplayer__play" data-mp="play" aria-label="Play">
+            <svg class="mplayer__i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.2v13.6L19 12z" /></svg>
+            <svg class="mplayer__i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="6.2" y="5" width="3.8" height="14" rx="1.2" /><rect class="f" x="14" y="5" width="3.8" height="14" rx="1.2" /></svg>
+          </button>
+          <button type="button" data-mp="next" aria-label="Next song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12.5 6.2v11.6l7.9-5.8zM3.6 6.2v11.6l7.9-5.8z" /></svg>
+          </button>
+          <button type="button" class="mplayer__skip" data-mp="fwd" aria-label="Forward 15 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 1 0 7.1 5.1" /><path d="M12 1.8l3.4 2.7L12 7.2" /><text x="12" y="15.6" text-anchor="middle">15</text></svg>
+          </button>
+        </div>
+        <div class="mplayer__progress">
+          <input class="mplayer__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+          <div class="mplayer__times"><span data-mp-cur>0:00</span><span data-mp-left>-0:00</span></div>
+        </div>
+      </div>
+      <audio id="bg-audio" preload="none"></audio>
+    </div>
+
     <script src="assets/js/vendor/gsap.min.js" defer></script>
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/vendor/SplitText.min.js" defer></script>
     <script src="assets/js/vendor/lenis.min.js" defer></script>
-    <script src="assets/js/main.js?v=10" defer></script>
+    <script src="assets/js/main.js?v=11" defer></script>
     <script src="assets/js/cursor.js?v=2" defer></script>
+    <script src="assets/js/music-player.js?v=2" defer></script>
     <script>
       /* gallery scripts are not needed for the first screen: load them after the page */
       window.addEventListener("load", function () {

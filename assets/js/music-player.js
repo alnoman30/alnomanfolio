@@ -43,6 +43,7 @@
   var seeking = false;
   var lookups = null;
   var isOpen = false;
+  var justSwiped = false;
   audio.volume = 0.6;
 
   /* ---------- helpers ---------- */
@@ -97,7 +98,11 @@
     el.innerHTML = '<span class="mplayer__ph"><b></b><small></small></span>';
     $("b", el).textContent = t.title;
     $("small", el).textContent = t.artist;
-    el.addEventListener("click", function () { var k = (i - index + n) % n; if (k) go(i, !audio.paused); });
+    el.addEventListener("click", function () {
+      if (justSwiped) return;   // a drag just ended on this cover: not a click
+      var k = (i - index + n) % n;
+      if (k) go(i, !audio.paused);
+    });
     stack.appendChild(el);
     return el;
   });
@@ -107,6 +112,7 @@
     var img = new Image();
     img.alt = "";
     img.decoding = "async";
+    img.draggable = false;
     img.onload = function () { covers[i].classList.add("has-art"); };
     img.onerror = function () {
       img.remove();
@@ -138,6 +144,72 @@
       });
     }
   }
+
+  /* ---------- swipe the covers: left = next song, right = previous ----------
+     Works with touch, mouse drag and pen (pointer events). The front cover
+     follows the finger, then the deck moves on (or springs back if the swipe
+     was too short). A plain tap / click still works as before. */
+  var drag = null;
+  var SWIPE_MIN = 45;      // px the finger must travel to change the song
+  var DRAG_START = 8;      // px before a press counts as a drag (taps stay taps)
+
+  function setDrag(dx) {
+    var front = covers[index];
+    front.style.setProperty("--dx", dx + "px");
+    front.style.setProperty("--dr", (dx / 22) + "deg");
+  }
+  function clearDrag() {
+    covers.forEach(function (el) { el.style.removeProperty("--dx"); el.style.removeProperty("--dr"); });
+  }
+
+  stack.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    justSwiped = false;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, active: false };
+  });
+  stack.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dx) < DRAG_START || Math.abs(dx) < Math.abs(dy)) return;
+      drag.active = true;
+      stack.classList.add("is-dragging");
+      try { stack.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    }
+    e.preventDefault();
+    drag.dx = dx;
+    setDrag(dx);
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag;
+    drag = null;
+    if (!d.active) return;
+    justSwiped = true;   // swallow the click that follows the drag
+    setTimeout(function () { justSwiped = false; }, 0);
+    stack.classList.remove("is-dragging");
+    clearDrag();
+    if (e.type !== "pointercancel" && Math.abs(d.dx) >= SWIPE_MIN) {
+      go(index + (d.dx < 0 ? 1 : -1), !audio.paused);
+    }
+  }
+  stack.addEventListener("pointerup", endDrag);
+  stack.addEventListener("pointercancel", endDrag);
+  stack.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  // trackpad: a sideways two-finger swipe over the covers changes the song too
+  // (one song per gesture: the momentum tail of the same swipe is ignored)
+  var lastWheel = 0, wheelFired = false;
+  stack.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now - lastWheel > 300) wheelFired = false;   // a new gesture
+    lastWheel = now;
+    if (wheelFired || Math.abs(e.deltaX) < 10) return;
+    wheelFired = true;
+    go(index + (e.deltaX > 0 ? 1 : -1), !audio.paused);
+  }, { passive: false });
 
   /* ---------- playback ---------- */
   function setPlaying(on) {
@@ -279,6 +351,9 @@
     root.setAttribute("aria-hidden", "false");
     root.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
+    // keep the page scrollbar visible: the CSS for html.mp-open overrides
+    // Lenis's "overflow: hidden" while it is stopped
+    document.documentElement.classList.add("mp-open");
     lenis("stop");
     setTimeout(function () { playBtn.focus({ preventScroll: true }); }, 60);
   }
@@ -290,8 +365,24 @@
     root.setAttribute("inert", "");
     trigger.setAttribute("aria-expanded", "false");
     lenis("start");
+    document.documentElement.classList.remove("mp-open");
     trigger.focus({ preventScroll: true });
   }
+
+  /* While open, the page behind must not scroll. The scrollbar stays visible,
+     so block wheel / touch / keyboard scrolling here instead of hiding it
+     (also covers the case where Lenis is off, e.g. reduced motion). */
+  function onSeek(t) { return t && t.closest && t.closest(".mplayer__seek"); }
+  root.addEventListener("wheel", function (e) { if (isOpen) e.preventDefault(); }, { passive: false });
+  root.addEventListener("touchmove", function (e) { if (isOpen && !onSeek(e.target)) e.preventDefault(); }, { passive: false });
+  var SCROLL_KEYS = { " ": 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen || !SCROLL_KEYS[e.key]) return;
+    var t = e.target;
+    if (onSeek(t)) return;                                         // the seek bar uses these keys
+    if (e.key === " " && t && t.closest && t.closest("button")) return;   // space presses buttons
+    e.preventDefault();
+  });
   trigger.addEventListener("click", function () { isOpen ? close() : open(); });
   document.addEventListener("keydown", function (e) {
     if (!isOpen) return;

@@ -252,69 +252,52 @@ html:not(.anim) .timeline__line i { transform: none; }
 .tk__items li:hover { transform: translateY(-3px); border-color: var(--bone); }
 .tk__items img { width: 20px; height: 20px; object-fit: contain; }
 
-/* ---------- Gallery (off screen): draggable zoom grid ----------
-   Based on the "draggable zoom grid gallery" (GSAP Draggable + Flip).
-   A big canvas of photos/videos drifts on its own and can be dragged
-   (with inertia). Four zoom levels at the bottom. Click a picture and it
-   flies to the left half of the screen with its caption on the right.
-   Logic: assets/js/gallery-grid.js. Without JS the source list shows as
-   a plain wrapping grid. */
-.zg { position: relative; padding-top: clamp(84px, 9vw, 130px); }
+/* ---------- Gallery (off screen): photo wheel ----------
+   Photos/videos stand on the rim of a big wheel; only its top shows, like a fan
+   of cards. Scrolling turns it, dragging spins it, a card lifts on hover and
+   opens on click. Every size below is a share of --d (the wheel diameter).
+   Logic: assets/js/gallery-wheel.js. Without JS the source list is a plain
+   strip that scrolls sideways. */
+.zg { position: relative; padding-top: clamp(72px, 5.4vw, 96px); }
 .zg__head { position: relative; z-index: 3; padding: 0 var(--gutter); text-align: center; }
-.zg__head .title { font-size: clamp(56px, 9.5vw, 144px); }
-.zg__note { margin: 18px auto 0; max-width: 380px; color: var(--bone-2); }
+.zg__note { margin: 18px auto 0; max-width: 420px; color: var(--bone-2); }
+.zg__cta { margin-top: clamp(24px, 2.4vw, 36px); }
 
 .zg__viewport {
-  position: relative; margin-top: clamp(40px, 5vw, 72px);
-  height: 100vh; height: 100svh; min-height: 560px; max-height: 980px;
-  overflow: hidden; background: var(--ink); cursor: grab;
-  -webkit-user-select: none; user-select: none;
+  --d: min(85vw, 1760px);
+  /* full-bleed, so the outer cards are never cut at the sides */
+  position: relative; width: 100vw; left: 50%; margin: clamp(8px, .8vw, 16px) 0 0 -50vw;
+  height: calc(var(--d) * .37); overflow: hidden; cursor: grab;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none;
 }
-body.zg-dragging, body.zg-dragging .zg__viewport { cursor: grabbing; }
-.zg__canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
-.zg__item, .zg__media { position: absolute; margin: 0; overflow: hidden; background: var(--ink-3); border-radius: 6px; cursor: pointer; }
-.zg__item { transition: opacity .6s ease; }
-.zg__item.is-out { opacity: .12; }
-.zg__item.is-wait { opacity: 0; pointer-events: none; }      /* picture still loading (weak network) */
-.zg__item.is-broken { display: none; }                      /* file failed: never show an empty tile */
-.zg__item img, .zg__item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
-.zg__item:has(video)::after {      /* small "video" badge */
+body.zg-dragging, body.zg-dragging .zg__viewport, body.zg-dragging .zg__card { cursor: grabbing; }
+.zg__wheel { position: absolute; left: 50%; top: calc(var(--d) * .52); width: 0; height: 0; will-change: transform; }
+.zg__slot {
+  position: absolute; width: calc(var(--d) * .188); height: calc(var(--d) * .235);
+  left: calc(var(--d) * -.094); top: calc(var(--d) * -.235); transform-origin: 50% 100%;
+  transform: rotate(var(--a)) translateY(calc(var(--d) * -.235));
+}
+.zg__card {
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 8px;
+  background: var(--ink-3); box-shadow: -2px 6px 20px 14px rgba(0, 0, 0, .2); cursor: pointer;
+  transition: transform .25s ease-out;
+}
+.zg__card img, .zg__card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.zg__card:has(video)::after {      /* small "video" badge */
   content: ""; position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%;
   background: rgba(18, 18, 18, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 13px no-repeat;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-/* no-JS fallback: the source list as a simple grid */
-.zg__viewport:not(.is-ready) { height: auto; max-height: none; min-height: 0; cursor: auto; padding: 0 var(--gutter) 40px; }
-.zg__viewport:not(.is-ready) .zg__canvas { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.zg__viewport:not(.is-ready) .zg__media { position: relative; aspect-ratio: 4 / 5; }
-.zg__viewport:not(.is-ready) .zg__media img, .zg__viewport:not(.is-ready) .zg__media video { width: 100%; height: 100%; object-fit: cover; }
-.zg__viewport:not(.is-ready) .zg__controls, .zg__viewport:not(.is-ready) .zg__fade { display: none; }
-
-.zg__fade {
-  position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background:
-    linear-gradient(180deg, var(--ink) 0%, transparent 16%, transparent 84%, var(--ink) 100%),
-    linear-gradient(90deg, var(--ink) 0%, transparent 10%, transparent 90%, var(--ink) 100%);
+.zg__slot:focus-within { z-index: 40 !important; }
+@media (hover: hover) and (pointer: fine) {
+  .zg__slot:hover { z-index: 41 !important; }
+  body:not(.zg-dragging) .zg__card:hover { transform: translateY(-14px) scale(1.05); }
 }
 
-/* zoom controls */
-.zg__controls {
-  position: absolute; left: 50%; bottom: 22px; z-index: 4; translate: -50% 0;
-  display: flex; align-items: center; gap: 6px; cursor: auto;
-}
-.zg__pct, .zg__switch {
-  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  background: rgba(30, 30, 30, .72); border: 1px solid rgba(244, 245, 243, .16); border-radius: 999px;
-  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .7);
-}
-.zg__pct { min-width: 64px; padding: 10px 14px; text-align: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f4f5f3; }
-.zg__switch { display: flex; gap: 2px; padding: 5px; }
-.zg__switch button {
-  position: relative; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #9a9b97; transition: color .3s, background .3s;
-}
-.zg__switch button:hover { color: #f4f5f3; }
-.zg__switch button.is-current { color: #fff; background: linear-gradient(110deg, #ff8a1f, #ff4fa3, #c43ff0); box-shadow: inset 0 1px rgba(255, 255, 255, .35); }
+/* before / without the script: the source list as a sideways strip of the same height */
+.zg__viewport:not(.is-ready) { overflow-x: auto; cursor: auto; touch-action: auto; }
+.zg__canvas { display: flex; gap: 12px; height: 100%; padding: 0 var(--gutter) 24px; }
+.zg__media { flex: none; height: 100%; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: 8px; background: var(--ink-3); }
+.zg__media img, .zg__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* opened photo: split screen */
 .zg-open { position: fixed; inset: 0; z-index: 160; display: flex; opacity: 0; pointer-events: none; }
@@ -345,9 +328,7 @@ body.zg-dragging, body.zg-dragging .zg__viewport { cursor: grabbing; }
 .zg-fly.is-open { pointer-events: auto; cursor: pointer; }
 
 @media (max-width: 700px) {
-  .zg__viewport { height: 78svh; min-height: 480px; }
-  .zg__switch button { padding: 7px 9px; font-size: 11px; letter-spacing: .03em; }
-  .zg__pct { display: none; }
+  .zg__viewport { --d: 225vw; margin-top: 28px; }
   .zg-open { flex-direction: column; }
   .zg-open__left, .zg-open__right { width: 100%; }
   .zg-open__left { height: 64%; padding: 72px 20px 12px; }

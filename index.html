@@ -77,7 +77,7 @@
         }, 8000);
       })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=18" />
+    <link rel="stylesheet" href="assets/css/style.css?v=19" />
     <link rel="stylesheet" href="assets/css/chat-popup.css?v=6" />
 
     <!-- Structured data -->
@@ -360,22 +360,8 @@
       <symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
     </svg>
 
-    <!-- Preloader -->
-    <div class="loader" aria-hidden="true">
-      <div class="loader__col"></div>
-      <div class="loader__col"><span class="loader__lead">Web</span></div>
-      <div class="loader__col">
-        <span class="loader__words">
-          <span class="loader__stack">
-            <span class="loader__word">Design</span>
-            <span class="loader__word">Animation</span>
-            <span class="loader__word">Apps</span>
-            <span class="loader__word">Developer</span>
-          </span>
-        </span>
-      </div>
-      <div class="loader__col"></div>
-    </div>
+    <!-- Preloader: four stacked curtains that slide up one after another -->
+    <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
     <div class="grain" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -979,16 +965,19 @@
       <!-- ============================================================
            OFF SCREEN (gallery)
       ============================================================= -->
-      <section class="zg" aria-labelledby="gallery-title" data-zgrid>
+      <section class="zg" aria-labelledby="gallery-title" data-zwheel>
         <div class="zg__head">
           <p class="eyebrow">Off screen</p>
           <h2 class="title split" id="gallery-title">Beyond <span class="serif">the code</span></h2>
           <p class="hand-note"><span class="hand" style="--r:3deg">the human behind the code</span></p>
-          <p class="zg__note" data-reveal>Abdullah Al Noman away from the keyboard: bikes, cafés, friends and the occasional cat. More on <a class="link" href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+          <p class="zg__note" data-reveal>Abdullah Al Noman away from the keyboard: bikes, cafés, friends and the occasional cat.</p>
+          <div class="zg__cta" data-reveal>
+            <a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer" class="btn btn--accent" data-magnetic><span class="btn__label">Follow on Instagram</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
         </div>
 
-        <!-- Draggable zoom grid (assets/js/gallery-grid.js). The list below is the source:
-             the script repeats it across the grid. Add a video like this (muted mp4, ~720px, a few seconds):
+        <!-- Photo wheel (assets/js/gallery-wheel.js). The list below is the source: cards on the
+             wheel are filled from it in order. Add a video like this (muted mp4, ~720px, a few seconds):
              <figure class="zg__media"><video src="assets/images/gallery/clip.mp4" muted loop playsinline preload="none" aria-label="Short description"></video></figure> -->
         <div class="zg__viewport" data-cursor="Drag">
           <div class="zg__canvas">
@@ -1024,16 +1013,6 @@
             <figure class="zg__media"><video src="assets/images/gallery/friends-hangout.mp4" data-poster="assets/images/gallery/friends-hangout-poster.webp" muted loop playsinline preload="none" aria-label="Hangout with friends video"></video></figure>
             <figure class="zg__media"><img src="assets/images/gallery/eid-night-with-friends.webp" alt="Noman with friends on Eid night" width="480" height="600" loading="lazy" decoding="async" /></figure>
             <figure class="zg__media"><img src="assets/images/gallery/noman-with-red-car.webp" alt="Abdullah Al Noman with a red car" width="480" height="600" loading="lazy" decoding="async" /></figure>
-          </div>
-          <div class="zg__fade" aria-hidden="true"></div>
-          <div class="zg__controls" role="group" aria-label="Gallery zoom">
-            <span class="zg__pct" aria-live="polite">60%</span>
-            <div class="zg__switch">
-              <button type="button" data-zoom="0.3">Zoom out</button>
-              <button type="button" data-zoom="0.6" class="is-current">Normal</button>
-              <button type="button" data-zoom="1">Zoom in</button>
-              <button type="button" data-zoom="fit">Fit</button>
-            </div>
           </div>
         </div>
 
@@ -1173,14 +1152,14 @@
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/vendor/SplitText.min.js" defer></script>
     <script src="assets/js/vendor/lenis.min.js" defer></script>
-    <script src="assets/js/main.js?v=13" defer></script>
+    <script src="assets/js/main.js?v=14" defer></script>
     <script src="assets/js/cursor.js?v=2" defer></script>
     <script src="assets/js/music-player.js?v=3" defer></script>
     <script src="assets/js/click-sound.js?v=1" defer></script>
     <script>
-      /* gallery scripts are not needed for the first screen: load them after the page */
+      /* the gallery script is not needed for the first screen: load it after the page */
       window.addEventListener("load", function () {
-        var list = ["assets/js/vendor/Draggable.min.js", "assets/js/vendor/InertiaPlugin.min.js", "assets/js/gallery-grid.js?v=2"];
+        var list = ["assets/js/gallery-wheel.js?v=1"];
         (function next(i) {
           if (i === list.length) { if (window.ScrollTrigger) ScrollTrigger.refresh(); return; }
           var sc = document.createElement("script"); sc.src = list[i];

@@ -408,9 +408,7 @@
 
   /* ---------- preloader → intro ---------- */
   var loader = $(".loader");
-  var cols = $$(".loader__col");
-  var loaderText = [".loader__lead", ".loader__words"];
-  var steps = Math.max($$(".loader__word").length - 1, 0);
+  var layers = $$(".loader i").reverse();   // top curtain first
   var imgReady = new Promise(function (res) {
     var im = $(".hero__portrait img");
     if (!im || im.complete) return res();
@@ -419,13 +417,8 @@
     setTimeout(res, 1500);
   });
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  var loadTl = gsap.timeline();
-  // the words fade in while the stack scrolls through every word in one smooth move, then holds
-  loadTl.to(loaderText, { opacity: 1, duration: 1.2, ease: "power1.out" })
-    .to(".loader__stack", { yPercent: steps ? -100 * steps / (steps + 1) : 0, duration: 1.5, ease: "power3.inOut" }, 0.35)
-    .to({}, { duration: 0.45 });
-
-  Promise.all([new Promise(function (r) { loadTl.eventCallback("onComplete", r); }), imgReady, fontsReady]).then(intro);
+  // the curtains simply cover the page until the hero photo and fonts are ready
+  Promise.all([imgReady, fontsReady]).then(intro);
 
   function intro() {
     var tl = gsap.timeline({
@@ -437,10 +430,8 @@
         checkPending();
       }
     });
-    // text lifts away, then the columns retract upwards in two pairs (1 + 3, then 2 + 4)
-    tl.to(loaderText, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" })
-      .to([cols[0], cols[2]], { scaleY: 0, duration: 0.9, ease: "power4.inOut" }, "-=.05")
-      .to([cols[1], cols[3]], { scaleY: 0, duration: 0.9, ease: "power4.inOut" }, "<.12")
+    // curtains slide up in quick succession, so their colours trail behind as stripes
+    tl.to(layers, { yPercent: -110, duration: 1, stagger: 0.08, ease: "expo.inOut" }, 0.15)
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
       .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
       .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")

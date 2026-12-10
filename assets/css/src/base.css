@@ -104,14 +104,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Accent words in titles: filled with the "Let's talk" gradient (same as the footer name) */
 .title .serif, .marquee__item .serif, .hero__tagline .serif, .pcard--end .serif, .contact__title .serif,
-.zg-open__title .serif, .loader__word:last-child {
+.zg-open__title .serif {
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
   padding-bottom: .06em; /* room for descenders inside the clipped fill */
 }
 /* Split titles animate letter by letter, so each letter carries its own slice of
    the gradient: main.js sets --gw (phrase width) and --gx (letter offset). */
-.split .serif { background: none; padding-bottom: 0; }
+html.anim .split .serif { background: none; padding-bottom: 0; } /* only when main.js splits the letters */
 .split .serif .c {
   background: var(--grad-text); background-size: var(--gw, 100%) 100%; background-repeat: no-repeat;
   background-position: calc(var(--gx, 0px) * -1) 0;
@@ -238,27 +238,16 @@ html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkb
 .cursor.is-visible.is-field .cursor__dot, .cursor.is-visible.is-field .cursor__ring { opacity: 0; }
 
 /* ---------- Preloader ---------- */
-/* Four dark columns split by thin lines. "Web" sits left of the centre line, a word stack
-   scrolls past on the right of it and stops on "Developer". On exit the columns retract
-   upwards in two staggered pairs (see the preloader part of main.js). */
-.loader {
-  position: fixed; inset: 0; z-index: 180; display: flex; pointer-events: none;
-  color: var(--bone); font-family: var(--f-head); font-weight: 400;
-  font-size: clamp(26px, 3.6vw, 54px); line-height: 1.2; letter-spacing: -.01em;
-}
+/* Four curtains stacked on top of each other: the dark one covers the page, the coloured
+   ones wait behind it. main.js slides them up one after another, 0.08s apart, so they
+   trail as stripes. The middle two are shorter, which makes the stripes uneven. */
+.loader { position: fixed; inset: 0; z-index: 180; overflow: hidden; pointer-events: none; }
 html:not(.anim) .loader { display: none; }
-.loader__col {
-  position: relative; flex: 1 1 0; display: flex; align-items: center;
-  background: var(--ink); transform-origin: 50% 0;
-}
-.loader__col + .loader__col { border-left: 1px solid var(--line-2); }
-.loader__col:nth-child(2) { justify-content: flex-end; }
-.loader__lead { display: block; padding-right: .3em; white-space: nowrap; }
-.loader__words { display: block; height: 1.2em; padding-left: .3em; overflow: hidden; white-space: nowrap; }
-.loader__stack { display: block; }
-.loader__word { display: block; height: 1.2em; }
-.loader__word:last-child { width: fit-content; } /* keeps the gradient fill to the word itself */
-.loader__lead, .loader__words { opacity: 0; }
+.loader i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+.loader i:nth-child(1) { background: #ff8a1f; }
+.loader i:nth-child(2) { background: #c43ff0; height: 90%; }
+.loader i:nth-child(3) { background: #5b3ce0; height: 80%; }
+.loader i:nth-child(4) { background: #121212; }
 
 /* ---------- Split text (built by JS) ---------- */
 /* The mask gets generous padding so descenders (j, p, q, y) and italic overhangs are never cut.

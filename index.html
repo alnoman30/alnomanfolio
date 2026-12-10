@@ -77,7 +77,7 @@
         }, 8000);
       })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=19" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20" />
     <link rel="stylesheet" href="assets/css/chat-popup.css?v=6" />
 
     <!-- Structured data -->
@@ -360,8 +360,21 @@
       <symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
     </svg>
 
-    <!-- Preloader: four stacked curtains that slide up one after another -->
-    <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <!-- Preloader: "Web + scrolling word" on top of four stacked curtains that slide up one after another -->
+    <div class="loader" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <div class="loader__text">
+        <span class="loader__lead">Web</span>
+        <span class="loader__words">
+          <span class="loader__stack">
+            <span class="loader__word">Design</span>
+            <span class="loader__word">Animation</span>
+            <span class="loader__word">Apps</span>
+            <span class="loader__word">Developer</span>
+          </span>
+        </span>
+      </div>
+    </div>
 
     <div class="grain" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span></span></div>
@@ -1152,7 +1165,7 @@
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/vendor/SplitText.min.js" defer></script>
     <script src="assets/js/vendor/lenis.min.js" defer></script>
-    <script src="assets/js/main.js?v=14" defer></script>
+    <script src="assets/js/main.js?v=15" defer></script>
     <script src="assets/js/cursor.js?v=2" defer></script>
     <script src="assets/js/music-player.js?v=3" defer></script>
     <script src="assets/js/click-sound.js?v=1" defer></script>

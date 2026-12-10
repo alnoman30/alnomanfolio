@@ -104,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Accent words in titles: filled with the "Let's talk" gradient (same as the footer name) */
 .title .serif, .marquee__item .serif, .hero__tagline .serif, .pcard--end .serif, .contact__title .serif,
-.zg-open__title .serif {
+.zg-open__title .serif, .loader__word:last-child {
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
   padding-bottom: .06em; /* room for descenders inside the clipped fill */
@@ -248,6 +248,17 @@ html:not(.anim) .loader { display: none; }
 .loader i:nth-child(2) { background: #c43ff0; height: 90%; }
 .loader i:nth-child(3) { background: #5b3ce0; height: 80%; }
 .loader i:nth-child(4) { background: #121212; }
+/* "Web" stays put while a word stack scrolls past next to it and stops on "Developer" */
+.loader__text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .28em;
+  color: #f4f5f3; font-family: var(--f-head); font-weight: 400; white-space: nowrap;
+  font-size: clamp(32px, 4.4vw, 68px); line-height: 1.2; letter-spacing: -.01em;
+}
+.loader__lead, .loader__words { display: block; opacity: 0; } /* faded in by main.js */
+.loader__words { height: 1.2em; overflow: hidden; }
+.loader__stack { display: block; will-change: transform; }
+.loader__word { display: block; height: 1.2em; }
+.loader__word:last-child { width: fit-content; padding-bottom: 0; } /* keeps the gradient fill to the word itself */
 
 /* ---------- Split text (built by JS) ---------- */
 /* The mask gets generous padding so descenders (j, p, q, y) and italic overhangs are never cut.

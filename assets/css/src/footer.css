@@ -1,10 +1,10 @@
 /* ==========================================================================
    FOOTER
    A dark closing band: back-to-top, a giant name whose hero-colour
-   "Let's talk" gradient flows left to right in a smooth wave, then a quiet bottom row.
+   blue gradient flows left to right in a smooth wave, then a quiet bottom row.
    ========================================================================== */
 
-.footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #ff7ab8; --accent-2-text: #ffa04d; }
+.footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #a3afff; --accent-2-text: var(--g-ice); }
 /* ---------- Soft navy haze ----------
    A quiet dark-to-navy glow that only sits in the empty band at the top of
    the footer (above the big name). Navy is the deep blue from the name's
@@ -40,14 +40,14 @@ html.anim .footer { --haze: 0; }
 
 /* ---------- Big name ----------
    Plain, full-opacity type filled with the hero colours. The gradient is a
-   seamless tile (it starts and ends on white) that slides from left to right
+   seamless tile (it starts and ends on the same step) that slides from left to right
    in an endless, smooth wave. */
 .footer__big {
   display: flex; justify-content: space-between; gap: .16em; margin: 46px 0 30px; user-select: none;
   font-family: var(--f-head); font-weight: 400; text-transform: none; font-size: clamp(64px, 18.6vw, 360px); line-height: .95; letter-spacing: -.03em;
   padding: .04em 0 .06em;
   color: transparent; -webkit-text-fill-color: transparent;
-  background: linear-gradient(90deg, #ff8a1f 0%, #ff4d4d 17%, #ff4fa3 34%, #c43ff0 50%, #5b3ce0 66%, #2a2f9a 83%, #ff8a1f 100%);
+  background: var(--grad-name);
   background-size: 50% 100%; background-repeat: repeat-x;
   -webkit-background-clip: text; background-clip: text;
   animation: footer-wave 9s linear infinite;

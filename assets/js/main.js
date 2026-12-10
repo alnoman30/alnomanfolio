@@ -301,7 +301,7 @@
       if (!en[0].isIntersecting) return;
       io.disconnect();
       var sc = document.createElement("script");
-      sc.src = "assets/js/footer-water.js";
+      sc.src = "assets/js/footer-water.js?v=2";
       document.head.appendChild(sc);
     }, { rootMargin: "600px 0px" });
     io.observe(foot);

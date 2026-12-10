@@ -10,9 +10,11 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  /* Charcoal ground, soft off-white text (Zenvia-style), with the warm
-     "Let's talk" gradient (orange > coral > pink > magenta > violet > navy)
-     as the accent. Light sections swap --ink and --bone (see html.is-light). */
+  /* Charcoal ground, soft off-white text, with one blue family built around
+     #5661ff as the accent. Every gradient on the site uses the --g tokens below.
+     The WebGL shaders cannot read CSS, so assets/js/footer-water.js and
+     assets/js/contact-gradient.js repeat the same values: change them together.
+     Light sections swap --ink and --bone (see [data-theme="light"]). */
   --ink: #1e1e1e;           /* background */
   --ink-2: #252525;
   --ink-3: #2e2e2e;         /* secondary surface */
@@ -22,14 +24,22 @@
   --line: rgba(244, 245, 243, .12);
   --line-2: rgba(244, 245, 243, .24);
 
-  --accent: #c43ff0;        /* primary accent: fills, highlights */
-  --accent-2: #ff6a3d;      /* warm coral: dots, small details */
-  --accent-text: #ff7ab8;   /* pink used as text on charcoal */
-  --accent-2-text: #ffa04d;
+  --g-ice: #b9d0ff;         /* lightest step */
+  --g-sky: #86a2ff;
+  --g-soft: #6f86ff;        /* lightest step that still carries white text */
+  --g-base: #5661ff;        /* brand colour */
+  --g-deep: #4340ea;
+  --g-navy: #2f2ba8;        /* darkest step */
+
+  --accent: var(--g-base);  /* primary accent: fills, highlights */
+  --accent-2: #8fa5ff;      /* lighter blue: dots, small details */
+  --accent-text: #a3afff;   /* blue used as text on charcoal */
+  --accent-2-text: var(--g-ice);
   --on-accent: #ffffff;     /* text on accent fills */
-  --grad: linear-gradient(100deg, #ff8a1f, #ff4d4d, #ff4fa3, #c43ff0, #5b3ce0, #2a2f9a);
-  --grad-loop: linear-gradient(110deg, #ff8a1f, #ff4fa3, #c43ff0, #5b3ce0, #c43ff0, #ff4fa3, #ff8a1f);
-  --grad-text: linear-gradient(90deg, #ff8a1f 0%, #ff4d4d 24%, #ff4fa3 46%, #c43ff0 70%, #5b3ce0 100%); /* accent words in titles */
+  --grad: linear-gradient(100deg, var(--g-ice), var(--g-sky), var(--g-base), var(--g-deep));
+  --grad-loop: linear-gradient(110deg, var(--g-soft), var(--g-base), var(--g-deep), var(--g-base), var(--g-soft));
+  --grad-text: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 32%, var(--g-base) 100%); /* accent words in titles */
+  --grad-name: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 17%, var(--g-base) 34%, var(--g-deep) 50%, var(--g-base) 66%, var(--g-sky) 83%, var(--g-ice) 100%); /* big names: loops seamlessly */
 
   /* Type: Marcellus (headlines and accent words), Syne (text, UI and notes) */
   --f-body: "Syne", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -52,7 +62,8 @@
   --ink: #ffffff; --ink-2: #f4f5f3; --ink-3: #eceee9;
   --bone: #121212; --bone-2: #3d3d3d; --mute: #6e6e6a;
   --line: rgba(18, 18, 18, .12); --line-2: rgba(18, 18, 18, .22);
-  --accent-text: #b42fd6; --accent-2-text: #e0560f;
+  --accent-text: var(--g-deep); --accent-2-text: var(--g-deep);
+  --grad-text: linear-gradient(90deg, var(--g-soft) 0%, var(--g-base) 45%, #3733c9 100%); /* deeper steps, readable on white */
   background-color: var(--ink);
   color: var(--bone);
   border-image: linear-gradient(var(--ink) 0 0) fill 0 / / 0 100vw;
@@ -102,7 +113,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .title .serif { font-size: 1em; letter-spacing: -.02em; }
 
-/* Accent words in titles: filled with the "Let's talk" gradient (same as the footer name) */
+/* Accent words in titles: filled with the blue gradient */
 .title .serif, .marquee__item .serif, .hero__tagline .serif, .pcard--end .serif, .contact__title .serif,
 .zg-open__title .serif, .loader__word:last-child {
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text;
@@ -151,7 +162,7 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
 
 /* ---------- Moving gradients (shared) ----------
    --spin turns the conic gradient used for glowing borders; flow-grad slides
-   a seamless violet gradient used for icon circles and active pills. */
+   a seamless blue gradient used for icon circles and active pills. */
 @property --spin { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 @keyframes spin-grad { to { --spin: 360deg; } }
 @keyframes flow-grad { to { background-position: 200% 0; } }
@@ -164,7 +175,7 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
 
 /* ---------- Buttons ----------
    Dark pill with a thin border of light that travels around it, and a round
-   violet icon on the left whose gradient keeps flowing. */
+   white icon on the left whose gradient keeps flowing. */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   height: 56px; padding: 0 26px; border-radius: 999px; isolation: isolate;
@@ -172,13 +183,13 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
   border: 1px solid transparent;
   background:
     linear-gradient(180deg, #262626, #161616) padding-box,
-    conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, #ff8a1f 50deg, #ffffff 85deg, #ff4fa3 120deg, rgba(255, 255, 255, .1) 170deg,
-      rgba(255, 255, 255, .1) 230deg, #c43ff0 290deg, rgba(255, 255, 255, .1) 360deg) border-box;
+    conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, var(--g-sky) 50deg, #ffffff 85deg, var(--g-base) 120deg, rgba(255, 255, 255, .1) 170deg,
+      rgba(255, 255, 255, .1) 230deg, var(--g-base) 290deg, rgba(255, 255, 255, .1) 360deg) border-box;
   box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
   animation: spin-grad 4s linear infinite;
   transition: box-shadow .4s var(--ease), transform .4s var(--ease);
 }
-.btn:hover { box-shadow: 0 16px 44px -12px rgba(255, 79, 163, .55), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.btn:hover { box-shadow: 0 16px 44px -12px rgba(86, 97, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .1); }
 .btn svg {
   order: -1; flex: none; width: 42px; height: 42px; padding: 12px; margin-left: -19px; border-radius: 50%; color: #121212;
   background: linear-gradient(110deg, #f4f5f3, #ffffff, #f4f5f3); background-size: 200% 100%;
@@ -244,9 +255,9 @@ html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkb
 .loader { position: fixed; inset: 0; z-index: 180; overflow: hidden; pointer-events: none; }
 html:not(.anim) .loader { display: none; }
 .loader i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
-.loader i:nth-child(1) { background: #ff8a1f; }
-.loader i:nth-child(2) { background: #c43ff0; height: 90%; }
-.loader i:nth-child(3) { background: #5b3ce0; height: 80%; }
+.loader i:nth-child(1) { background: var(--g-ice); }
+.loader i:nth-child(2) { background: var(--g-base); height: 90%; }
+.loader i:nth-child(3) { background: var(--g-navy); height: 80%; }
 .loader i:nth-child(4) { background: #121212; }
 /* "Web" stays put while a word stack scrolls past next to it and stops on "Developer" */
 .loader__text {

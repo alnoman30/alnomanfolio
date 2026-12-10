@@ -27,7 +27,7 @@
 .nav__logo-text span { color: var(--accent-2-text); }
 
 /* nav pill: a dark glass bar in its own fixed layer. Each link is a pill;
-   hover fades in the violet gradient, the active link gets the full flowing
+   hover fades in the blue gradient, the active link gets the full flowing
    gradient used on the icon circles and buttons. */
 .nav-float {
   position: fixed; top: 41px; left: 50%; z-index: 101; translate: -50% -50%;
@@ -51,8 +51,8 @@
   transition: opacity .35s var(--ease);
 }
 .nav__links a:hover::before { opacity: 1; }
-.nav__links a:hover { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(255, 79, 163, .8); }
-.nav__links a.is-active { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(255, 79, 163, .8); }
+.nav__links a:hover { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(86, 97, 255, .85); }
+.nav__links a.is-active { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(86, 97, 255, .85); }
 .nav__links a.is-active::before { opacity: 1; }
 
 .nav__right { display: flex; align-items: center; gap: 12px; justify-self: end; }
@@ -112,7 +112,7 @@
 .mplayer__stack.is-dragging { cursor: grabbing; }
 .mplayer__cover {
   --k: 0; --dx: 0px; --dr: 0deg; position: absolute; left: 2%; bottom: 0; width: 76%; aspect-ratio: 1; padding: 0; border-radius: 22px; overflow: hidden;
-  background: linear-gradient(150deg, #ff8a1f, #ff4fa3 45%, #c43ff0 75%, #5b3ce0);
+  background: linear-gradient(150deg, var(--g-sky), var(--g-base) 45%, var(--g-deep) 75%, var(--g-navy));
   box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .08);
   transform-origin: 50% 100%;
   transform: translate(calc(var(--k) * 5.6% + var(--dx)), calc(var(--k) * -7.4%)) rotate(calc(var(--k) * 1.2deg + var(--dr))) scale(calc(1 - var(--k) * .03));
@@ -169,7 +169,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 .menu {
   position: fixed; inset: 0; z-index: 95; visibility: hidden; clip-path: inset(0 0 100% 0);
   display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--gutter) 36px;
-  background: linear-gradient(150deg, #ff8a1f 0%, #ff4fa3 35%, #c43ff0 62%, #2a2f9a 100%); color: var(--on-accent);
+  background: linear-gradient(150deg, var(--g-sky) 0%, var(--g-base) 40%, var(--g-deep) 68%, var(--g-navy) 100%); color: var(--on-accent);
 }
 .menu__links { display: flex; flex-direction: column; }
 .menu__links a {
@@ -193,12 +193,12 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 .hero__glow {
   position: absolute; left: 50%; top: 52%; width: 70vw; height: 70vw; max-width: 1000px; max-height: 1000px;
   translate: -50% -50%; border-radius: 50%; pointer-events: none;
-  /* soft pastel cloud (teal, rose, peach, lilac) like the reference hero */
+  /* soft blue cloud behind the portrait, same family as the --g steps */
   background:
-    radial-gradient(closest-side at 42% 34%, rgba(186, 226, 230, .42), transparent 70%),
-    radial-gradient(closest-side at 62% 36%, rgba(247, 176, 196, .48), transparent 70%),
-    radial-gradient(closest-side at 66% 62%, rgba(252, 222, 170, .38), transparent 70%),
-    radial-gradient(closest-side at 38% 66%, rgba(222, 196, 246, .44), transparent 70%);
+    radial-gradient(closest-side at 42% 34%, rgba(134, 162, 255, .34), transparent 70%),
+    radial-gradient(closest-side at 62% 36%, rgba(86, 97, 255, .5), transparent 70%),
+    radial-gradient(closest-side at 66% 62%, rgba(185, 208, 255, .26), transparent 70%),
+    radial-gradient(closest-side at 38% 66%, rgba(86, 97, 255, .42), transparent 70%);
   filter: blur(40px);
 }
 .hero__grid {
@@ -218,18 +218,18 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 .hero__name { z-index: 2; }
 .hero__word {
   display: inline-block; padding: .08em .02em .1em; margin: -.08em -.02em -.1em; /* room so the clipped gradient never cuts the glyph edges */
-  /* same colours as the footer name: orange > coral > pink > magenta > violet > navy.
+  /* same colours as the footer name: the blue --g steps, light to deep and back.
      One wide tile runs across the whole name: main.js sets --wx (each word's left
      offset) so "Al" and "Noman" read as one continuous sweep, sliding left to right. */
   --tile: 6.5em;
-  background: linear-gradient(90deg, #ff8a1f 0%, #ff4d4d 17%, #ff4fa3 34%, #c43ff0 50%, #5b3ce0 66%, #2a2f9a 83%, #ff8a1f 100%);
+  background: var(--grad-name);
   background-size: var(--tile) 100%; background-repeat: repeat-x; background-position: calc(0px - var(--wx, 0px)) 0;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   animation: name-flow 12s linear infinite;
 }
 @keyframes name-flow { from { background-position: calc(0px - var(--wx, 0px)) 0; } to { background-position: calc(var(--tile) - var(--wx, 0px)) 0; } }
 .hero__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 182, 207, .6); opacity: 0; }
+.hero__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(163, 175, 255, .6); opacity: 0; }
 
 /* Portrait in front of the name */
 .hero__portrait { position: absolute; left: 50%; bottom: 0; z-index: 4; width: min(96vh, 64vw); aspect-ratio: 1127 / 976; margin: 0; translate: -50% 0; }
@@ -263,7 +263,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; transform: rotate(-45de
 }
 .tile__face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .16), transparent 55%); }
 .tile__face img { position: relative; z-index: 1; width: 50%; height: 50%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
-.tile--ai .tile__face { background: linear-gradient(155deg, #ff8a1f 0%, #ff4fa3 45%, #c43ff0 80%, #5b3ce0 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(60, 0, 90, .3), 0 3px 0 #7a1fa0, 0 28px 46px -18px rgba(0, 0, 0, .85); }
+.tile--ai .tile__face { background: linear-gradient(155deg, var(--g-sky) 0%, var(--g-base) 45%, var(--g-deep) 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(14, 12, 84, .3), 0 3px 0 var(--g-navy), 0 28px 46px -18px rgba(0, 0, 0, .85); }
 .tile--ai b { position: relative; z-index: 1; font-family: var(--f-head); font-weight: 400; font-size: clamp(20px, 2vw, 34px); color: var(--on-accent); line-height: 1; }
 @keyframes bob { 50% { transform: translate3d(0, -9px, 0); } }
 

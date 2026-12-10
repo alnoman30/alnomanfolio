@@ -1,7 +1,7 @@
 /* =========================================================================
    Contact card · animated shader gradient with film grain
    A light, dependency-free take on the ShaderGradient "water plane" look:
-   three site colours (orange, pink, violet) flow through soft simplex-noise
+   three site blues (sky, #5661ff, navy) flow through soft simplex-noise
    waves, with a moving grain on top. Plain WebGL, one full-card quad.
    Pauses when the card is off screen; draws one still frame for reduced motion.
    If WebGL is missing, the CSS gradient on .contact__bg stays as the fallback.
@@ -49,9 +49,9 @@
     "  vec2 q = vec2(snoise(p * 0.45 + vec2(t, -t * 0.6)), snoise(p * 0.45 + vec2(-t * 0.8, t * 0.5) + 4.2));" +
     "  float n1 = snoise(p * 0.55 + q * 0.7 + vec2(0.0, t));" +
     "  float n2 = snoise(p * 0.4 - q * 0.6 + vec2(t * 0.7, 2.0));" +
-    "  vec3 cA = vec3(1.0, 0.541, 0.122);" +   // #ff8a1f orange
-    "  vec3 cB = vec3(1.0, 0.310, 0.639);" +   // #ff4fa3 pink
-    "  vec3 cC = vec3(0.357, 0.235, 0.878);" + // #5b3ce0 violet
+    "  vec3 cA = vec3(0.525, 0.635, 1.0);" +    // #86a2ff sky
+    "  vec3 cB = vec3(0.337, 0.380, 1.0);" +    // #5661ff base
+    "  vec3 cC = vec3(0.184, 0.169, 0.659);" + // #2f2ba8 navy
     "  vec3 cD = vec3(0.09, 0.08, 0.13);" +     // deep ink for depth
     "  vec3 col = mix(cC, cB, smoothstep(-0.6, 0.6, n1));" +
     "  col = mix(col, cA, smoothstep(0.15, 0.85, n2) * 0.85);" +

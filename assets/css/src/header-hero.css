@@ -177,7 +177,7 @@
 /* desktop: dropdown under the header button */
 .talk.is-anchored { display: block; padding: 0; }
 .talk.is-anchored .talk__scrim { background: transparent; }
-.talk.is-anchored .talk__card { position: absolute; transform-origin: var(--origin-x, 80%) 0; transform: translateY(-10px) scale(.96); }
+.talk.is-anchored .talk__card { position: absolute; top: 80px !important; transform-origin: var(--origin-x, 80%) 0; transform: translateY(-10px) scale(.96); }
 .talk.is-anchored.is-open .talk__card { transform: none; }
 
 .talk__close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .1); transition: background .3s; }
@@ -203,14 +203,14 @@
 .talk__item:hover, .talk__item:focus-visible { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .18); transform: translateY(-3px); }
 .talk__item:active { transform: scale(.96); }
 .talk__icon {
-  display: grid; place-items: center; width: 62px; height: 62px; border-radius: 19px;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px;
   box-shadow: 0 12px 24px -10px var(--glow, rgba(0, 0, 0, .6)), inset 0 1px 0 rgba(255, 255, 255, .35);
   transition: transform .45s var(--ease);
 }
 .talk__item:hover .talk__icon { transform: scale(1.08) rotate(-6deg); }
-.talk__icon svg { width: 32px; height: 32px; }
+.talk__icon svg { width: 24px; height: 24px; }
 .talk__icon--gmail { background: #ffffff; --glow: rgba(234, 67, 53, .7); }
-.talk__icon--gmail svg { width: 36px; height: 36px; }
+.talk__icon--gmail svg { width: 27px; height: 27px; }
 .talk__icon--call { background: linear-gradient(160deg, var(--g-sky), var(--g-base) 55%, var(--g-deep)); --glow: rgba(86, 97, 255, .8); }
 .talk__icon--wa { background: linear-gradient(160deg, #5df27c, #1fa855); --glow: rgba(37, 211, 102, .7); }
 .talk__name { font-size: 14px; font-weight: 700; line-height: 1.2; }
@@ -228,7 +228,7 @@
 @media (max-width: 420px) {
   .talk__card { padding: 22px 14px 14px; border-radius: 32px; }
   .talk__grid { gap: 8px; }
-  .talk__icon { width: 56px; height: 56px; border-radius: 17px; }
+  .talk__icon { width: 44px; height: 44px; border-radius: 14px; }
   .talk__title { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .talk__dot::after { animation: none; } }

@@ -30,7 +30,7 @@
     card.style.left = card.style.top = "";
     var r = trigger.getBoundingClientRect();
     var w = card.offsetWidth, h = card.offsetHeight, gap = 12, edge = 16;
-    var top = r.bottom - navShift() + gap;
+    var top = 80; // same as the music player: 80px from the top
     var fits = desktop.matches && top + h <= window.innerHeight - edge;
     root.classList.toggle("is-anchored", fits);
     if (!fits) return;

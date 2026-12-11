@@ -19,6 +19,7 @@
     { title: "Cariño",     artist: "The Marías",           src: "assets/sounds/playlist/carino.mp3",     cover: "assets/images/covers/carino.jpg" },
     { title: "Apocalypse", artist: "Cigarettes After Sex", src: "assets/sounds/playlist/apocalypse.mp3", cover: "assets/images/covers/apocalypse.jpg" },
     { title: "Space Song", artist: "Beach House",          src: "assets/sounds/playlist/space-song.mp3", cover: "assets/images/covers/space-song.jpg" },
+    { title: "Night Changes", artist: "One Direction",     src: "assets/sounds/playlist/night-changes.mp3", cover: "assets/images/covers/night-changes.jpg" },
     { title: "Nights",     artist: "Frank Ocean",          src: "assets/sounds/playlist/nights.mp3",     cover: "assets/images/covers/nights.jpg" }
   ];
 

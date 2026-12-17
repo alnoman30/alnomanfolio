@@ -1,0 +1,30 @@
+/* ==========================================================================
+   STYLESHEET ENTRY
+   Same pipeline as the old site: Tailwind v4 gives only the reset (preflight);
+   automatic class scanning is off with source(none), so every site style lives
+   in the partials below and the output stays the same as before.
+   The one exception: the Liquid Glass components (components/liquid-glass)
+   (and the contact button that uses them) are written with Tailwind utilities,
+   so only those files are scanned.
+   ========================================================================== */
+/* Layer order: the site's own styles sit above Tailwind's reset and the Liquid Glass
+   base rules (as before) and
+   below Tailwind utilities, so the Liquid Glass button's utility classes win
+   on that button. Nothing else on the site uses utilities. */
+@layer theme, base, components, site, utilities;
+@import "tailwindcss" source(none);
+@source "../components/liquid-glass";
+@source "../components/sections/ContactBrief.tsx";
+@source "../components/site/MusicPlayer.tsx";
+@source "../components/site/TalkModal.tsx";
+@source "../components/sections/CategorySelect.tsx";
+/* the site is dark: Liquid Glass's `dark:` styles always apply (the glass then reads its own tone) */
+@custom-variant dark (&:where(html, html *));
+
+@import "../styles/base.css" layer(site);
+@import "../styles/header-hero.css" layer(site);
+@import "../styles/sections.css" layer(site);
+@import "../styles/footer.css" layer(site);
+@import "../styles/chat-popup.css" layer(site);
+@import "../styles/contact-brief.css" layer(site);
+@import "../styles/e404.css" layer(site); /* 404 page only; every rule is scoped to .e404__* */

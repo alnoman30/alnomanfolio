@@ -1,0 +1,300 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://alnoman.vercel.app/#website",
+      "url": "https://alnoman.vercel.app/",
+      "name": "Abdullah Al Noman",
+      "alternateName": [
+        "Al Noman",
+        "Noman"
+      ],
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://alnoman.vercel.app/#webpage",
+      "url": "https://alnoman.vercel.app/",
+      "name": "Abdullah Al Noman | Web Developer in Dhaka, Bangladesh",
+      "description": "Abdullah Al Noman is a web developer in Dhaka, Bangladesh, building fast websites and web apps with React, Laravel, Tailwind CSS, Shopify and AI tools.",
+      "isPartOf": {
+        "@id": "https://alnoman.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://alnoman.vercel.app/#person"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=6",
+        "width": 1200,
+        "height": 630
+      },
+      "thumbnailUrl": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=6"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alnoman.vercel.app/#person",
+      "name": "Abdullah Al Noman",
+      "alternateName": [
+        "Noman",
+        "Al Noman",
+        "alnoman30"
+      ],
+      "jobTitle": "Web Developer",
+      "description": "Abdullah Al Noman is a web developer from Dhaka, Bangladesh, with a BSc in Computer Science & Engineering from Daffodil International University. He builds websites, web apps and Shopify stores at Getweb Inc.",
+      "url": "https://alnoman.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=6",
+      "email": "mailto:alnomaan30@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dhaka",
+        "addressCountry": "BD"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Getweb Inc."
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Daffodil International University"
+      },
+      "knowsAbout": [
+        "Frontend development",
+        "Backend development",
+        "React.js",
+        "Laravel",
+        "PHP",
+        "Tailwind CSS",
+        "Shopify",
+        "AI tools",
+        "Prompt engineering"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/abdullah-al-noman30/",
+        "https://github.com/alnoman30",
+        "https://x.com/alnomaan30",
+        "https://www.instagram.com/noman.hehe/",
+        "https://www.facebook.com/alnoman30/"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://alnoman.vercel.app/#projects",
+      "name": "Projects by Abdullah Al Noman",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-ultras-ecommerce"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-clickverse-blog"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-panto-furniture"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-canvix-agency"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-task-assistant"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-tormuz"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-syrah-wine"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-memoryvault-ai"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-openloop"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-aahari"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-tormuz",
+      "name": "Tormuz – Startup Agency Website",
+      "alternateName": "Tormuz",
+      "description": "A responsive, multi-page website for startups and digital agencies, built with HTML, Tailwind CSS v4 and Vite. It includes case studies, services, testimonials, an FAQ and a blog, with fast-loading WebP and SVG assets.",
+      "url": "https://alnoman30.github.io/Tormuz/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/tormuz.webp",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://alnoman.vercel.app/#project-ultras-ecommerce",
+      "name": "Ultras Laravel E-commerce Website",
+      "description": "A full-stack e-commerce website built with Laravel, covering product browsing, a shopping cart and checkout.",
+      "codeRepository": "https://github.com/alnoman30/Ultras-Ecommerce-Fullstack-Laravel",
+      "programmingLanguage": "PHP",
+      "runtimePlatform": "Laravel",
+      "license": "https://opensource.org/licenses/MIT",
+      "image": "https://alnoman.vercel.app/assets/images/projects/laravel-ecommerce-ultras.webp",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://alnoman.vercel.app/#project-clickverse-blog",
+      "name": "Clickverse Laravel Blog Website",
+      "description": "A full-stack blog website built with Laravel, with a clean, responsive layout for browsing and reading articles.",
+      "codeRepository": "https://github.com/alnoman30/clickverse-fullstack-laravel",
+      "programmingLanguage": "PHP",
+      "runtimePlatform": "Laravel",
+      "license": "https://opensource.org/licenses/MIT",
+      "image": "https://alnoman.vercel.app/assets/images/projects/clickverse.webp",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-panto-furniture",
+      "name": "React JS Furniture Website",
+      "alternateName": "Panto",
+      "description": "A responsive furniture store website built with React.js, presenting collections and products in a clean, modern layout, deployed on Vercel.",
+      "url": "https://alnoman-panto-design.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/reactjs-panto-furniture.webp",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-canvix-agency",
+      "name": "Canvix React JS Agency Website",
+      "alternateName": "Canvix",
+      "description": "A responsive agency website built with React.js, presenting services and work in a polished, modern layout, deployed on Vercel.",
+      "url": "https://alnoman-canvix-agency.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/canvix-agency-reactjs-frontend.webp",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-task-assistant",
+      "name": "React JS Task Manager App",
+      "alternateName": "Task Assistant",
+      "description": "A React.js task manager for planning, tracking and completing daily tasks, with a responsive interface, deployed on Vercel.",
+      "url": "https://alnoman-task-assistant.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/react-js-task-manager.webp",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-memoryvault-ai",
+      "name": "MemoryVault AI – Private Document Vault with AI Chat",
+      "alternateName": "MemoryVault AI",
+      "description": "A private, multi-user document vault built with Next.js, Supabase and Google Gemini. Users upload any file, organise it in folders and ask questions in Bangla or English; the AI answers with the document and page each fact came from.",
+      "url": "https://memoryvault-ai-alnoman30s-projects.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/memoryvault-ai-nextjs-app.webp",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-openloop",
+      "name": "OpenLoop – AI Personal Assistant for Unfinished Tasks",
+      "alternateName": "OpenLoop",
+      "description": "An AI personal assistant built with Next.js, Supabase and Google Gemini that tracks tasks, follow-ups, promises, payments and things you're waiting for. Users write in Bangla or English; the AI shows a preview and saves only after the user confirms.",
+      "url": "https://openloop-alnoman.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/openloop-ai-assistant-nextjs-app.webp",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alnoman.vercel.app/#project-aahari",
+      "name": "Aahari – Restaurant Ordering Website",
+      "alternateName": "Aahari",
+      "description": "A full restaurant e-commerce website built with React and Laravel 12. Customers browse the menu, order food, book a table and track their delivery; the restaurant manages orders, dishes, coupons, reservations and riders from an admin panel.",
+      "url": "https://aahari.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/aahari-restaurant-ordering-website.webp",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://alnoman.vercel.app/#project-syrah-wine",
+      "name": "Syrah Wine Shop Website Design",
+      "alternateName": "Syrah",
+      "description": "A multi-page wine shop website front end with a brand story, product grid, events, a deal-of-the-week countdown and a latest-news slider, hosted on GitHub Pages.",
+      "url": "https://alnoman30.github.io/Syrah_frontend_design/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/syrah-wine-frontend-design.webp",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    }
+  ]
+}

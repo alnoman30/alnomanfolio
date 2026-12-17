@@ -1,0 +1,37 @@
+/* Contact card brief form (the send button is Liquid Glass UI's GlassActionButton) */
+/* ---------- Brief form (sits inside .contact__card) ---------- */
+/* the card grows with the form, so keep its heading clear of the "Replies by email" chip */
+.contact__card:has(.brief) { padding-top: 84px; }
+.brief { display: grid; gap: 12px; width: 100%; max-width: 520px; }
+.brief__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.brief__field { position: relative; display: block; }
+.brief__field input,
+.brief__field textarea {
+  width: 100%; display: block; margin: 0;
+  padding: 15px 18px; border-radius: 16px;
+  font: 500 15px/1.4 var(--f-body); color: #f4f5f3;
+  background: rgba(18, 18, 18, .42);
+  border: 1px solid rgba(244, 245, 243, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: border-color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease);
+  resize: none;
+}
+.brief__field textarea { min-height: 104px; }
+.brief__field input::placeholder,
+.brief__field textarea::placeholder { color: rgba(244, 245, 243, .55); }
+.brief__field input:focus,
+.brief__field textarea:focus {
+  outline: none; background: rgba(18, 18, 18, .58);
+  border-color: var(--g-sky);
+  box-shadow: 0 0 0 3px rgba(134, 162, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.brief__field [aria-invalid="true"] { border-color: #ff8a8a; }
+.brief__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.brief__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 6px; }
+.brief[data-state="success"] .brief__field input,
+.brief[data-state="success"] .brief__field textarea { opacity: .6; }
+
+@media (max-width: 560px) {
+  .brief__row { grid-template-columns: minmax(0, 1fr); }
+}

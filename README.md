@@ -12,7 +12,7 @@ My personal portfolio. I'm a web developer from Dhaka, Bangladesh, building webs
  
 ## Built with
  
-HTML, Tailwind CSS v4, JavaScript, GSAP, Lenis, Matter.js · hosted on Vercel
+Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4, GSAP, Lenis, Matter.js, [Liquid Glass UI](https://liquidglass.onemorethink.dev) · hosted on Vercel
  
 ## Projects
  
@@ -30,15 +30,27 @@ HTML, Tailwind CSS v4, JavaScript, GSAP, Lenis, Matter.js · hosted on Vercel
 | Task Assistant, task manager app | React.js | [Live site](https://alnoman-task-assistant.vercel.app/) |
  
 ## Run locally
- 
+
 ```bash
 git clone https://github.com/alnoman30/alnomanfolio.git
 cd alnomanfolio
 npm install
-npm run build   # rebuild CSS after editing styles
-npx serve .
+npm run dev     # http://localhost:3000
+npm run build   # static site in ./out
 ```
- 
+
+## Project structure
+
+```
+app/                 layout (SEO metadata), home page, 404 page, global CSS entry
+components/sections/ one component per section (Hero, About, Services, …, Contact)
+components/site/     header, footer, preloader, music player, talk modal, icon sprite, script boot
+components/liquid-glass/  Liquid Glass UI files used by the contact button (MIT, copied as-is)
+lib/site/            the page behaviours (GSAP, Lenis, cursor, chat, gallery, …)
+styles/              site CSS (same partials as before)
+public/assets/       images, fonts, sounds, résumé
+```
+
 ## License
  
 Code: [MIT](LICENSE). Photos, screenshots and written content © Abdullah Al Noman, not for reuse.

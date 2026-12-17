@@ -1,0 +1,750 @@
+// @ts-nocheck
+// Ported 1:1 from the original vanilla script (assets/js/main.js) so every animation and
+// interaction behaves exactly as before. Type-checking is off for this file only; the
+// behaviour is unchanged apart from the small Next.js notes marked "Next.js:".
+/* =========================================================================
+   Abdullah Al Noman · Portfolio interactions
+   GSAP 3 + ScrollTrigger + Lenis smooth scroll.
+
+   Part 1 always runs (menu, music, filters, FAQ, copy email, etc.).
+   Part 2 only runs when GSAP is present AND the visitor has not asked for
+   reduced motion. Without it, the page is fully usable and static.
+   ========================================================================= */
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
+import { onWindowLoad } from "./ready";
+
+export function initMain(): void {
+  "use strict";
+
+  var doc = document.documentElement;
+  var body = document.body;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  var animate = hasGSAP && !reduce;
+  var lenis = null;
+
+  /* =======================================================================
+     PART 1 · ALWAYS ON
+     ===================================================================== */
+
+  /* ---------- year + Dhaka clock ---------- */
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  function tickClock() {
+    var t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" }).format(new Date());
+    $$("[data-clock]").forEach(function (el) { el.textContent = t + " local"; });
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  var hint = $(".work__hint");
+  if (hint && window.innerWidth <= 900) hint.firstChild.textContent = "Swipe to explore ";
+
+  /* background music: see music-player.js */
+
+  /* ---------- mobile menu ---------- */
+  var burger = $(".nav__burger");
+  var menu = $("#menu");
+  var menuOpen = false;
+  function setMenu(open) {
+    menuOpen = open;
+    body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.setAttribute("aria-hidden", !open);
+    if (animate) {
+      gsap.killTweensOf(menu);
+      if (open) {
+        gsap.set(menu, { visibility: "visible" });
+        gsap.to(menu, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.inOut" });
+        gsap.fromTo($$(".menu__links a", menu), { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.8, delay: 0.3, ease: "expo.out" });
+      } else {
+        gsap.to(menu, { clipPath: "inset(0 0 100% 0)", duration: 0.7, ease: "expo.inOut", onComplete: function () { gsap.set(menu, { visibility: "hidden" }); } });
+      }
+    } else {
+      menu.style.visibility = open ? "visible" : "hidden";
+      menu.style.clipPath = open ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)";
+    }
+    if (lenis) open ? lenis.stop() : lenis.start();
+  }
+  if (burger && menu) burger.addEventListener("click", function () { setMenu(!menuOpen); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) setMenu(false); });
+
+  /* ---------- smooth scroll (Lenis) ---------- */
+  if (animate && typeof window.Lenis !== "undefined") {
+    lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    window.__lenis = lenis;   // the gallery pauses scrolling while a photo is open
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  function scrollToTarget(target) {
+    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+    else if (typeof target === "number") window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
+    else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var target = document.getElementById(id.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var wasOpen = menuOpen;
+      if (menuOpen) setMenu(false);
+      setTimeout(function () { scrollToTarget(target); }, wasOpen ? 380 : 0);
+      try { history.replaceState(null, "", id); } catch (err) { /* sandboxed frames */ }
+    });
+  });
+  $$("[data-scrolltop]").forEach(function (b) { b.addEventListener("click", function () { scrollToTarget(0); }); });
+
+  /* ---------- header: hide on scroll down, highlight the current section ---------- */
+  var nav = $(".nav");
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle("is-scrolled", y > 40);
+    if (!menuOpen) nav.classList.toggle("is-hidden", y > lastY && y > 500);
+    lastY = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var navLinks = $$(".nav__links a");
+  if ("IntersectionObserver" in window) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id === "projects" ? "work" : en.target.id;
+        navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "#" + id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["home", "about", "services", "work", "projects", "resume", "faq", "contact"].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) navIO.observe(s);
+    });
+  }
+
+  /* ---------- copy email ---------- */
+  $$("[data-copy]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (!navigator.clipboard) return;
+      e.preventDefault();
+      var label = $(".crow__a", el);
+      navigator.clipboard.writeText(el.dataset.copy).then(function () {
+        var old = label.textContent;
+        label.textContent = "Copied!";
+        setTimeout(function () { label.textContent = old; }, 1800);
+      }, function () { window.location.href = el.getAttribute("href"); });
+    });
+  });
+
+  /* ---------- all work grid: search, category menu, load more, quick look ---------- */
+  var tcards = $$(".tcard");
+  var tsearch = $("[data-tsearch]");
+  var tcatBtn = $("[data-tcat]");
+  var tcatMenu = $("#tcat-menu");
+  var tcatLabel = $("[data-tcat-label]");
+  var tmore = $("[data-tmore]");
+  var tempty = $("[data-tempty]");
+  var tState = { cat: "all", q: "", all: false };
+  var onCardsShown = null; // set in the motion part to animate newly shown cards
+
+  function applyCards() {
+    var q = tState.q.trim().toLowerCase();
+    var filtering = q !== "" || tState.cat !== "all";
+    var shown = [], extra = 0;
+    tcards.forEach(function (c, i) {
+      var match = (tState.cat === "all" || (c.dataset.cat || "").split(" ").indexOf(tState.cat) !== -1) &&
+        (!q || (c.dataset.search || "").indexOf(q) !== -1);
+      var beyond = !filtering && !tState.all && i >= 8;
+      var wasVisible = !c.classList.contains("is-hidden") && !c.classList.contains("is-more");
+      c.classList.toggle("is-hidden", !match);
+      c.classList.toggle("is-more", match && beyond);
+      if (match && beyond) extra++;
+      if (match && !beyond && !wasVisible) shown.push(c);
+    });
+    if (tmore) tmore.hidden = extra === 0;
+    if (tempty) tempty.hidden = tcards.some(function (c) { return !c.classList.contains("is-hidden"); });
+    if (onCardsShown && shown.length) onCardsShown(shown);
+    refresh();
+  }
+
+  if (tsearch) tsearch.addEventListener("input", function () { tState.q = tsearch.value; applyCards(); });
+  // Next.js: the category control is now the Liquid Glass select (components/sections/CategorySelect.tsx)
+  window.addEventListener("tcat:change", function (e) { tState.cat = e.detail || "all"; applyCards(); });
+  if (tmore) tmore.addEventListener("click", function () { tState.all = true; applyCards(); });
+
+  if (tcatBtn && tcatMenu) {
+    var catItems = $$("[data-filter]", tcatMenu);
+    function setMenu(open) {
+      tcatMenu.hidden = !open;
+      tcatBtn.setAttribute("aria-expanded", open);
+      if (open) (catItems.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || catItems[0]).focus();
+    }
+    tcatBtn.addEventListener("click", function () { setMenu(tcatMenu.hidden); });
+    catItems.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        catItems.forEach(function (x) { x.setAttribute("aria-checked", x === b); });
+        tState.cat = b.dataset.filter;
+        tcatLabel.textContent = tState.cat === "all" ? "All categories" : b.textContent.trim();
+        setMenu(false); tcatBtn.focus();
+        applyCards();
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          catItems[(i + (e.key === "ArrowDown" ? 1 : catItems.length - 1)) % catItems.length].focus();
+        }
+      });
+    });
+    document.addEventListener("click", function (e) { if (!tcatMenu.hidden && !e.target.closest(".tcat")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tcatMenu.hidden) { setMenu(false); tcatBtn.focus(); } });
+  }
+
+  /* hover: the card's full-page screenshot scrolls from top to bottom */
+  function loadFull(card, cb) {
+    var full = $(".tcard__full", card);
+    if (!full) return;
+    if (full.getAttribute("src")) { if (cb) cb(full); return; }
+    full.addEventListener("load", function () {
+      var ratio = full.naturalHeight / full.naturalWidth || 4;
+      card.style.setProperty("--dur", Math.min(9, Math.max(3, ratio * 1.1)).toFixed(1) + "s");
+      if (cb) cb(full);
+    }, { once: true });
+    full.src = full.dataset.src;
+  }
+  if (finePointer) {
+    tcards.forEach(function (card) {
+      var media = $(".tcard__media", card);
+      var timer;
+      media.addEventListener("mouseenter", function () {
+        loadFull(card);
+        clearTimeout(timer);
+        timer = setTimeout(function () { card.classList.add("is-scrolling"); }, 150);
+      });
+      media.addEventListener("mouseleave", function () { clearTimeout(timer); card.classList.remove("is-scrolling"); });
+    });
+  }
+
+  /* quick look: whole page screenshot inside a browser window */
+  var tlook = $("[data-tlook]");
+  if (tlook && typeof tlook.showModal === "function") {
+    var lookImg = $("[data-tlook-img]", tlook);
+    var lookTitle = $("#tlook-title");
+    var lookLink = $("[data-tlook-link]", tlook);
+    var lookBody = $(".tlook__body", tlook);
+    var lookFrom = null;
+    $$("[data-look]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".tcard");
+        var link = $(".tcard__btns a", card);
+        lookFrom = btn;
+        lookTitle.textContent = $(".tcard__title", card).textContent;
+        lookLink.href = link.href;
+        lookLink.textContent = link.firstChild.textContent.trim();
+        lookImg.alt = "Full page screenshot of " + $(".tcard__title", card).textContent;
+        lookImg.src = $(".tcard__shot", card).src; // instant, sharp version replaces it below
+        loadFull(card, function (full) { lookImg.src = full.src; });
+        lookBody.scrollTop = 0;
+        tlook.showModal();
+        if (lenis) lenis.stop();
+      });
+    });
+    $("[data-tlook-close]", tlook).addEventListener("click", function () { tlook.close(); });
+    tlook.addEventListener("click", function (e) { if (e.target === tlook) tlook.close(); });
+    tlook.addEventListener("close", function () { if (lenis) lenis.start(); if (lookFrom) lookFrom.focus(); });
+  } else {
+    $$("[data-look]").forEach(function (btn) { btn.hidden = true; });
+  }
+
+  /* ---------- FAQ: smooth open / close (native <details> without JS) ---------- */
+  $$(".faq__item").forEach(function (item) {
+    var summary = $("summary", item);
+    var panel = $(".faq__a", item);
+    summary.addEventListener("click", function (e) {
+      if (!animate) return;
+      e.preventDefault();
+      if (item.open) {
+        gsap.to(panel, { height: 0, duration: 0.5, ease: "power3.inOut", onComplete: function () { item.open = false; gsap.set(panel, { clearProps: "height" }); refresh(); } });
+      } else {
+        item.open = true;
+        gsap.fromTo(panel, { height: 0 }, { height: "auto", duration: 0.6, ease: "power3.out", onComplete: function () { gsap.set(panel, { clearProps: "height" }); refresh(); } });
+      }
+    });
+  });
+
+  /* ---------- project cards: scroll the full-page screenshot on hover ---------- */
+  if (finePointer) {
+    $$(".pcard").forEach(function (card) {
+      var full = $(".pcard__full", card);
+      var media = $(".pcard__media", card);
+      if (!full || !media) return;
+      var timer;
+      function setDur() {
+        var ratio = full.naturalHeight && full.naturalWidth ? full.naturalHeight / full.naturalWidth : 4;
+        card.style.setProperty("--dur", Math.min(9, Math.max(3, ratio * 1.1)).toFixed(1) + "s");
+      }
+      card.addEventListener("mouseenter", function () {
+        if (!full.getAttribute("src")) {
+          full.addEventListener("load", setDur, { once: true });
+          full.src = full.dataset.src;
+        }
+        clearTimeout(timer);
+        timer = setTimeout(function () { card.classList.add("is-scrolling"); }, 120);
+      });
+      card.addEventListener("mouseleave", function () { clearTimeout(timer); card.classList.remove("is-scrolling"); });
+    });
+  }
+
+  function refresh() { if (hasGSAP) ScrollTrigger.refresh(); }
+
+  /* ---------- footer water effect: load its script only near the footer ---------- */
+  (function () {
+    var foot = $(".footer__big");
+    if (!foot || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      // Next.js: the footer water module is code-split and loaded here, as before
+      import("./footer-water").then(function (m) { m.initFooterWater(); });
+    }, { rootMargin: "600px 0px" });
+    io.observe(foot);
+  })();
+
+  /* ---------- stop here without GSAP or with reduced motion ---------- */
+  if (!animate) {
+    doc.classList.remove("anim"); // the inline head script turns it on early; no motion here
+    var ld = $(".loader");
+    if (ld) ld.remove();
+    return;
+  }
+
+  /* =======================================================================
+     PART 2 · MOTION (GSAP + ScrollTrigger)
+     ===================================================================== */
+  gsap.registerPlugin(ScrollTrigger);
+  doc.classList.add("anim");
+  doc.dataset.motion = "1"; // tells the inline head script the preloader is running
+  body.classList.add("is-loading");
+  if (lenis) lenis.stop();
+
+  var isDesk = window.matchMedia("(min-width: 901px)").matches;
+  var small = !isDesk;
+
+  /* ---------- split titles into masked characters ----------
+     Keeps nested elements (like the italic serif word) intact and gives the
+     heading an aria-label so screen readers still hear whole words. */
+  function splitChars(root) {
+    if (root.dataset.split) return;
+    root.dataset.split = "1";
+    if (!root.hasAttribute("aria-label") && !root.closest("[aria-label]")) root.setAttribute("aria-label", root.textContent.replace(/\s+/g, " ").trim());
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3 || !n.textContent.trim()) return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          var w = document.createElement("span");
+          w.className = "w";
+          w.setAttribute("aria-hidden", "true");
+          part.split("").forEach(function (ch) {
+            var c = document.createElement("span");
+            c.className = "c";
+            c.textContent = ch;
+            w.appendChild(c);
+          });
+          frag.appendChild(w);
+        });
+        node.replaceChild(frag, n);
+      });
+    })(root);
+  }
+  // the contact title holds two split rows: label the heading as a whole
+  var ct = $(".contact__title");
+  if (ct) ct.setAttribute("aria-label", "Have a project? Let's build it.");
+  $$(".split").forEach(splitChars);
+
+  /* gradient accent words: give every letter its slice of one shared gradient */
+  function gradChars() {
+    $$(".split .serif").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      el.style.setProperty("--gw", box.width + "px");
+      $$(".c", el).forEach(function (c) {
+        c.style.setProperty("--gx", (c.getBoundingClientRect().left - box.left) + "px");
+      });
+    });
+  }
+  gradChars();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gradChars);
+  window.addEventListener("resize", gradChars);
+
+  /* ---------- reveal engine ----------
+     Checks real positions every scroll frame, so nothing can stay hidden
+     because of stale trigger positions (lazy images, fonts, pinned sections). */
+  var pending = [];
+  function whenVisible(el, fn, line) { if (el) pending.push({ el: el, fn: fn, line: line || 0.9 }); }
+  function checkPending() {
+    if (!pending.length || body.classList.contains("is-loading")) return;
+    var vh = window.innerHeight, n = 0;
+    pending = pending.filter(function (p) {
+      if (p.el.getBoundingClientRect().top < vh * p.line) { p.fn(Math.min(n++, 5) * 0.08); return false; }
+      return true;
+    });
+  }
+  var queued = false;
+  function queueCheck() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; checkPending(); }); }
+  window.addEventListener("scroll", queueCheck, { passive: true });
+  window.addEventListener("resize", queueCheck);
+
+  /* ---------- hero start state ---------- */
+  var heroWords = $$(".hero__word");
+  /* one continuous name gradient: each word shifts its background by its own left offset */
+  function setWordOffsets() { heroWords.forEach(function (w) { w.style.setProperty("--wx", w.offsetLeft + "px"); }); }
+  setWordOffsets();
+  window.addEventListener("resize", setWordOffsets);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setWordOffsets);
+  gsap.set(heroWords, { yPercent: 70, opacity: 0 });
+  gsap.set(".hero__portrait img", { yPercent: 28 });
+  gsap.set(".tile", { opacity: 0, scale: 0.6 });
+  gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
+
+  /* ---------- preloader → intro ---------- */
+  var loader = $(".loader");
+  var layers = $$(".loader i").reverse();   // top curtain first
+  var loaderText = $$(".loader__lead, .loader__words");
+  var steps = Math.max($$(".loader__word").length - 1, 0);
+  var imgReady = new Promise(function (res) {
+    var im = $(".hero__portrait img");
+    if (!im || im.complete) return res();
+    im.addEventListener("load", res);
+    im.addEventListener("error", res);
+    setTimeout(res, 1500);
+  });
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  // the text fades in while the stack scrolls through every word in one smooth move, then holds
+  var textDone = new Promise(function (res) {
+    gsap.timeline({ onComplete: res })
+      .to(loaderText, { opacity: 1, duration: 1.2, ease: "power1.out" })
+      .to(".loader__stack", { yPercent: -100 * steps / (steps + 1), duration: 1.5, ease: "power3.inOut" }, 0.35)
+      .to({}, { duration: 0.45 });
+  });
+  // the curtains cover the page until the text has played and the hero photo and fonts are ready
+  Promise.all([textDone, imgReady, fontsReady]).then(intro);
+
+  function intro() {
+    var tl = gsap.timeline({
+      onComplete: function () {
+        body.classList.remove("is-loading");
+        if (lenis) lenis.start();
+        if (loader) loader.remove();
+        ScrollTrigger.refresh();
+        checkPending();
+      }
+    });
+    // text lifts away, then the curtains slide up in quick succession, so their colours trail behind as stripes
+    tl.to(loaderText, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 0)
+      .to(layers, { yPercent: -110, duration: 1, stagger: 0.08, ease: "expo.inOut" }, 0.15)
+      .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
+      .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
+      .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")
+      .to([".nav", ".hero__intro > *", ".hero__actions > *", ".hero__note"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1");
+  }
+
+  /* ---------- scroll progress ---------- */
+  gsap.to(".progress span", { scaleX: 1, ease: "none", scrollTrigger: { trigger: body, start: "top top", end: "bottom bottom", scrub: 0.3 } });
+
+  /* ---------- hero: pinned scroll parallax (desktop) ----------
+     The portrait rises, the name lifts while its outlined echoes fan out
+     below it, and the tool tiles fly off one after another. */
+  function heroParallax() {
+    var stage = $(".hero__stage");
+    if (!stage) return null;
+    var tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "+=110%", pin: stage, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    tl.fromTo(".hero__portrait", { yPercent: 12, scale: 0.95 }, { yPercent: -4, scale: 1.04, duration: 1 }, 0)
+      .fromTo(".hero__name", { yPercent: 0, scale: 1 }, { yPercent: -28, scale: 0.94, duration: 1 }, 0)
+      .to(".hero__glow", { scale: 1.3, opacity: 0.5, duration: 1 }, 0)
+      .to(".hero__grid", { yPercent: -12, opacity: 0, duration: 1 }, 0)
+      .to(".hero__note", { opacity: 0, y: -30, duration: 0.3 }, 0.1)
+      .to(".hero__bar", { opacity: 0, y: 40, duration: 0.45 }, 0.55);
+    $$(".hero__echo").forEach(function (el, i) {
+      tl.fromTo(el, { yPercent: 0, opacity: 0 }, { yPercent: (i + 1) * 34, opacity: 0.9 - i * 0.25, duration: 0.8 }, 0.05 + i * 0.06);
+    });
+    // Tiles leave up and to the left, front tiles first, at slightly uneven speeds.
+    function seeded(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    var sr = stage.getBoundingClientRect();
+    var tiles = $$(".tile");
+    var ang = 60 * Math.PI / 180, ux = -Math.cos(ang), uy = -Math.sin(ang);
+    var rects = tiles.map(function (el) { return el.getBoundingClientRect(); });
+    var lowest = Math.max.apply(null, rects.map(function (r) { return r.bottom; })) - sr.top;
+    var dist = (lowest + 180) / -uy;
+    var order = tiles.map(function (el, i) {
+      var r = rects[i];
+      return { el: el, lead: (r.left + r.width / 2) * ux + (r.top + r.height / 2) * uy };
+    }).sort(function (p, q) { return q.lead - p.lead; });
+    var start = 0, dur = 0.62;
+    order.forEach(function (o, k) {
+      if (k) { start += 0.008 + seeded(k + 7) * 0.03; dur = Math.min(1 - start, dur + seeded(k + 17) * 0.035); }
+      tl.fromTo(o.el, { x: 0, y: 0 }, { x: dist * ux, y: dist * uy, duration: dur, ease: "power1.in" }, start);
+      tl.fromTo($(".tile__face", o.el), { opacity: 1 }, { opacity: 0, duration: dur * 0.3 }, start + dur * 0.7);
+    });
+    return tl;
+  }
+  gsap.matchMedia().add("(min-width: 901px)", function () {
+    var tl = heroParallax();
+    return function () {
+      if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(true); tl.kill(); }
+      gsap.set([".hero__portrait", ".hero__name", ".hero__echo", ".tile", ".tile__face", ".hero__bar", ".hero__glow", ".hero__grid", ".hero__note"], { clearProps: "transform,opacity" });
+    };
+  });
+
+  /* hero glow and portrait lean toward the pointer */
+  if (finePointer) {
+    var glow = $(".hero__glow");
+    var gx = gsap.quickTo(glow, "x", { duration: 1.4, ease: "power3" });
+    var gy = gsap.quickTo(glow, "y", { duration: 1.4, ease: "power3" });
+    var nameX = gsap.quickTo(".hero__name", "x", { duration: 1.6, ease: "power3" });
+    $(".hero").addEventListener("mousemove", function (e) {
+      var dx = e.clientX - window.innerWidth / 2, dy = e.clientY - window.innerHeight / 2;
+      gx(dx * 0.35); gy(dy * 0.35); nameX(dx * -0.02);
+    });
+  }
+
+  /* ---------- section titles: character reveal ---------- */
+  $$(".split").forEach(function (t) {
+    var cs = $$(".c", t);
+    gsap.set(cs, { yPercent: 115 });
+    whenVisible(t, function () { gsap.to(cs, { yPercent: 0, duration: 1.15, stagger: 0.022, ease: "power3.out", onComplete: function () { t.classList.add("is-revealed"); } }); }, 0.92);
+  });
+
+  /* ---------- generic reveals (phones get a plain fade) ---------- */
+  $$("[data-reveal]").forEach(function (el) {
+    whenVisible(el, function (d) {
+      el.classList.add("is-in");
+      if (small) gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" });
+      else gsap.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, delay: d * 1.5, duration: 1.2, ease: "power3.out", clearProps: "transform" });
+    }, small ? 1.05 : 0.9);
+  });
+
+  /* handwritten notes pop in, eyebrows slide in */
+  $$(".hand").forEach(function (n) {
+    if (n.closest(".hero")) return;
+    gsap.set(n, small ? { opacity: 0 } : { opacity: 0, scale: 0.6 });
+    whenVisible(n, function () {
+      gsap.to(n, small ? { opacity: 1, duration: 0.9, delay: 0.2 } : { opacity: 1, scale: 1, duration: 1, delay: 0.25, ease: "back.out(1.6)", clearProps: "scale" });
+    }, 0.92);
+  });
+  $$(".eyebrow").forEach(function (e) {
+    if (e.closest(".hero")) return;
+    gsap.set(e, { opacity: 0, x: -16 });
+    whenVisible(e, function () { gsap.to(e, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }); }, 0.94);
+  });
+
+  /* Light sections are styled in CSS ([data-theme="light"]) and stay light;
+     there is no scroll-driven page colour change any more. */
+
+  /* ---------- about statement: letter-by-letter fill + photo reveal on scroll ----------
+     Split into words + characters. Every character starts faint (opacity .2)
+     and turns solid one after another as the paragraph scrolls through the
+     viewport (scrubbed, so scrolling back up fades them again).
+     - characters, not whole words: at 66px a whole word switching on reads
+       as a jump; a short run of letters fading together reads as a sweep
+     - opacity, not colour: no colour maths and repaint on every frame
+     - each letter fades over 10 letters' worth of scroll (duration 1,
+       stagger .1), so the edge of the fill is a soft gradient
+     - the small photo inside the sentence sits on the same scrubbed
+       timeline: it opens (clip + scale + untilt) exactly when the fill
+       reaches it, and closes again when scrolling back up
+     - split only after the web fonts have loaded, so line breaks and the
+       ScrollTrigger start/end points don't move afterwards */
+  var faces = $$(".about__face");
+  var FACE_FROM = { clipPath: "inset(50% 50% 50% 50% round 30%)", scale: 0.4, rotate: -18 }; // CSS keeps its own -6deg tilt
+  var FACE_TO = { clipPath: "inset(0% 0% 0% 0% round 30%)", scale: 1, rotate: 0 };
+  faces.forEach(function (face) {
+    gsap.set(face, FACE_FROM);
+    var img = face.querySelector("img");
+    if (img) gsap.set(img, { scale: 1.6 });
+  });
+
+  if (typeof window.SplitText !== "undefined") {
+    gsap.registerPlugin(SplitText);
+    var initStatementFill = function () {
+      $$("[data-split-color]").forEach(function (el) {
+        var split = SplitText.create(el, { type: "words,chars", wordsClass: "word", charsClass: "char" });
+        var STEP = 0.1;
+        var tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 50%", scrub: 0.6 }
+        });
+        tl.fromTo(split.chars, { opacity: 0.2 }, { opacity: 1, duration: 1, ease: "none", stagger: STEP }, 0);
+
+        $$(".about__face", el).forEach(function (face) {
+          // start the reveal when the letters just before the photo start filling
+          var before = split.chars.filter(function (c) {
+            return c.compareDocumentPosition(face) & Node.DOCUMENT_POSITION_FOLLOWING;
+          }).length;
+          var at = Math.max(0, before - 3) * STEP;
+          var img = face.querySelector("img");
+          tl.fromTo(face, FACE_FROM, Object.assign({ duration: 1.6, ease: "power3.out" }, FACE_TO), at);
+          if (img) tl.fromTo(img, { scale: 1.6 }, { scale: 1, duration: 1.9, ease: "power3.out" }, at);
+        });
+      });
+      ScrollTrigger.refresh();
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(initStatementFill);
+    else initStatementFill();
+  }
+
+  /* photos outside a split statement (or if SplitText is missing): one-off
+     clip reveal when they come into view */
+  faces.forEach(function (face) {
+    if (face.closest("[data-split-color]") && typeof window.SplitText !== "undefined") return;
+    var img = face.querySelector("img");
+    whenVisible(face, function (d) {
+      var tl = gsap.timeline({ delay: (d || 0) + 0.15 });
+      tl.to(face, Object.assign({ duration: 1.1, ease: "expo.out", clearProps: "clipPath,scale,rotate" }, FACE_TO), 0);
+      if (img) tl.to(img, { scale: 1, duration: 1.4, ease: "expo.out", clearProps: "scale" }, 0);
+    }, 0.85);
+  });
+
+  /* ---------- counters ---------- */
+  // The real number stays in the HTML. It only drops to 0 at the moment the
+  // count-up starts, so if the animation never runs (slow phone, reduced
+  // motion, script error) the page still shows the right number, never "0".
+  $$("[data-count]").forEach(function (el) {
+    var end = parseInt(el.dataset.count, 10);
+    if (isNaN(end)) return;
+    var finalText = el.textContent;
+    whenVisible(el, function () {
+      var o = { v: 0 };
+      gsap.to(o, {
+        v: end, duration: 1.8, ease: "power3.out",
+        onUpdate: function () { el.textContent = Math.round(o.v); },
+        onComplete: function () { el.textContent = finalText; }
+      });
+    }, 0.95);
+  });
+
+  /* ---------- marquee: endless loop that speeds up and skews with scroll velocity ---------- */
+  var track = $(".marquee__track");
+  if (track) {
+    var loop = gsap.to(track, { xPercent: -50, ease: "none", duration: 28, repeat: -1 });
+    var dir = 1;
+    ScrollTrigger.create({
+      trigger: ".marquee", start: "top bottom", end: "bottom top",
+      onUpdate: function (self) {
+        var v = self.getVelocity();
+        if (v !== 0) dir = v > 0 ? 1 : -1;
+        var boost = 1 + Math.min(Math.abs(v) / 300, 5);
+        gsap.to(loop, { timeScale: dir * boost, duration: 0.2, overwrite: true, onComplete: function () { gsap.to(loop, { timeScale: dir, duration: 1.2, ease: "power2.out" }); } });
+        gsap.to(".marquee__item span", { skewX: gsap.utils.clamp(-8, 8, v / -250), duration: 0.4, overwrite: true });
+      }
+    });
+  }
+
+  /* ---------- services rows: staggered icon spin on reveal ---------- */
+  $$(".svc__icon").forEach(function (ic) {
+    gsap.set(ic, { rotate: -90, scale: 0.6 });
+    whenVisible(ic, function (d) { gsap.to(ic, { rotate: 0, scale: 1, delay: d, duration: 1, ease: "back.out(1.8)" }); }, 0.92);
+  });
+
+  /* ---------- work: horizontal pinned scroll (desktop) ---------- */
+  var mm = gsap.matchMedia();
+  mm.add("(min-width: 901px)", function () {
+    var pin = $(".work__pin");
+    var tr = $(".work__track");
+    var cards = $$(".pcard", tr);
+    var dist = function () { return Math.max(0, tr.scrollWidth - window.innerWidth); };
+    var tween = gsap.to(tr, {
+      x: function () { return -dist(); }, ease: "none",
+      scrollTrigger: { trigger: pin, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
+    });
+    // each screenshot drifts inside its frame as the track moves
+    $$(".pcard__cover", tr).forEach(function (img) {
+      gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: "none", scrollTrigger: { trigger: img.closest(".pcard"), containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
+    });
+    // cards rise in with a clip reveal
+    gsap.set(cards, { y: 70, opacity: 0 });
+    gsap.set($$(".pcard__media", tr), { clipPath: "inset(18% 0% 0% 0% round 22px)" });
+    whenVisible(pin, function () {
+      gsap.to(cards, { y: 0, opacity: 1, stagger: 0.1, duration: 1.3, ease: "power3.out" });
+      // from and to must use the same value format, or GSAP can't blend them and the clip snaps open at the end
+      gsap.fromTo($$(".pcard__media", tr), { clipPath: "inset(18% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", stagger: 0.1, duration: 1.4, ease: "expo.out" });
+    }, 0.8);
+    return function () { gsap.set(cards.concat($$(".pcard__media", tr)), { clearProps: "all" }); };
+  });
+
+  /* ---------- all work grid: cards rise in as they reach the screen ---------- */
+  function riseCards(list, now) {
+    list.forEach(function (c, i) {
+      gsap.set(c, { opacity: 0, y: 60 });
+      var go = function (d) { gsap.to(c, { opacity: 1, y: 0, delay: now ? i * 0.06 : d * 1.4, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity" }); };
+      if (now) go(0); else whenVisible(c, go, 0.95);
+    });
+  }
+  riseCards(tcards.filter(function (c) { return !c.classList.contains("is-more"); }));
+  onCardsShown = function (list) { riseCards(list, true); };
+
+  /* ---------- resume: timeline line draws as you scroll ---------- */
+  $$(".timeline").forEach(function (t) {
+    gsap.to($(".timeline__line i", t), { scaleY: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 75%", end: "bottom 60%", scrub: true } });
+  });
+
+  /* ---------- off screen gallery: 3D ring lives in gallery-ring.js ---------- */
+
+  /* ---------- contact photo: image reveal + slow parallax ---------- */
+  var cardImg = $(".contact__card img");
+  if (cardImg) {
+    gsap.set(".contact__card", { clipPath: "inset(100% 0 0 0 round 28px)" });
+    whenVisible($(".contact__card"), function () { gsap.to(".contact__card", { clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.2, ease: "expo.inOut" }); }, 0.95);
+    gsap.fromTo(cardImg, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".contact__card", start: "top bottom", end: "bottom top", scrub: true } });
+  }
+
+  /* ---------- footer: the navy haze fades in as the footer scrolls into view ---------- */
+  var footer = $(".footer");
+  if (footer) {
+    gsap.fromTo(footer, { "--haze": 0 }, {
+      "--haze": 1, ease: "none",
+      scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (finePointer) {
+    $$("[data-magnetic]").forEach(function (el) {
+      var xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, .4)" });
+      var yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, .4)" });
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * 0.3);
+        yTo((e.clientY - r.top - r.height / 2) * 0.4);
+      });
+      el.addEventListener("mouseleave", function () { xTo(0); yTo(0); });
+    });
+  }
+
+  /* custom cursor lives in assets/js/cursor.js */
+
+  /* ---------- keep trigger positions honest ---------- */
+  onWindowLoad(function () { ScrollTrigger.refresh(); }); // Next.js: may run after "load" already fired
+  if ("ResizeObserver" in window) {
+    var lastH = 0, rt;
+    new ResizeObserver(function () {
+      var h = doc.scrollHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h;
+      clearTimeout(rt);
+      rt = setTimeout(function () { ScrollTrigger.refresh(); checkPending(); }, 200);
+    }).observe(body);
+  }
+}

@@ -1,0 +1,72 @@
+/* 404 page only (moved from the <style> block of the old 404.html; body.e404 is now body:has(.e404__main)) */
+/* ---------- 404 page (page-only styles, built on the site tokens) ---------- */
+      body:has(.e404__main) { min-height: 100svh; display: flex; flex-direction: column; }
+
+      .e404__stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+      .e404__stars i {
+        position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%;
+        background: #f4f5f3; opacity: var(--o, .5); animation: twinkle var(--d, 4s) ease-in-out infinite var(--dl, 0s);
+      }
+      @keyframes twinkle { 50% { opacity: .08; } }
+
+      .e404__main {
+        position: relative; z-index: 1; flex: 1; display: grid; place-items: center; text-align: center;
+        padding: clamp(96px, 12vh, 140px) var(--gutter) 40px;
+      }
+      .e404__inner { max-width: 980px; display: flex; flex-direction: column; align-items: center; }
+      .e404__inner .eyebrow { margin-bottom: 10px; }
+
+      /* 404 animation (LottieFiles "404 error page with cat", used as-is)  */
+      .e404__code { width: min(500px, 86vw, 62vh); margin: 4px 0 18px; }
+      .e404__card { position: relative; }
+      .e404__lottie { width: 100%; aspect-ratio: 4 / 3; }
+      .e404__lottie svg { display: block; }
+      .e404__fallback {
+        position: absolute; inset: 0; display: none; place-items: center;
+        font-family: var(--f-head); font-weight: 900; font-size: clamp(110px, 20vw, 220px); line-height: 1; color: var(--bone);
+      }
+      .e404__card.is-failed .e404__fallback { display: grid; }
+
+      .e404__title { font-size: clamp(40px, 5.4vw, 84px); }
+      .e404__lead { max-width: 560px; margin: 18px auto 0; color: var(--bone-2); font-size: clamp(15.5px, 1.25vw, 18px); }
+      .e404__path {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: middle;
+        padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--ink-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: var(--accent-text);
+      }
+      .e404__path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; text-decoration: line-through; text-decoration-color: rgba(163, 175, 255, .8); }
+      .e404__caret { width: 2px; height: 1em; background: var(--accent-text); animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .e404__hand { margin-top: 22px; }
+
+      .e404__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+
+
+      .e404__key { margin: 28px 0 0; font-size: 13px; color: var(--mute); }
+      .e404__key kbd {
+        display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; margin: 0 2px;
+        border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--ink-2);
+        font: 600 12px/1 var(--f-body); color: var(--bone);
+      }
+      .e404__key kbd.is-down { transform: translateY(1px); border-bottom-width: 1px; background: var(--accent); color: #fff; }
+
+      .e404__foot {
+        position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        padding: 18px var(--gutter) 22px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
+      }
+      .e404__social { display: flex; gap: 14px; }
+      .e404__social a { display: inline-flex; transition: color .3s; }
+      .e404__social a:hover { color: var(--bone); }
+      .e404__social svg { width: 16px; height: 16px; fill: currentColor; }
+
+      @media (max-width: 900px) {
+        .e404__key { display: none; }
+      }
+      @media (max-width: 560px) {
+        .e404__actions .btn { width: 100%; }
+        .e404__foot { justify-content: center; text-align: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .e404__stars i, .e404__caret { animation: none; }
+      }

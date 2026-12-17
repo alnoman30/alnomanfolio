@@ -27,4 +27,5 @@
 @import "../styles/footer.css" layer(site);
 @import "../styles/chat-popup.css" layer(site);
 @import "../styles/contact-brief.css" layer(site);
+@import "../styles/glass-modals.css" layer(site);
 @import "../styles/e404.css" layer(site); /* 404 page only; every rule is scoped to .e404__* */

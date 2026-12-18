@@ -49,7 +49,7 @@
   --note: #f4f5f3;          /* sticker labels: the off-white of the reference badges */
 
   --gutter: clamp(16px, 4vw, 56px);
-  --max: 1440px;
+  --max: 1657px; /* 1545px content + 2 × 56px gutter */
   --radius: 22px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -57,7 +57,7 @@
 /* Light sections (About, Resume, FAQ) are always light — no scroll-driven
    colour change. The tokens are swapped on the section itself, and the white
    background is painted edge to edge across the full screen width (the
-   border-image trick), not only inside the 1440px content box. */
+   border-image trick), not only inside the 1657px content box. */
 [data-theme="light"] {
   --ink: #ffffff; --ink-2: #f4f5f3; --ink-3: #eceee9;
   --bone: #121212; --bone-2: #3d3d3d; --mute: #6e6e6a;

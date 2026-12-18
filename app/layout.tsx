@@ -5,7 +5,7 @@ const SITE = "https://alnoman.vercel.app";
 const TITLE = "Abdullah Al Noman | Web Developer in Dhaka, Bangladesh";
 const SOCIAL_DESC =
   "Abdullah Al Noman builds fast, responsive websites and web apps in Dhaka with React, Laravel, Tailwind CSS, Shopify and AI tools. See his projects and get in touch.";
-const OG_IMAGE = `${SITE}/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=6`;
+const OG_IMAGE = `${SITE}/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=7`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

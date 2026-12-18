@@ -43,8 +43,8 @@ html.anim .footer { --haze: 0; }
    seamless tile (it starts and ends on the same step) that slides from left to right
    in an endless, smooth wave. */
 .footer__big {
-  display: flex; justify-content: space-between; gap: .16em; margin: 46px 0 30px; user-select: none;
-  font-family: var(--f-head); font-weight: 400; text-transform: none; font-size: clamp(64px, 18.6vw, 360px); line-height: .95; letter-spacing: -.03em;
+  display: flex; justify-content: center; gap: .16em; margin: 46px 0 30px; user-select: none;
+  font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 18.6vw, 360px); line-height: .95; letter-spacing: -.03em;
   padding: .04em 0 .06em;
   color: transparent; -webkit-text-fill-color: transparent;
   background: var(--grad-name);

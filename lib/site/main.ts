@@ -46,7 +46,7 @@ export function initMain(): void {
   var hint = $(".work__hint");
   if (hint && window.innerWidth <= 900) hint.firstChild.textContent = "Swipe to explore ";
 
-  /* background music: see music-player.js */
+  /* background music: see music-player.ts */
 
   /* ---------- mobile menu ---------- */
   var burger = $(".nav__burger");

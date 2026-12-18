@@ -4,7 +4,7 @@
 // behaviour is unchanged apart from the small Next.js notes marked "Next.js:".
 /* ==========================================================================
    Let's talk · glass modal opened from the header "Let's talk" button
-   Same behaviour as the music player: under the button on desktop,
+   Under the button on desktop,
    centred on phones; closes on outside click, the X button or Escape.
    ========================================================================== */
 export function initTalkModal(): void {
@@ -34,7 +34,7 @@ export function initTalkModal(): void {
     card.style.left = card.style.top = "";
     var r = trigger.getBoundingClientRect();
     var w = card.offsetWidth, h = card.offsetHeight, gap = 12, edge = 16;
-    var top = 80; // same as the music player: 80px from the top
+    var top = 80; // 80px from the top
     var fits = desktop.matches && top + h <= window.innerHeight - edge;
     root.classList.toggle("is-anchored", fits);
     if (!fits) return;

@@ -6,20 +6,18 @@ export default function Hero() {
         <div className="hero__grid" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <h1 className="hero__name" id="hero-title">
-          <span className="visually-hidden">{"Abdullah "}</span>
-          {" "}
-          <span className="hero__word">Al</span>
+          <span className="visually-hidden">{"Abdullah Al "}</span>
           {" "}
           <span className="hero__word">Noman</span>
           {" "}
           <span className="visually-hidden">, web developer building with code and AI tools</span>
         </h1>
         <div className="hero__echoes" aria-hidden="true">
-          <span className="hero__echo">Al Noman</span>
+          <span className="hero__echo">Noman</span>
           {" "}
-          <span className="hero__echo">Al Noman</span>
+          <span className="hero__echo">Noman</span>
           {" "}
-          <span className="hero__echo">Al Noman</span>
+          <span className="hero__echo">Noman</span>
         </div>
         <ul className="tiles" aria-label="Tools I build with">
           <li className="tile t1">

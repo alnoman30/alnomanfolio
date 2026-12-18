@@ -8,7 +8,7 @@ export default function Header() {
         <span className="nav__logo-text">Noman<span>.</span></span>
       </a>
       <div className="nav__right">
-        <button id="music-toggle" className="music" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mplayer" aria-label="Open music player">
+        <button id="music-toggle" className="music" type="button" aria-pressed="false" aria-label="Play music">
           <span className="music__btn" aria-hidden="true">
             <svg className="music__play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
             {" "}
@@ -16,8 +16,6 @@ export default function Header() {
           </span>
           {" "}
           <span className="music__eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-          {" "}
-          <span className="music__label" aria-hidden="true">Music</span>
         </button>
         {" "}
         <button id="talk-toggle" className="btn btn--accent btn--small" type="button" data-magnetic="" aria-haspopup="dialog" aria-expanded="false" aria-controls="talk"><span className="btn__label">Let's talk</span></button>

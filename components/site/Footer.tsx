@@ -5,7 +5,7 @@ export default function Footer() {
       <div className="footer__top">
         <button className="footer__up" type="button" data-scrolltop="" aria-label="Back to top" data-magnetic=""><svg aria-hidden="true"><use href="#i-arrow-up" /></svg></button>
       </div>
-      <div className="footer__big" aria-hidden="true"><span>Al</span><span>Noman</span></div>
+      <div className="footer__big" aria-hidden="true"><span>Noman</span></div>
       <div className="footer__bottom">
         <p>{"© "}<span data-year="">2026</span>{" Abdullah Al Noman. All rights reserved."}</p>
         <nav className="footer__nav" aria-label="Footer navigation">

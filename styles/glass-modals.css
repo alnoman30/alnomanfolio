@@ -1,13 +1,11 @@
-/* Music player + "Let's talk" cards are Liquid Glass (GlassCard). The glass draws
+/* The "Let's talk" card is Liquid Glass (GlassCard). The glass draws
    whatever is on screen, and a closed modal is only invisible, so its card kept
    re-reading the page on every scroll. Once the close animation has finished, the
    card is parked off-screen; the glass then sleeps until the modal opens again. */
-.mplayer:not(.is-open) .mplayer__card,
 .talk:not(.is-open) .talk__card {
   translate: -300vw 0;
   transition: opacity .45s var(--ease), transform .6s var(--ease), translate 0s linear .6s;
 }
-.mplayer.is-open .mplayer__card,
 .talk.is-open .talk__card {
   translate: none;
   transition: opacity .45s var(--ease), transform .6s var(--ease), translate 0s;

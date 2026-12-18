@@ -5,7 +5,6 @@ import Preloader from "@/components/site/Preloader";
 import PageEffects from "@/components/site/PageEffects";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
-import MusicPlayer from "@/components/site/MusicPlayer";
 import TalkModal from "@/components/site/TalkModal";
 import SiteScripts from "@/components/site/SiteScripts";
 
@@ -70,7 +69,6 @@ export default function Home() {
       </main>
 
       <Footer />
-      <MusicPlayer />
       <TalkModal />
       <SiteScripts />
     </>

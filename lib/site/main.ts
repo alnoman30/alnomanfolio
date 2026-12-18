@@ -163,7 +163,7 @@ export function initMain(): void {
     tcards.forEach(function (c, i) {
       var match = (tState.cat === "all" || (c.dataset.cat || "").split(" ").indexOf(tState.cat) !== -1) &&
         (!q || (c.dataset.search || "").indexOf(q) !== -1);
-      var beyond = !filtering && !tState.all && i >= 8;
+      var beyond = !filtering && !tState.all && i >= 6; // same as FIRST_SHOWN in AllWork.tsx
       var wasVisible = !c.classList.contains("is-hidden") && !c.classList.contains("is-more");
       c.classList.toggle("is-hidden", !match);
       c.classList.toggle("is-more", match && beyond);
@@ -208,7 +208,7 @@ export function initMain(): void {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tcatMenu.hidden) { setMenu(false); tcatBtn.focus(); } });
   }
 
-  /* hover: the card's full-page screenshot scrolls from top to bottom */
+  /* quick look loads the card's full-page screenshot on demand */
   function loadFull(card, cb) {
     var full = $(".tcard__full", card);
     if (!full) return;
@@ -219,18 +219,6 @@ export function initMain(): void {
       if (cb) cb(full);
     }, { once: true });
     full.src = full.dataset.src;
-  }
-  if (finePointer) {
-    tcards.forEach(function (card) {
-      var media = $(".tcard__media", card);
-      var timer;
-      media.addEventListener("mouseenter", function () {
-        loadFull(card);
-        clearTimeout(timer);
-        timer = setTimeout(function () { card.classList.add("is-scrolling"); }, 150);
-      });
-      media.addEventListener("mouseleave", function () { clearTimeout(timer); card.classList.remove("is-scrolling"); });
-    });
   }
 
   /* quick look: whole page screenshot inside a browser window */
@@ -244,12 +232,13 @@ export function initMain(): void {
     $$("[data-look]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var card = btn.closest(".tcard");
-        var link = $(".tcard__btns a", card);
+        var link = $(".tcard__link", card);
+        var title = card.dataset.title || "";
         lookFrom = btn;
-        lookTitle.textContent = $(".tcard__title", card).textContent;
+        lookTitle.textContent = title;
         lookLink.href = link.href;
-        lookLink.textContent = link.firstChild.textContent.trim();
-        lookImg.alt = "Full page screenshot of " + $(".tcard__title", card).textContent;
+        lookLink.textContent = link.dataset.label || "Visit site";
+        lookImg.alt = "Full page screenshot of " + title;
         lookImg.src = $(".tcard__shot", card).src; // instant, sharp version replaces it below
         loadFull(card, function (full) { lookImg.src = full.src; });
         lookBody.scrollTop = 0;

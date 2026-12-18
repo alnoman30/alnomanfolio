@@ -159,16 +159,17 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .tcat [data-glass-fill] svg { opacity: 1 !important; stroke-width: 2.2; transition: transform .35s var(--ease); }
 .tcat [data-glass-fill][aria-expanded="true"] svg, .tcat [data-glass-fill][data-state="open"] svg { transform: rotate(180deg); }
 
-.tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
-/* every card has the same soft white border; on hover a white light travels around it,
-   the same moving border as the chat popup (--glow still colours each card's logo dot) */
-.tcard { --edge: #ffffff; position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; border: 1.5px solid transparent;
+.tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 32px); }
+/* image-first cards: a readable 16:10 cover, then name, what it is and the stack.
+   The whole card opens the project (the title link stretches over it); "Quick look" sits on the picture.
+   Every card has the same soft white border; on hover a white light travels around it,
+   the same moving border as the chat popup. */
+.tcard { --edge: #ffffff; position: relative; display: flex; flex-direction: column; padding: 10px 10px 20px; border-radius: 22px; border: 1.5px solid transparent;
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
-              linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) border-box;
+              linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) border-box;
   transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .tcard::before { content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 60px; z-index: 0; pointer-events: none; border-radius: 50%;
   background: var(--edge); filter: blur(28px); opacity: 0; transition: opacity .5s; /* soft white glow only shows on hover */ }
-/* on hover a bright white band keeps travelling around the card (same gradient as .wchat__panel::before) */
 .tcard:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85), 0 0 40px -18px rgba(255, 255, 255, .28);
   background: linear-gradient(180deg, #262626, #1b1b1b) padding-box,
               conic-gradient(from var(--spin), rgba(255, 255, 255, .1) 0deg, rgba(255, 255, 255, .45) 60deg, #ffffff 90deg, rgba(255, 255, 255, .45) 120deg, rgba(255, 255, 255, .1) 180deg,
@@ -176,29 +177,40 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
   animation: spin-grad 4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .tcard:hover { animation: none; } }
 .tcard:hover::before { opacity: .22; }
+.tcard:has(.tcard__link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tcard.is-more, .tcard.is-hidden { display: none; }
 
-.tcard__media { position: relative; z-index: 1; aspect-ratio: 1 / 1.08; border-radius: 13px 13px 0 0; overflow: hidden; background: var(--ink-3); }
+/* no z-index here on purpose: the stretched link (z 2) covers the picture, and "Quick look" (z 3) sits above that link */
+.tcard__media { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--ink-3); }
 .tcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-.tcard__shot { transition: transform 1.2s var(--ease), opacity .5s; }
-.tcard__full { opacity: 0; transition: opacity .5s, object-position 1s var(--ease); }
-.tcard:hover .tcard__shot { transform: scale(1.03); }
-.tcard.is-scrolling .tcard__full { opacity: 1; object-position: 50% 100%; transition: opacity .4s, object-position var(--dur, 6s) linear .2s; }
-.tcard.is-scrolling .tcard__shot { opacity: 0; }
-.tcard__tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 5px 11px; border-radius: 999px; background: rgba(20, 20, 20, .82); color: var(--bone); font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); }
+.tcard__shot { transition: transform 1.2s var(--ease); }
+.tcard__full { display: none; } /* loaded only for the quick look window */
+.tcard:hover .tcard__shot { transform: scale(1.04); }
+.tcard__tag { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 5px 11px; border-radius: 999px; background: rgba(20, 20, 20, .82); color: var(--bone); font-size: 11px; font-weight: 700; backdrop-filter: blur(6px); }
+.tcard__look { position: absolute; right: 12px; bottom: 12px; z-index: 3; height: 38px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(18, 18, 18, .78); color: #f4f5f3; font-size: 13px; font-weight: 700; backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .45s var(--ease), background .3s, border-color .3s; }
+.tcard:hover .tcard__look, .tcard__look:focus-visible { opacity: 1; transform: none; }
+.tcard__look:hover { background: #5661ff; border-color: transparent; }
+@media (hover: none) { .tcard__look { opacity: 1; transform: none; } }
 
-.tcard__body { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; padding: 14px 6px 4px; }
-.tcard__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.tcard__brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--bone-2); }
-.tcard__logo { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--glow); color: #fff; font-size: 12px; font-weight: 700; }
-.tcard__badge { font-size: 15px; font-weight: 700; color: var(--bone); }
-.tcard__title { margin: 12px 0 0; font-family: var(--f-body); font-size: clamp(16px, 1.25vw, 19px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
-.tcard__stack { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--mute); }
-.tcard__desc { display: none; }
-.tcard__btns { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
+.tcard__body { display: flex; flex-direction: column; flex: 1; padding: 18px 8px 0; }
+.tcard__top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tcard__title { margin: 0; min-width: 0; font-family: var(--f-body); font-size: clamp(20px, 1.6vw, 24px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.tcard__link { color: inherit; text-decoration: none; }
+.tcard__link:focus-visible { outline: none; }
+.tcard__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; } /* makes the whole card clickable */
+/* round white arrow, the same look as the icon in the site's buttons */
+.tcard__go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #121212;
+  background: linear-gradient(110deg, #f4f5f3, #ffffff, #f4f5f3); background-size: 200% 100%;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .08), 0 4px 14px -4px rgba(0, 0, 0, .6);
+  transition: transform .45s var(--ease); }
+.tcard__go svg { width: 16px; height: 16px; }
+.tcard:hover .tcard__go { transform: rotate(45deg); animation: flow-grad 3s linear infinite; }
+.tcard__kind { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--bone-2); }
+.tcard__stack { margin: auto 0 0; padding-top: 16px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--mute); }
+.tcard__stack::before { content: ""; display: block; height: 1px; margin-bottom: 14px; background: rgba(255, 255, 255, .1); }
 
-/* card buttons reuse the site's "Let's talk" button (.btn .btn--small): dark pill with a travelling light border */
-.tcard__btns .btn { flex: 1; min-width: 0; height: 42px; padding: 0 12px; font-size: 14px; }
 .tbtn--more svg { transform: rotate(90deg); }
 .tbtn--more:hover svg { transform: rotate(90deg) scale(1.08); }
 
@@ -223,7 +235,6 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .tlook__body img { display: block; width: 100%; height: auto; }
 @keyframes look-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 1200px) { .tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Resume ---------- */
 .resume__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); }

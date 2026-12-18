@@ -54,6 +54,9 @@ export default function ContactBrief() {
     const reply = (await res.json().catch(() => ({}))) as Web3FormsReply;
     if (!res.ok || !reply.success) throw new Error(reply.message || "Send failed");
     f.dataset.state = "sent";
+    // Brief delivered: empty every field so the form is ready for a new message.
+    f.reset();
+    f.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
   };
 
   return (

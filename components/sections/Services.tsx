@@ -12,8 +12,13 @@ export default function Services() {
           The web development services I offer, from a single landing page to a full-stack web app. Pick one, or hand me the whole build, from design file to launch.
         </p>
       </div>
-      <ul className="svc-list">
-        <li className="svc" data-reveal="">
+      <ul className="svc-list" data-svc-list="">
+        <li
+          className="svc"
+          data-reveal=""
+          data-svc-video="/assets/services/figma.mp4"
+          data-svc-poster="/assets/services/figma.webp"
+        >
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-figma" /></svg></span>
             <h3 className="svc__title">Figma to code</h3>
@@ -26,7 +31,12 @@ export default function Services() {
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
         </li>
-        <li className="svc" data-reveal="">
+        <li
+          className="svc"
+          data-reveal=""
+          data-svc-video="/assets/services/react.mp4"
+          data-svc-poster="/assets/services/react.webp"
+        >
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-react" /></svg></span>
             <h3 className="svc__title">React interfaces</h3>
@@ -39,7 +49,12 @@ export default function Services() {
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
         </li>
-        <li className="svc" data-reveal="">
+        <li
+          className="svc"
+          data-reveal=""
+          data-svc-video="/assets/services/laravel.mp4"
+          data-svc-poster="/assets/services/laravel.webp"
+        >
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-server" /></svg></span>
             <h3 className="svc__title">Laravel back ends</h3>
@@ -52,7 +67,12 @@ export default function Services() {
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
         </li>
-        <li className="svc" data-reveal="">
+        <li
+          className="svc"
+          data-reveal=""
+          data-svc-video="/assets/services/shopify.mp4"
+          data-svc-poster="/assets/services/shopify.webp"
+        >
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-bag" /></svg></span>
             <h3 className="svc__title">Shopify stores</h3>
@@ -63,7 +83,12 @@ export default function Services() {
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
         </li>
-        <li className="svc" data-reveal="">
+        <li
+          className="svc"
+          data-reveal=""
+          data-svc-video="/assets/services/ai.mp4"
+          data-svc-poster="/assets/services/ai.webp"
+        >
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-ai" /></svg></span>
             <h3 className="svc__title">{"AI tools & automation"}</h3>

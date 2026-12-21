@@ -57,6 +57,16 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
   .svc:hover .svc__icon, .svc:hover .svc__chips li { border-color: rgba(255, 255, 255, .4); }
   .svc:hover .svc__arrow { transform: rotate(-45deg); background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
 }
+/* Services: floating video card (mouse) — built by lib/site/service-preview.ts */
+.svc-preview { position: fixed; left: 0; top: 0; z-index: 85; pointer-events: none; visibility: hidden; will-change: transform, opacity; }
+.svc-preview__frame { position: relative; width: clamp(240px, 21vw, 320px); aspect-ratio: 1 / 1; overflow: hidden; border-radius: 18px; background: var(--ink-3); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7); }
+.svc-preview__clip { position: absolute; inset: 0; overflow: hidden; }
+.svc-preview__clip video { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
+
+/* Services: inline clip (touch screens and reduced motion) */
+.svc__media { margin-top: 16px; width: min(100%, 320px); aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px; background: var(--ink-3); }
+.svc__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 .services__foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; color: var(--bone-2); }
 
 /* ---------- "Everything your website needs" (throwable pills) ---------- */

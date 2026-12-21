@@ -464,6 +464,7 @@ export function initMain(): void {
       .fromTo(".hero__name", { yPercent: 0, scale: 1 }, { yPercent: -28, scale: 0.94, duration: 1 }, 0)
       .to(".hero__glow", { scale: 1.3, opacity: 0.5, duration: 1 }, 0)
       .to(".hero__grid", { yPercent: -12, opacity: 0, duration: 1 }, 0)
+      .to(".hero__meteors", { yPercent: -12, opacity: 0, duration: 1 }, 0)
       .to(".hero__note", { opacity: 0, y: -30, duration: 0.3 }, 0.1)
       .to(".hero__bar", { opacity: 0, y: 40, duration: 0.45 }, 0.55);
     $$(".hero__echo").forEach(function (el, i) {
@@ -493,7 +494,7 @@ export function initMain(): void {
     var tl = heroParallax();
     return function () {
       if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(true); tl.kill(); }
-      gsap.set([".hero__portrait", ".hero__name", ".hero__echo", ".tile", ".tile__face", ".hero__bar", ".hero__glow", ".hero__grid", ".hero__note"], { clearProps: "transform,opacity" });
+      gsap.set([".hero__portrait", ".hero__name", ".hero__echo", ".tile", ".tile__face", ".hero__bar", ".hero__glow", ".hero__grid", ".hero__meteors", ".hero__note"], { clearProps: "transform,opacity" });
     };
   });
 

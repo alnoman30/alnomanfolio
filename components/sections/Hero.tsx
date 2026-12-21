@@ -1,9 +1,12 @@
 /* HERO */
+import HeroMeteors from "./HeroMeteors";
+
 export default function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero__stage">
         <div className="hero__grid" aria-hidden="true" />
+        <HeroMeteors />
         <div className="hero__glow" aria-hidden="true" />
         <h1 className="hero__name" id="hero-title">
           <span className="visually-hidden">{"Abdullah Al "}</span>

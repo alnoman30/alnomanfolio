@@ -12,8 +12,8 @@
 :root {
   /* Charcoal ground, soft off-white text, with one blue family built around
      #5661ff as the accent. Every gradient on the site uses the --g tokens below.
-     The WebGL shaders cannot read CSS, so assets/js/footer-water.js and
-     assets/js/contact-gradient.js repeat the same values: change them together.
+     The WebGL shader cannot read CSS, so assets/js/contact-gradient.js
+     repeats the same values: change them together.
      Light sections swap --ink and --bone (see [data-theme="light"]). */
   --ink: #1e1e1e;           /* background */
   --ink-2: #252525;

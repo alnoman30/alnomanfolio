@@ -294,17 +294,16 @@ export function initMain(): void {
 
   function refresh() { if (hasGSAP) ScrollTrigger.refresh(); }
 
-  /* ---------- footer water effect: load its script only near the footer ---------- */
+  /* ---------- footer light beam: load its script only near the footer ---------- */
   (function () {
-    var foot = $(".footer__big");
-    if (!foot || !("IntersectionObserver" in window)) return;
+    var stage = $(".footer__stage");
+    if (!stage || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (en) {
       if (!en[0].isIntersecting) return;
       io.disconnect();
-      // Next.js: the footer water module is code-split and loaded here, as before
-      import("./footer-water").then(function (m) { m.initFooterWater(); });
+      import("./footer-glow").then(function (m) { m.initFooterGlow(); });
     }, { rootMargin: "600px 0px" });
-    io.observe(foot);
+    io.observe(stage);
   })();
 
   /* ---------- stop here without GSAP or with reduced motion ---------- */

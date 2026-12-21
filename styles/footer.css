@@ -1,7 +1,8 @@
 /* ==========================================================================
    FOOTER
-   A dark closing band: back-to-top, a giant name whose hero-colour
-   blue gradient flows left to right in a smooth wave, then a quiet bottom row.
+   The site's dark band: back-to-top, a giant name lit by a moving light
+   beam (motion from the flownix.co reference, colours from the site's own
+   blue family), then a quiet bottom row.
    ========================================================================== */
 
 .footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #a3afff; --accent-2-text: var(--g-ice); }
@@ -38,61 +39,119 @@ html.anim .footer { --haze: 0; }
 .footer__up:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .footer__up:hover svg { transform: translateY(-4px); }
 
-/* ---------- Big name ----------
-   Plain, full-opacity type filled with the hero colours. The gradient is a
-   seamless tile (it starts and ends on the same step) that slides from left to right
-   in an endless, smooth wave. */
-.footer__big {
-  display: flex; justify-content: center; gap: .16em; margin: 46px 0 30px; user-select: none;
-  font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 18.6vw, 360px); line-height: .95; letter-spacing: -.03em;
-  padding: .04em 0 .06em;
-  color: transparent; -webkit-text-fill-color: transparent;
-  background: var(--grad-name);
-  background-size: 50% 100%; background-repeat: repeat-x;
-  -webkit-background-clip: text; background-clip: text;
-  animation: footer-wave 9s linear infinite;
-}
-.footer__big > span { display: block; white-space: nowrap; }
+/* ---------- Big name + light beam ----------
+   Motion from the flownix.co footer, colours from this site: a giant name
+   that is almost the dark background at the top and turns deep blue toward
+   the baseline, and a horizontal light beam sitting right on the baseline.
+   lib/site/footer-glow.ts moves it by setting these vars:
+     --bx / --th  where the lens of light sits, and how thick it is
+     --hx / --hi  the wide sky-blue part that drifts slowly and breathes
+     --fx / --fi  the white-hot flash that slides left → right every ~5s
+   The same vars light the lower part of the letters, so the text glows
+   exactly where the beam is brightest. Without JS it rests in the middle. */
+@font-face { font-family: "Sora"; src: url("/assets/fonts/sora-var.woff2") format("woff2-variations"); font-weight: 100 800; font-display: swap; }
 
-/* WebGL water layer (assets/js/footer-water.js). Once the canvas is drawing,
-   the DOM letters stay for layout and screen size but are hidden. */
-.footer__big { position: relative; }
-.footer__big.is-gl { background: none; animation: none; }
-.footer__water { position: absolute; pointer-events: none; display: block; }
-/* moving by exactly one tile makes the loop seamless */
-@keyframes footer-wave { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.footer__stage {
+  --fs: clamp(76px, 21vw, 380px);   /* size of the big name */
+  --base: calc(var(--fs) * .84);     /* Sora baseline inside a line-height:1 box */
+  --hx: .5; --hi: .8; --fx: .5; --fi: .55; --bx: .5; --th: 1; --fk: 1;
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 40px calc(var(--gutter) * -1) 0;
+  padding-bottom: calc(var(--fs) * .34);
+  user-select: none; pointer-events: none;
+}
+.footer__big {
+  position: relative; z-index: 1; display: block; width: 100%;
+  font-family: "Sora", var(--f-body); font-weight: 600; text-transform: uppercase;
+  font-size: var(--fs); line-height: 1; height: 1em; letter-spacing: -.045em; text-align: center;
+  color: transparent; -webkit-text-fill-color: transparent;
+  background:
+    /* flash: white-hot spot on the letters' feet */
+    radial-gradient(22% 40% at calc(var(--fx) * 100%) 86%, rgba(204, 220, 255, calc(var(--fi) * .82)) 0%, rgba(134, 162, 255, calc(var(--fi) * .6)) 36%, rgba(86, 97, 255, 0) 80%),
+    /* halo: wide soft sky-blue light */
+    radial-gradient(40% 58% at calc(var(--hx) * 100%) 86%, rgba(111, 134, 255, var(--hi)) 0%, rgba(86, 97, 255, calc(var(--hi) * .6)) 42%, rgba(67, 64, 234, 0) 80%),
+    /* base fill: navy at the top, blue at the baseline */
+    linear-gradient(to bottom, #232327 12%, #1f2152 46%, #2f2ba8 84%, #3c3ad0 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.footer__big > span { display: inline-block; white-space: nowrap; padding-left: .045em; /* balances the negative tracking */ }
+
+.footer__beam { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--base) + var(--fs) * .012); height: 0; mix-blend-mode: screen; }
+/* The beam is one long, thin lens of light across the whole width (like the
+   reference): navy at its tapered ends, sky blue where the halo is, and a
+   white-hot spot (the flash) that slides along inside it. The colours only
+   change left → right; the masks give it its thin, soft-edged lens shape. */
+.footer__beam > i {
+  position: absolute; left: 0; width: 100%; top: 0;
+  transform: translateY(-50%) scaleY(var(--th, 1));
+  will-change: transform, opacity;
+  background:
+    radial-gradient(17% 500% at calc(var(--fx) * 100%) 50%, rgba(255, 255, 255, calc(var(--fi) * var(--fk))) 0%, rgba(236, 242, 255, calc(var(--fi) * var(--fk) * .9)) 22%, rgba(185, 208, 255, calc(var(--fi) * var(--fk) * .55)) 55%, rgba(134, 162, 255, 0) 100%),
+    radial-gradient(32% 500% at calc(var(--hx) * 100%) 50%, rgba(134, 162, 255, var(--hi)) 0%, rgba(86, 97, 255, calc(var(--hi) * .75)) 46%, rgba(67, 64, 234, 0) 100%),
+    linear-gradient(#2f2ba8, #2f2ba8);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .08) 18%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .72) 42%, #000 50%, rgba(0, 0, 0, .72) 58%, rgba(0, 0, 0, .3) 68%, rgba(0, 0, 0, .08) 82%, transparent 100%),
+    radial-gradient(var(--bw, 52%) 50% at calc(var(--bx) * 100%) 50%, #000 0%, #000 52%, rgba(0, 0, 0, .55) 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .08) 18%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .72) 42%, #000 50%, rgba(0, 0, 0, .72) 58%, rgba(0, 0, 0, .3) 68%, rgba(0, 0, 0, .08) 82%, transparent 100%),
+    radial-gradient(var(--bw, 52%) 50% at calc(var(--bx) * 100%) 50%, #000 0%, #000 52%, rgba(0, 0, 0, .55) 78%, transparent 100%);
+          mask-composite: intersect;
+}
+/* 1. the glow: a soft lens of light; the flash lives inside it at the same height */
+.footer__band { height: calc(var(--fs) * .36); --fk: .78; }
+/* 2. a wide, faint bloom around it (no flash, so it never balloons) */
+.footer__bloom { height: calc(var(--fs) * .8); opacity: .32; --fk: 0; }
+/* 3. a crisp hairline of light through the middle: this is what makes the
+   beam look sharp and clean instead of foggy. It brightens to white where
+   the flash passes and fades out toward the lens ends. */
+.footer__line {
+  height: max(2px, calc(var(--fs) * .008)); --fk: 1;
+  background:
+    radial-gradient(20% 500% at calc(var(--fx) * 100%) 50%, rgba(255, 255, 255, var(--fi)) 0%, rgba(230, 238, 255, calc(var(--fi) * .7)) 40%, rgba(185, 208, 255, 0) 100%),
+    radial-gradient(36% 500% at calc(var(--hx) * 100%) 50%, rgba(214, 228, 255, var(--hi)) 0%, rgba(134, 162, 255, calc(var(--hi) * .7)) 50%, rgba(86, 97, 255, 0) 100%),
+    linear-gradient(rgba(111, 134, 255, .7), rgba(111, 134, 255, .7));
+  -webkit-mask-image: radial-gradient(calc(var(--bw, 52%) * .92) 500% at calc(var(--bx) * 100%) 50%, #000 0%, #000 35%, rgba(0, 0, 0, .45) 70%, transparent 100%);
+          mask-image: radial-gradient(calc(var(--bw, 52%) * .92) 500% at calc(var(--bx) * 100%) 50%, #000 0%, #000 35%, rgba(0, 0, 0, .45) 70%, transparent 100%);
+  -webkit-mask-composite: source-over; mask-composite: add;
+  opacity: calc(.6 + var(--hi) * .4);
+}
+/* the lit "floor" under the beam that fades back into the navy */
+.footer__floor {
+  position: absolute; z-index: 0; left: 0; right: 0;
+  top: calc(var(--base) + var(--fs) * .06); height: calc(var(--fs) * .36);
+  background: linear-gradient(to bottom, rgba(47, 43, 168, 0) 0%, rgba(47, 43, 168, .22) 30%, rgba(47, 43, 168, .16) 62%, rgba(47, 43, 168, 0) 100%);
+}
 
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px 24px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
 .footer__bottom p { margin: 0; }
 .footer__nav, .footer__social { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer__nav a:hover { color: var(--accent-2-text); }
 
-/* ---------- Social icons: colourful app-icon tiles ---------- */
+/* ---------- Social icons: light outline + gradient icon ----------
+   Transparent tiles with a plain border in the gradient's lightest (ice)
+   step; the icons are painted with the site's blue gradient (#soc-grad in
+   Footer.tsx). On hover the tile lifts and a soft blue glow appears. */
+.footer__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .footer__social { gap: 10px; }
 .soc {
-  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
-  color: #fff; background: var(--soc-bg, #2e2e2e);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .16), 0 10px 22px -12px rgba(0, 0, 0, .8);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: transparent; border: 1px solid var(--g-ice);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .35s;
 }
-.soc svg { width: 18px; height: 18px; fill: currentColor; }
-.soc:hover { transform: translateY(-5px) rotate(-6deg) scale(1.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .16), 0 16px 30px -10px var(--soc-glow, rgba(0, 0, 0, .8)); }
-.soc:focus-visible { outline-offset: 4px; border-radius: 11px; }
-.soc--linkedin  { --soc-bg: #0a66c2; --soc-glow: rgba(10, 102, 194, .75); }
-.soc--github    { --soc-bg: #f4f5f3; --soc-glow: rgba(244, 245, 243, .35); color: #181717; }
-.soc--x         { --soc-bg: #000; --soc-glow: rgba(255, 255, 255, .25); border: 1px solid rgba(244, 245, 243, .22); }
-.soc--x svg     { width: 15px; height: 15px; }
-.soc--instagram { --soc-bg: radial-gradient(circle at 28% 108%, #fdf497 0%, #fdf497 6%, #fd5949 42%, #d6249f 62%, #285aeb 92%); --soc-glow: rgba(214, 36, 159, .7); }
-.soc--facebook  { --soc-bg: #1877f2; --soc-glow: rgba(24, 119, 242, .75); }
+.soc svg { position: relative; width: 17px; height: 17px; fill: url(#soc-grad); }
+.soc:hover { transform: translateY(-4px); border-color: #ffffff; box-shadow: 0 12px 26px -12px rgba(86, 97, 255, .85); }
+.soc:focus-visible { outline-offset: 4px; border-radius: 12px; }
+.soc--x svg { width: 15px; height: 15px; }
 
 @media (max-width: 640px) {
-  .soc { width: 36px; height: 36px; border-radius: 10px; }
+  .soc { width: 38px; height: 38px; border-radius: 11px; }
 }
 
 /* ---------- Reduced motion: everything readable, nothing moving ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .footer__big, .hero__word, .tile__face { animation: none !important; }
+  .hero__word, .tile__face { animation: none !important; }
   .marquee__track { animation: none !important; flex-wrap: wrap; width: auto; }
   .marquee__item[aria-hidden="true"] { display: none; }
 }
@@ -102,5 +161,5 @@ html.anim .footer { --haze: 0; }
    the GPU can't take over, so on phones they keep the main thread busy.
    They freeze on their first frame; everything else still moves. */
 @media (max-width: 900px), (hover: none) {
-  .pill, .btn, .btn svg, .music__btn, .nav__mark, .hero__word, .footer__big { animation-play-state: paused !important; }
+  .pill, .btn, .btn svg, .music__btn, .nav__mark, .hero__word { animation-play-state: paused !important; }
 }

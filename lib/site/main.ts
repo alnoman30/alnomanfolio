@@ -431,20 +431,38 @@ export function initMain(): void {
   function intro() {
     var tl = gsap.timeline({
       onComplete: function () {
-        body.classList.remove("is-loading");
-        if (lenis) lenis.start();
+        window.removeEventListener("scroll", hurry);
         if (loader) loader.remove();
-        ScrollTrigger.refresh();
-        checkPending();
       }
     });
+    // Scrolling is free as soon as the curtains are out of the way; the hero finishes its entrance
+    // on its own. (Waiting for the whole entrance kept the page locked for about two more seconds.)
+    function unlock() {
+      body.classList.remove("is-loading");
+      ScrollTrigger.refresh();
+      if (lenis) lenis.start();
+      checkPending();
+      window.addEventListener("scroll", hurry, { passive: true });
+    }
+    // Scrolled before the entrance is over: finish it quickly. The note is handed over at once,
+    // because the scroll parallax fades the same element.
+    function hurry() {
+      if (window.scrollY < 4) return;
+      window.removeEventListener("scroll", hurry);
+      noteIn.kill(); // only this tween: the parallax has its own one on the note
+      gsap.set(".hero__note", { opacity: 1, clearProps: "transform" });
+      tl.timeScale(3);
+    }
+    tl.call(unlock, null, 1.1);
+    var noteIn = gsap.to(".hero__note", { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", clearProps: "transform" });
     // text lifts away, then the curtains slide up in quick succession, so their colours trail behind as stripes
     tl.to(loaderText, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 0)
       .to(layers, { yPercent: -110, duration: 1, stagger: 0.08, ease: "expo.inOut" }, 0.15)
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
       .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
       .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")
-      .to([".nav", ".hero__intro > *", ".hero__actions > *", ".hero__note"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1");
+      .to([".nav", ".hero__intro > *", ".hero__actions > *"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1")
+      .add(noteIn, "<0.45");
   }
 
   /* ---------- scroll progress ---------- */
@@ -465,7 +483,7 @@ export function initMain(): void {
       .to(".hero__glow", { scale: 1.3, opacity: 0.5, duration: 1 }, 0)
       .to(".hero__grid", { yPercent: -12, opacity: 0, duration: 1 }, 0)
       .to(".hero__meteors", { yPercent: -12, opacity: 0, duration: 1 }, 0)
-      .to(".hero__note", { opacity: 0, y: -30, duration: 0.3 }, 0.1)
+      .fromTo(".hero__note", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.3, immediateRender: false }, 0.1)
       .to(".hero__bar", { opacity: 0, y: 40, duration: 0.45 }, 0.55);
     $$(".hero__echo").forEach(function (el, i) {
       tl.fromTo(el, { yPercent: 0, opacity: 0 }, { yPercent: (i + 1) * 34, opacity: 0.9 - i * 0.25, duration: 0.8 }, 0.05 + i * 0.06);

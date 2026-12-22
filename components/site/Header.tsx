@@ -48,7 +48,7 @@ export default function Header() {
         {" "}
         <a href="#contact"><small>06</small>Contact</a>
         {" "}
-        <a href="/assets/resume/Abdullah-Al-Noman-Resume.pdf" target="_blank" rel="noopener"><small>07</small>View CV</a>
+        <a href="/assets/resume/Abdullah-Al-Noman-Resume.pdf" target="_blank" rel="noopener"><small>07</small>View Resume</a>
       </nav>
       <div className="menu__foot">
         <a href="mailto:alnomaan30@gmail.com">alnomaan30@gmail.com</a>

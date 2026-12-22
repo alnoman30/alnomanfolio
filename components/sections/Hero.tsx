@@ -80,7 +80,7 @@ export default function Hero() {
               {" "}
               <a href="#work" className="hero__link">{"See the work "}<svg aria-hidden="true"><use href="#i-arrow-dr" /></svg></a>
               {" "}
-              <a href="/assets/resume/Abdullah-Al-Noman-Resume.pdf" className="hero__link" target="_blank" rel="noopener">{"View CV "}<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+              <a href="/assets/resume/Abdullah-Al-Noman-Resume.pdf" className="hero__link" target="_blank" rel="noopener">{"View Resume "}<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
             </div>
             <div className="hero__socials">
               <a className="icon-link" href="mailto:alnomaan30@gmail.com" aria-label="Email Abdullah Al Noman"><svg aria-hidden="true"><use href="#i-mail" /></svg></a>

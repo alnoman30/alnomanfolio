@@ -49,6 +49,7 @@
   --note: #f4f5f3;          /* sticker labels: the off-white of the reference badges */
 
   --gutter: clamp(16px, 4vw, 56px);
+  --chat-gap: max(0px, calc(clamp(14px, 2.4vw, 28px) + 78px - var(--gutter))); /* keeps content clear of the chat button (62px wide, chat-popup.css) */
   --max: 1657px; /* 1545px content + 2 × 56px gutter */
   --radius: 22px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -136,11 +137,11 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
 /* small doodle badge in front of every eyebrow label */
 .eyebrow::before {
   content: ""; flex: none; width: 18px; height: 18px;
-  background: url("/assets/images/doodles/doodle-5.svg") center / contain no-repeat;
+  background: url("/assets/images/doodles/doodle-eyebrow.svg") center / contain no-repeat;
 }
 /* "available" eyebrows: the doodle keeps a soft pulsing ring */
-.eyebrow--dot::before { border-radius: 50%; box-shadow: 0 0 0 3px rgba(1, 180, 253, .22); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(1, 180, 253, 0); } }
+.eyebrow--dot::before { border-radius: 50%; box-shadow: 0 0 0 3px rgba(86, 97, 255, .3); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(86, 97, 255, 0); } }
 
 /* Handwritten sticker: a tilted marker-yellow label */
 .hand {

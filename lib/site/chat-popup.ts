@@ -225,7 +225,7 @@ export function initChatPopup(): void {
       { label: "🗂 See my work", go: work },
       { label: "💼 Hiring for a role?", go: hiring },
       { label: "💬 Talk to Noman", go: talk },
-      { label: "📄 View CV", go: cv }
+      { label: "📄 View Resume", go: cv }
     ]);
   }
   function restart() { brief = {}; say("Sure, let's start again."); menu(true); }
@@ -286,13 +286,13 @@ export function initChatPopup(): void {
   }
   function hiring() {
     say("Yes, I'm looking for a full-time on-site role as a Website Developer or Sales Development Representative (SDR) in Dhaka, and I'm open to hybrid work too.");
-    say('Right now I work at Getweb Inc. as a Junior Web Developer &amp; SDR. My CV and <a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a> have the details.');
-    chips([{ label: "View CV", go: cv, primary: true }, { label: "Talk to Noman", go: talk }, back()]);
+    say('Right now I work at Getweb Inc. as a Junior Web Developer &amp; SDR. My resume and <a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a> have the details.');
+    chips([{ label: "View Resume", go: cv, primary: true }, { label: "Talk to Noman", go: talk }, back()]);
   }
   function cv() {
     var card = el("div", "wchat__card",
-      '<a class="wchat__go wchat__go--cv" href="' + CV + '" target="_blank" rel="noopener">' + ICON.doc + "<span>View CV (PDF)</span></a>");
-    say("Here's my CV: experience, education and the tools I use.", card);
+      '<a class="wchat__go wchat__go--cv" href="' + CV + '" target="_blank" rel="noopener">' + ICON.doc + "<span>View Resume (PDF)</span></a>");
+    say("Here's my resume: experience, education and the tools I use.", card);
     chips([{ label: "Start a project", go: project, primary: true }, back()]);
   }
   function talk() {

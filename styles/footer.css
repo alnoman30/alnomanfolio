@@ -125,6 +125,8 @@ html.anim .footer { --haze: 0; }
 
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px 24px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
 .footer__bottom p { margin: 0; }
+@media (min-width: 641px) { .footer__bottom { padding-right: var(--chat-gap); } }
+@media (max-width: 640px) { .footer__bottom > p:last-child { padding-right: 64px; } }
 .footer__nav, .footer__social { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer__nav a:hover { color: var(--accent-2-text); }
 

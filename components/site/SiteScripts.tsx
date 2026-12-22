@@ -15,7 +15,7 @@ import { initClickSound } from "@/lib/site/click-sound";
 import { initToss } from "@/lib/site/toss";
 import { initContactGradient } from "@/lib/site/contact-gradient";
 import { initChatPopup } from "@/lib/site/chat-popup";
-import { initServicePreview } from "@/lib/site/service-preview";
+import { initServiceStack } from "@/lib/site/service-stack";
 import { onWindowLoad } from "@/lib/site/ready";
 
 declare global {
@@ -57,7 +57,7 @@ export default function SiteScripts() {
     initToss();
     initContactGradient();
     initChatPopup();
-    initServicePreview();
+    initServiceStack();
 
     // the gallery is not needed for the first screen: load it after the page
     onWindowLoad(() => {

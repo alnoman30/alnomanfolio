@@ -641,12 +641,6 @@ export function initMain(): void {
     });
   }
 
-  /* ---------- services rows: staggered icon spin on reveal ---------- */
-  $$(".svc__icon").forEach(function (ic) {
-    gsap.set(ic, { rotate: -90, scale: 0.6 });
-    whenVisible(ic, function (d) { gsap.to(ic, { rotate: 0, scale: 1, delay: d, duration: 1, ease: "back.out(1.8)" }); }, 0.92);
-  });
-
   /* ---------- work: horizontal pinned scroll (desktop) ---------- */
   var mm = gsap.matchMedia();
   mm.add("(min-width: 901px)", function () {

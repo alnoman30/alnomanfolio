@@ -255,19 +255,19 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .resume__label { margin: 0 0 26px; font-size: 14px; font-weight: 700; color: var(--mute); }
 .timeline { position: relative; padding-left: 34px; }
 .timeline__line { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
-/* Meteor on the line, same streak as the hero and services ones; main.ts moves it with the scroll.
-   The section is white, so it uses the deeper blue steps to stay visible. */
-.timeline__line { clip-path: inset(0 -12px); }
+/* Meteor on the line: same streak as the hero and services ones (blue tail, ice, white head;
+   the gradient comes from .hero__meteor--v). main.ts moves it with the scroll.
+   The section is white, so a tight brand-blue rim is added to the glow to keep the white head visible. */
+.timeline__line { clip-path: inset(0 -16px -14px); }
 .timeline__line .hero__meteor--v {
-  --len: 90px; opacity: 1;
-  background: linear-gradient(to bottom, transparent, var(--g-sky) 55%, var(--g-base) 88%, var(--g-deep));
-  filter: drop-shadow(0 0 5px rgba(86, 97, 255, .95)) drop-shadow(0 0 1px rgba(86, 97, 255, .9));
+  --len: 70px; opacity: 1;
+  filter: drop-shadow(0 0 1px var(--g-base)) drop-shadow(0 0 1px var(--g-base)) drop-shadow(0 0 5px rgba(86, 97, 255, .95));
 }
 html:not(.anim) .timeline__line .hero__meteor--v { display: none; }
 .tl { position: relative; padding-bottom: 38px; }
 .tl:last-child { padding-bottom: 0; }
-.tl::before { content: ""; position: absolute; left: -34px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bone); }
-.tl--now::before { background: var(--accent); border-color: var(--bone); }
+.tl::before { content: ""; position: absolute; left: -34px; top: 6px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(var(--ink), var(--ink)) padding-box, linear-gradient(135deg, var(--g-sky), var(--g-base) 55%, var(--g-deep)) border-box; }
+.tl--now::before { background: linear-gradient(135deg, var(--g-sky), var(--g-base) 55%, var(--g-deep)) border-box; }
 .tl__date { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent-text); }
 .tl__role { margin: 6px 0 2px; font-size: clamp(21px, 1.9vw, 28px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
 .tl__org { margin: 0; color: var(--bone-2); font-weight: 600; font-size: 15px; }

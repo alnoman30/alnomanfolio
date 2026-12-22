@@ -686,10 +686,10 @@ export function initMain(): void {
 
   /* ---------- resume: a meteor runs down the timeline line with the scroll ---------- */
   $$(".timeline").forEach(function (t) {
-    var line = $(".timeline__line", t), meteor = $("i", line);
-    gsap.fromTo(meteor,
-      { y: function () { return -meteor.offsetHeight; } },
-      { y: function () { return line.clientHeight - meteor.offsetHeight; }, ease: "none", scrollTrigger: { trigger: t, start: "top 75%", end: "bottom 60%", scrub: true, invalidateOnRefresh: true } });
+    // percentages, not px: the head always ends on the very end of the line, whatever the tail length or line height
+    gsap.fromTo($(".timeline__line i", t),
+      { top: "0%", yPercent: -100 },
+      { top: "100%", yPercent: -100, ease: "none", scrollTrigger: { trigger: t, start: "top 75%", end: "bottom 70%", scrub: true } });
   });
 
   /* ---------- off screen gallery: 3D ring lives in gallery-ring.js ---------- */

@@ -17,6 +17,10 @@ import { useEffect, useRef } from "react";
 
   Also used behind the pinned service cards, with className="svc-stack__meteors"
   (styles/sections.css): same meteors, its own mask, no hero scroll fade.
+  Same for "All work" (allwork__meteors) and the gallery (zg__meteors).
+
+  When the section is much taller than the screen ("All work"), a meteor only
+  crosses the part that is on screen, so there is always one to see.
 */
 
 const SLOTS = 5; // meteors on screen at the same time (max), desktop
@@ -88,7 +92,14 @@ export default function HeroMeteors({ className = "hero__meteors" }: { className
       }
 
       const len = Math.round(rand(LEN_MIN, LEN_MAX));
-      const span = lines.h;
+      let top = 0;
+      let bottom = lines.h;
+      if (lines.h > window.innerHeight * 1.4) {
+        const offset = box.getBoundingClientRect().top;
+        top = Math.max(0, -offset);
+        bottom = Math.min(lines.h, window.innerHeight - offset);
+      }
+      const span = Math.max(0, bottom - top);
       const speed = rand(SPEED_MIN, SPEED_MAX); // px per second
       const duration = ((span + len * 2) / speed) * 1000;
 
@@ -96,8 +107,8 @@ export default function HeroMeteors({ className = "hero__meteors" }: { className
       slot.style.setProperty("--len", len + "px");
 
       // always top to bottom
-      const from = -len;
-      const to = span + len;
+      const from = top - len;
+      const to = bottom + len;
       const at = (p: number) => `translate3d(${line.pos}px, ${p}px, 0)`;
 
       busy.add(line.key);

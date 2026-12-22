@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 
 /*
   ROW METEOR
-  One streak of light that runs left to right along a border line of the
-  services list, same look as the hero meteors. It is placed inside a .svc
-  row and sits exactly on its bottom border (or on the top border of the list
-  with edge="top"), so it follows the line whatever the row height is.
+  One streak of light that runs left to right along a horizontal border line,
+  same look as the hero meteors. Used on the top border of the footer
+  (.footer-edge in styles/footer.css); place it inside a positioned element
+  that sits on the line.
 */
 
 const SPEED_MIN = 70; // px per second (slowest)
@@ -19,7 +19,7 @@ const PAUSE_MAX = 3200;
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-export default function RowMeteor({ edge = "bottom" }: { edge?: "top" | "bottom" }) {
+export default function RowMeteor() {
   const lineRef = useRef<HTMLSpanElement>(null);
   const meteorRef = useRef<HTMLSpanElement>(null);
 
@@ -70,7 +70,7 @@ export default function RowMeteor({ edge = "bottom" }: { edge?: "top" | "bottom"
   }, []);
 
   return (
-    <span className={`svc__line svc__line--${edge}`} ref={lineRef} aria-hidden="true">
+    <span className="row-meteor" ref={lineRef} aria-hidden="true">
       <span className="hero__meteor hero__meteor--h" ref={meteorRef} />
     </span>
   );

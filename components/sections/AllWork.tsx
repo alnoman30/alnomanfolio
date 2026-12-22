@@ -1,4 +1,5 @@
 import CategorySelect from "./CategorySelect";
+import HeroMeteors from "./HeroMeteors";
 
 type Project = {
   name: string;
@@ -35,6 +36,8 @@ const FIRST_SHOWN = 6;
 export default function AllWork() {
   return (
     <section className="section allwork" id="projects" aria-labelledby="index-title">
+      <div className="allwork__lines" aria-hidden="true" />
+      <HeroMeteors className="allwork__meteors" />
       <div className="section__head allwork__head">
         <div>
           <p className="eyebrow">Project index</p>

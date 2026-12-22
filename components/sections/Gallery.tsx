@@ -1,7 +1,11 @@
 /* OFF SCREEN (gallery) */
+import HeroMeteors from "./HeroMeteors";
+
 export default function Gallery() {
   return (
     <section className="zg" aria-labelledby="gallery-title" data-zwheel="">
+      <div className="zg__lines" aria-hidden="true" />
+      <HeroMeteors className="zg__meteors" />
       <div className="zg__head">
         <p className="eyebrow">Off screen</p>
         <h2 className="title split" id="gallery-title">{"Beyond "}<span className="serif">the code</span></h2>

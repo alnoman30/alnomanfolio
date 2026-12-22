@@ -1,6 +1,14 @@
 /* FOOTER */
+import RowMeteor from "../sections/RowMeteor";
+
 export default function Footer() {
   return (
+    <>
+    {/* meteors on the footer's top border; outside the footer because it clips its content */}
+    <div className="footer-edge" aria-hidden="true">
+      <RowMeteor />
+      <RowMeteor />
+    </div>
     <footer className="footer">
       <div className="footer__top">
         <button className="footer__up" type="button" data-scrolltop="" aria-label="Back to top" data-magnetic=""><svg aria-hidden="true"><use href="#i-arrow-up" /></svg></button>
@@ -49,5 +57,6 @@ export default function Footer() {
         <p>{"Designed & built by Abdullah Al Noman in Dhaka"}</p>
       </div>
     </footer>
+    </>
   );
 }

@@ -169,6 +169,21 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 /* ---------- All work: card grid (search, category menu, load more, quick look) ----------
    Each card carries its own --glow colour from the blue --g steps: it tints the
    top rim of the card and a soft light behind the screenshot. */
+/* grid + meteors behind the cards, same look as the hero and services (HeroMeteors.tsx).
+   Full-bleed, because .section stops at --max. The content is positioned so it stays above them. */
+.allwork { --cell: 88px; position: relative; }
+.allwork > .section__head, .allwork > .tgrid, .allwork > .tgrid__empty, .allwork > .tgrid__foot { position: relative; }
+.allwork__lines, .allwork__meteors {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 220px), transparent);
+}
+.allwork__lines {
+  opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell); background-position: center top;
+}
+@media (max-width: 900px) { .allwork { --cell: 64px; } }
 .allwork__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 28px; flex-wrap: wrap; }
 .allwork__tools { display: flex; align-items: center; gap: 10px; }
 
@@ -310,7 +325,19 @@ html:not(.anim) .timeline__line .hero__meteor--v { display: none; }
    opens on click. Every size below is a share of --d (the wheel diameter).
    Logic: assets/js/gallery-wheel.js. Without JS the source list is a plain
    strip that scrolls sideways. */
-.zg { position: relative; padding-top: clamp(72px, 5.4vw, 96px); }
+.zg { --cell: 88px; position: relative; padding-top: clamp(72px, 5.4vw, 96px); }
+/* grid + meteors behind the wheel, same look as the hero and services (HeroMeteors.tsx) */
+.zg__lines, .zg__meteors {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.zg__lines {
+  opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell); background-position: center top;
+}
+@media (max-width: 900px) { .zg { --cell: 64px; } }
 .zg__head { position: relative; z-index: 3; padding: 0 var(--gutter); text-align: center; }
 .zg__note { margin: 18px auto 0; max-width: 420px; color: var(--bone-2); }
 .zg__cta { margin-top: clamp(24px, 2.4vw, 36px); }

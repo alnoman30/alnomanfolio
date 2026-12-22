@@ -6,6 +6,9 @@
    ========================================================================== */
 
 .footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #a3afff; --accent-2-text: var(--g-ice); }
+/* Meteors running along the top border (RowMeteor.tsx). Zero height, so nothing moves. */
+.footer-edge { position: relative; z-index: 2; height: 0; pointer-events: none; }
+.row-meteor { position: absolute; left: 0; right: 0; top: 0; height: 1px; overflow-x: clip; overflow-y: visible; }
 /* ---------- Soft navy haze ----------
    A quiet dark-to-navy glow that only sits in the empty band at the top of
    the footer (above the big name). Navy is the deep blue from the name's

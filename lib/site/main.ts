@@ -684,9 +684,12 @@ export function initMain(): void {
   riseCards(tcards.filter(function (c) { return !c.classList.contains("is-more"); }));
   onCardsShown = function (list) { riseCards(list, true); };
 
-  /* ---------- resume: timeline line draws as you scroll ---------- */
+  /* ---------- resume: a meteor runs down the timeline line with the scroll ---------- */
   $$(".timeline").forEach(function (t) {
-    gsap.to($(".timeline__line i", t), { scaleY: 1, ease: "none", scrollTrigger: { trigger: t, start: "top 75%", end: "bottom 60%", scrub: true } });
+    var line = $(".timeline__line", t), meteor = $("i", line);
+    gsap.fromTo(meteor,
+      { y: function () { return -meteor.offsetHeight; } },
+      { y: function () { return line.clientHeight - meteor.offsetHeight; }, ease: "none", scrollTrigger: { trigger: t, start: "top 75%", end: "bottom 60%", scrub: true, invalidateOnRefresh: true } });
   });
 
   /* ---------- off screen gallery: 3D ring lives in gallery-ring.js ---------- */

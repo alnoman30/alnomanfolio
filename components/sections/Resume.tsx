@@ -14,7 +14,7 @@ export default function Resume() {
         <div>
           <h3 className="resume__label">Experience</h3>
           <div className="timeline">
-            <span className="timeline__line" aria-hidden="true"><i /></span>
+            <span className="timeline__line" aria-hidden="true"><i className="hero__meteor hero__meteor--v" /></span>
             <article className="tl tl--now" data-reveal="">
               <span className="tl__date">Current</span>
               <h4 className="tl__role">{"Junior Web Developer & Sales Development Representative"}</h4>
@@ -34,7 +34,7 @@ export default function Resume() {
         <div>
           <h3 className="resume__label">Education</h3>
           <div className="timeline">
-            <span className="timeline__line" aria-hidden="true"><i /></span>
+            <span className="timeline__line" aria-hidden="true"><i className="hero__meteor hero__meteor--v" /></span>
             <article className="tl" data-reveal="">
               <span className="tl__date">2020 – 2024</span>
               <h4 className="tl__role">{"BSc in Computer Science & Engineering"}</h4>

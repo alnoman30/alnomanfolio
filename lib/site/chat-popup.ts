@@ -23,15 +23,9 @@ export function initChatPopup(): void {
   var CV = "/assets/resume/Abdullah-Al-Noman-Resume.pdf";
   var GITHUB = "https://github.com/alnoman30";
   var LINKEDIN = "https://www.linkedin.com/in/abdullah-al-noman30/";
-  var NUDGE_DELAY = 9000;                       // ms after the loader is gone
-  var SEEN_KEY = "wchat-seen";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var store = {
-    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
-  };
 
   /* ---------- small helpers ---------- */
   function el(tag, cls, html) {
@@ -97,12 +91,6 @@ export function initChatPopup(): void {
   launch.setAttribute("aria-expanded", "false");
   launch.setAttribute("aria-controls", "wchat-panel");
   root.appendChild(launch);
-
-  var nudge = el("div", "wchat__nudge",
-    '<button type="button" class="wchat__nudge-x" aria-label="Hide message">' + ICON.close + "</button>" +
-    '<p><strong>Assalamu alaikum 👋</strong> <span class="wchat__nudge-long">Have a website or web app in mind? Ask me anything, I reply on WhatsApp.</span><span class="wchat__nudge-short">Got a question? Ask me</span></p>');
-  nudge.setAttribute("role", "status");
-  root.appendChild(nudge);
 
   var panel, log, chipsBox, form, input, built = false;
   var brief = {};
@@ -346,8 +334,6 @@ export function initChatPopup(): void {
   /* ---------- open / close ---------- */
   function open() {
     build();
-    hideNudge();
-    store.set(SEEN_KEY, "1");
     root.setAttribute("data-open", "true");
     launch.setAttribute("aria-expanded", "true");
     launch.setAttribute("aria-label", "Close chat");
@@ -377,30 +363,11 @@ export function initChatPopup(): void {
     if (window.__lenis) window.__lenis.scrollTo(t, { offset: 0, duration: 1.4 }); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   });
 
-  /* ---------- a short greeting bubble, once per visit ---------- */
-  function hideNudge() { nudge.classList.remove("is-in"); }
-  nudge.querySelector(".wchat__nudge-x").addEventListener("click", function () { hideNudge(); store.set(SEEN_KEY, "1"); });
-  nudge.addEventListener("click", function (e) { if (!e.target.closest(".wchat__nudge-x")) open(); });
-
   function mount() {
     document.body.appendChild(root);
     // show the launcher once the intro loader is gone
     var ready = function () { return !document.body.classList.contains("is-loading") && !document.querySelector(".loader"); };
-    var reveal = function () {
-      root.classList.add("is-ready");
-      if (!store.get(SEEN_KEY)) {
-        setTimeout(function () {
-          if (root.getAttribute("data-open") !== "true" && !store.get(SEEN_KEY)) {
-            nudge.classList.add("is-in");
-            // on phones the bubble covers content: hide it after a few seconds or on the first scroll
-            if (window.matchMedia("(max-width: 900px)").matches) {
-              setTimeout(hideNudge, 6000);
-              window.addEventListener("scroll", hideNudge, { passive: true, once: true });
-            }
-          }
-        }, NUDGE_DELAY);
-      }
-    };
+    var reveal = function () { root.classList.add("is-ready"); };
     if (ready()) return reveal();
     var tries = 0;
     (function check() {

@@ -255,8 +255,15 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .resume__label { margin: 0 0 26px; font-size: 14px; font-weight: 700; color: var(--mute); }
 .timeline { position: relative; padding-left: 34px; }
 .timeline__line { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
-.timeline__line i { position: absolute; inset: 0; background: var(--bone); transform: scaleY(0); transform-origin: 50% 0; }
-html:not(.anim) .timeline__line i { transform: none; }
+/* Meteor on the line, same streak as the hero and services ones; main.ts moves it with the scroll.
+   The section is white, so it uses the deeper blue steps to stay visible. */
+.timeline__line { clip-path: inset(0 -12px); }
+.timeline__line .hero__meteor--v {
+  --len: 90px; opacity: 1;
+  background: linear-gradient(to bottom, transparent, var(--g-sky) 55%, var(--g-base) 88%, var(--g-deep));
+  filter: drop-shadow(0 0 5px rgba(86, 97, 255, .95)) drop-shadow(0 0 1px rgba(86, 97, 255, .9));
+}
+html:not(.anim) .timeline__line .hero__meteor--v { display: none; }
 .tl { position: relative; padding-bottom: 38px; }
 .tl:last-child { padding-bottom: 0; }
 .tl::before { content: ""; position: absolute; left: -34px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bone); }

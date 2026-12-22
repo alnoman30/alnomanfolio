@@ -90,9 +90,22 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
   position: relative; overflow: hidden; margin: clamp(24px, 4vw, 64px) clamp(8px, 1.5vw, 24px); border-radius: clamp(26px, 3.2vw, 52px);
   min-height: min(960px, 100svh); padding: clamp(64px, 7vw, 110px) var(--gutter) 0; text-align: center;
   display: flex; flex-direction: column;
-  background: radial-gradient(120% 95% at 100% 0%, var(--g-sky) 0%, var(--g-soft) 12%, var(--g-base) 32%, var(--g-deep) 64%, var(--g-navy) 100%); color: #ffffff;
+  /* brand blue: breaks up the dark sections around it. --line is the grid colour on blue */
+  --cell: 88px; --line: rgba(255, 255, 255, .2); color: #ffffff;
+  background: radial-gradient(120% 95% at 100% 0%, var(--g-sky) 0%, var(--g-soft) 12%, var(--g-base) 32%, var(--g-deep) 64%, var(--g-navy) 100%);
 }
-.toss::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.4px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(#000, transparent 70%); mask-image: linear-gradient(#000, transparent 70%); }
+/* grid + meteors, same look as the hero and services (HeroMeteors.tsx) */
+.toss__grid, .toss__meteors {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+}
+.toss__grid {
+  opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell); background-position: center top;
+}
+@media (max-width: 900px) { .toss { --cell: 64px; } }
 .toss__head { position: relative; z-index: 2; max-width: 1545px; margin: 0 auto; pointer-events: none; flex: none; }
 .toss__head .hand { pointer-events: auto; }
 .toss__title { margin: 0 0 22px; font-family: var(--f-head); font-weight: 400; text-transform: none; font-size: clamp(44px, 5vw, 94px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
@@ -102,29 +115,22 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .toss__pills { position: relative; z-index: 1; flex: 1 0 auto; min-height: clamp(300px, 22vw, 400px); margin: 8px calc(var(--gutter) * -1) 0; padding: 0; list-style: none; }
 @media (max-width: 900px) { .toss { min-height: 0; } .toss__pills { min-height: 400px; } }
 .pill {
-  position: absolute; left: 0; top: 0; padding: .7em 1.35em; border-radius: 999px; white-space: nowrap; user-select: none; -webkit-user-select: none;
-  font-size: clamp(16px, 1.55vw, 23px); font-weight: 600; letter-spacing: -.01em; color: #ffffff;
-  cursor: grab; touch-action: none; will-change: transform; isolation: isolate;
-  /* glassmorphism: frosted translucent fill + soft inner highlight */
-  background: linear-gradient(135deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .05) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -1px 0 rgba(255, 255, 255, .06), 0 14px 30px -14px rgba(12, 11, 70, .7);
-  text-shadow: 0 1px 2px rgba(12, 11, 70, .25);
-  --spin: 0deg; animation: spin-grad 4s linear infinite; animation-delay: calc(var(--i, 0) * -.37s);
+  --pill: var(--g-ice); --pill-text: #121212;
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .55em; padding: .42em 1.25em .42em .45em; border-radius: 999px;
+  white-space: nowrap; user-select: none; -webkit-user-select: none;
+  font-size: clamp(16px, 1.55vw, 23px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+  background: var(--pill); color: var(--pill-text);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .7);
+  cursor: grab; touch-action: none; will-change: transform;
 }
-/* looping gradient border, same idea as the buttons; masked to a thin ring so the glass stays clear */
-.pill::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px; pointer-events: none;
-  background: conic-gradient(from var(--spin), rgba(255, 255, 255, .22) 0deg, var(--g-ice) 50deg, #ffffff 85deg, #a3b4ff 120deg, rgba(255, 255, 255, .22) 170deg, rgba(255, 255, 255, .22) 230deg, #f4f5f3 290deg, rgba(255, 255, 255, .22) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* glass variants so the pile still has rhythm (each pill also starts its loop at a different point) */
-.pill:nth-child(3n+2) { background: linear-gradient(135deg, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, .22) 100%); --i: 3; }
-.pill:nth-child(5n+3) { background: linear-gradient(135deg, rgba(30, 30, 30, .42) 0%, rgba(30, 30, 30, .2) 100%); --i: 7; }
-.pill:nth-child(2n) { animation-duration: 5s; animation-direction: reverse; }
-.pill:nth-child(4n+1) { --i: 5; }
-.pill:nth-child(7n) { --i: 9; }
+/* solid colours that stand out on the blue */
+.pill:nth-child(5n+2) { --pill: #1e1e1e; --pill-text: #ffffff; }
+.pill:nth-child(5n+3) { --pill: #f4f5f3; }
+.pill:nth-child(5n+4) { --pill: var(--g-sky); }
+.pill:nth-child(5n) { --pill: #ffffff; }
+/* dark badge, so the coloured icon reads on every pill colour */
+.pill__icon { flex: none; display: grid; place-items: center; width: 2.05em; height: 2.05em; border-radius: 50%; background: #15151a; pointer-events: none; }
+.pill__icon svg { display: block; width: 1.2em; height: 1.2em; }
 .pill.is-dragging { cursor: grabbing; }
 .toss__pills:not(.is-live) { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; min-height: 0; margin-top: 40px; padding: 0 var(--gutter) 48px; }
 .toss__pills:not(.is-live) .pill { position: relative; }
@@ -475,8 +481,8 @@ html.anim [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }
   .crow { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 10px; }
 }
 @media (max-width: 600px) {
-  .pill { font-size: 14px; padding: .6em 1.05em; }
-  .toss__pills { min-height: 380px; }
+  .pill { font-size: 14px; }
+  .toss__pills { min-height: 430px; }
 }
 
 /* all work grid: one card per row on small phones (kept last so it wins) */

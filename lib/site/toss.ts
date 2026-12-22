@@ -45,8 +45,11 @@ export function initToss(): void {
     var pills = Array.prototype.slice.call(wrap.querySelectorAll(".pill"));
     var sizes = pills.map(function (el) { return { w: el.offsetWidth, h: el.offsetHeight }; });
     var W = wrap.clientWidth, H = wrap.clientHeight, T = 120;
-    // pills spawn above the drop zone (-60px, -110px, ...), so the ceiling must sit above the highest one
-    var ceilY = Math.min(-H * 1.5, -60 - pills.length * 50 - 200);
+    // Pills spawn just above the section's top edge, where overflow: hidden clips them, so a pill
+    // waiting for its turn is never seen hanging in the air. Four heights keep them from overlapping.
+    var spawnY = section.getBoundingClientRect().top - wrap.getBoundingClientRect().top - 110;
+    // the ceiling must sit above the highest one
+    var ceilY = Math.min(-H * 1.5, spawnY - 3 * 60 - 260);
 
     var engine = M.Engine.create({ gravity: { y: 1.1 } });
     var world = engine.world;
@@ -60,7 +63,7 @@ export function initToss(): void {
 
     var bodies = pills.map(function (el, i) {
       var s = sizes[i];
-      var b = M.Bodies.rectangle(W * (0.12 + Math.random() * 0.76), -60 - i * 50, s.w, s.h, {
+      var b = M.Bodies.rectangle(W * (0.12 + Math.random() * 0.76), spawnY - (i % 4) * 60, s.w, s.h, {
         chamfer: { radius: s.h / 2 }, restitution: 0.38, friction: 0.3, frictionAir: 0.012, density: 0.002,
         angle: (Math.random() - 0.5) * 0.8
       });

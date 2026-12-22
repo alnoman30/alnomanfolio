@@ -14,6 +14,9 @@ import { useEffect, useRef } from "react";
     vertical lines   x = ((W - cell) / 2 mod cell) + k * cell
     horizontal lines y = k * cell
   The cell size is read from --cell on .hero__stage (header-hero.css).
+
+  Also used behind the pinned service cards, with className="svc-stack__meteors"
+  (styles/sections.css): same meteors, its own mask, no hero scroll fade.
 */
 
 const SLOTS = 5; // meteors on screen at the same time (max), desktop
@@ -27,7 +30,7 @@ type Lines = { xs: number[]; ys: number[]; w: number; h: number };
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-export default function HeroMeteors() {
+export default function HeroMeteors({ className = "hero__meteors" }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -144,5 +147,5 @@ export default function HeroMeteors() {
     };
   }, []);
 
-  return <div className="hero__meteors" ref={boxRef} aria-hidden="true" />;
+  return <div className={className} ref={boxRef} aria-hidden="true" />;
 }

@@ -3,6 +3,8 @@
    place. Motion: lib/site/service-stack.ts, styles: styles/sections.css.
    Without JavaScript (or with reduced motion) the cards are a plain list. */
 
+import HeroMeteors from "./HeroMeteors";
+
 type Service = {
   id: string; // file name of the clip and poster in /assets/services
   title: [string, string]; // two lines on the card
@@ -58,6 +60,8 @@ export default function Services() {
       </div>
       <div className="svc-stack" data-svc-stack="">
         <div className="svc-stack__stage">
+          <div className="svc-stack__grid" aria-hidden="true" />
+          <HeroMeteors className="svc-stack__meteors" />
           <p className="svc-stack__label" aria-hidden="true">What I do best</p>
           <ul className="svc-stack__cards">
             {SERVICES.map((s, i) => (

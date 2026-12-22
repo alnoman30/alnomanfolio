@@ -10,14 +10,14 @@ import { useEffect, useRef } from "react";
   with the grid (heroParallax in lib/site/main.ts).
 
   The grid is drawn with background-size 88px and background-position
-  "center top", so:
-    vertical lines   x = ((W - 88) / 2 mod 88) + k * 88
-    horizontal lines y = k * 88
-  Keep CELL in sync with .hero__grid background-size.
+  "center top" (cell = 88px, 64px on phones and tablets), so:
+    vertical lines   x = ((W - cell) / 2 mod cell) + k * cell
+    horizontal lines y = k * cell
+  The cell size is read from --cell on .hero__stage (header-hero.css).
 */
 
-const CELL = 88;
-const SLOTS = 5; // meteors on screen at the same time (max)
+const SLOTS = 5; // meteors on screen at the same time (max), desktop
+const SLOTS_SMALL = 3; // same, phones and tablets
 const SPEED_MIN = 50; // px per second (slowest meteor)
 const SPEED_MAX = 90; // px per second (fastest meteor)
 const LEN_MIN = 40; // px, shortest meteor tail
@@ -46,11 +46,12 @@ export default function HeroMeteors() {
     const measure = () => {
       const w = box.clientWidth;
       const h = box.clientHeight;
-      const startX = (((w - CELL) / 2) % CELL + CELL) % CELL;
+      const cell = parseFloat(getComputedStyle(box).getPropertyValue("--cell")) || 88;
+      const startX = (((w - cell) / 2) % cell + cell) % cell;
       const xs: number[] = [];
-      for (let x = startX; x < w; x += CELL) xs.push(Math.round(x));
+      for (let x = startX; x < w; x += cell) xs.push(Math.round(x));
       const ys: number[] = [];
-      for (let y = CELL; y < h; y += CELL) ys.push(y);
+      for (let y = cell; y < h; y += cell) ys.push(y);
       lines = { xs, ys, w, h };
     };
 
@@ -70,16 +71,16 @@ export default function HeroMeteors() {
       return { key: "v" + pos, pos };
     };
 
-    const launch = (slot: HTMLSpanElement) => {
+    const launch = (slot: HTMLSpanElement, index: number) => {
       if (stopped) return;
-      // off screen, tab hidden or mobile: check again in a moment
-      if (!inView || document.hidden || !desktop.matches || !lines.w) {
-        later(() => launch(slot), 1200);
+      // off screen, tab hidden or spare slot on a small screen: check again in a moment
+      if (!inView || document.hidden || !lines.w || (index >= SLOTS_SMALL && !desktop.matches)) {
+        later(() => launch(slot, index), 1200);
         return;
       }
       const line = pickLine();
       if (!line) {
-        later(() => launch(slot), 600);
+        later(() => launch(slot, index), 600);
         return;
       }
 
@@ -110,7 +111,7 @@ export default function HeroMeteors() {
       anim.onfinish = () => {
         anims.delete(anim);
         busy.delete(line.key);
-        later(() => launch(slot), rand(1200, 3800));
+        later(() => launch(slot, index), rand(1200, 3800));
       };
     };
 
@@ -130,7 +131,7 @@ export default function HeroMeteors() {
       el.className = "hero__meteor";
       box.appendChild(el);
       slots.push(el);
-      later(() => launch(el), 900 + i * rand(500, 1100));
+      later(() => launch(el, i), 900 + i * rand(500, 1100));
     }
 
     return () => {

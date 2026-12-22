@@ -1,4 +1,6 @@
 /* SERVICES */
+import RowMeteor from "./RowMeteor";
+
 export default function Services() {
   return (
     <section className="section services" id="services" aria-labelledby="services-title">
@@ -19,6 +21,7 @@ export default function Services() {
           data-svc-video="/assets/services/figma.mp4"
           data-svc-poster="/assets/services/figma.webp"
         >
+          <RowMeteor edge="top" />
           <div className="svc__row">
             <span className="svc__icon" aria-hidden="true"><svg><use href="#i-figma" /></svg></span>
             <h3 className="svc__title">Figma to code</h3>
@@ -30,6 +33,7 @@ export default function Services() {
             </div>
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
+          <RowMeteor />
         </li>
         <li
           className="svc"
@@ -48,6 +52,7 @@ export default function Services() {
             </div>
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
+          <RowMeteor />
         </li>
         <li
           className="svc"
@@ -66,6 +71,7 @@ export default function Services() {
             </div>
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
+          <RowMeteor />
         </li>
         <li
           className="svc"
@@ -82,6 +88,7 @@ export default function Services() {
             </div>
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
+          <RowMeteor />
         </li>
         <li
           className="svc"
@@ -100,6 +107,7 @@ export default function Services() {
             </div>
             <span className="svc__arrow" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
           </div>
+          <RowMeteor />
         </li>
       </ul>
       <div className="services__foot" data-reveal="">

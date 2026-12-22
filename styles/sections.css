@@ -50,6 +50,10 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .svc__chips li { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 12.5px; font-weight: 600; transition: border-color .4s; }
 .svc__arrow { justify-self: end; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); transition: transform .6s var(--ease), background .4s, border-color .4s; }
 .svc__arrow svg { width: 20px; height: 20px; }
+/* light streaks along the row borders (RowMeteor.tsx) */
+.svc__line { position: absolute; left: 0; right: 0; height: 1px; overflow-x: clip; overflow-y: visible; pointer-events: none; }
+.svc__line--bottom { bottom: -1px; }
+.svc__line--top { top: -1px; }
 @media (hover: hover) and (min-width: 901px) {
   .svc:hover::before { transform: scaleY(1); }
   .svc:hover .svc__row { padding-left: 28px; padding-right: 28px; color: var(--on-accent); }

@@ -2,9 +2,15 @@
    At the top of the page the header is a plain full-width bar with the links.
    Once you scroll it shrinks into a small glass island (logo, where you are,
    Let's talk, menu). The menu opens as a circle from the menu button.
-   Behaviour: lib/site/main.ts (island, menu) and lib/site/doodle-faces.ts. */
+   An icy light keeps travelling around the menu (IcyRing). The memoji opens the
+   memoji dialog; the name next to it goes home.
+   Behaviour: lib/site/main.ts (island, menu), lib/site/doodle-faces.ts,
+   lib/site/memoji-dialog.ts and lib/site/music-player.ts. */
 import DoodleFace from "./DoodleFace";
+import IcyRing from "./IcyRing";
+import MusicIcon from "./MusicIcon";
 import type { DoodleName } from "@/lib/doodles";
+import { MEMOJI_AVATAR } from "@/lib/memojis";
 
 const LINKS: { href: string; label: string; face: DoodleName; indent: number }[] = [
   { href: "#about", label: "About", face: "star", indent: 1 },
@@ -21,11 +27,16 @@ export default function Header() {
     <>
     <header className="nav">
       <div className="nav__bar">
-        <a href="#home" className="nav__logo" aria-label="Abdullah Al Noman, home">
-          <span className="nav__mark" aria-hidden="true">N</span>
-          <span className="nav__logo-text">Noman<span>.</span></span>
-        </a>
+        <IcyRing />
+        <div className="nav__logo">
+          <button id="memoji-open" className="nav__mark" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="memoji-dialog" aria-label="Open Noman's memoji">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={MEMOJI_AVATAR} width={144} height={144} alt="" draggable={false} />
+          </button>
+          <a href="#home" className="nav__logo-text" aria-label="Abdullah Al Noman, home">Noman<span>.</span></a>
+        </div>
         <nav className="nav__links" aria-label="Main navigation">
+          <IcyRing />
           {LINKS.filter((l) => l.label !== "FAQ").map((l) => <a href={l.href} key={l.href}>{l.label}</a>)}
         </nav>
         {/* island only: the section you are in */}
@@ -35,11 +46,7 @@ export default function Header() {
         </p>
         <div className="nav__right">
           <button id="music-toggle" className="music" type="button" aria-pressed="false" aria-label="Play music">
-            <span className="music__btn" aria-hidden="true">
-              <svg className="music__play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-              <svg className="music__pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-            </span>
-            <span className="music__eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+            <MusicIcon />
           </button>
           <button id="talk-toggle" className="btn btn--accent btn--small" type="button" data-magnetic="" aria-haspopup="dialog" aria-expanded="false" aria-controls="talk"><span className="btn__label">Let's talk</span></button>
           <button className="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span /><span /></button>

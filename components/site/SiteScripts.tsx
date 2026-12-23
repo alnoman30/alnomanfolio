@@ -11,6 +11,7 @@ import { initMain } from "@/lib/site/main";
 import { initCursor } from "@/lib/site/cursor";
 import { initDoodleFaces } from "@/lib/site/doodle-faces";
 import { initMusicPlayer } from "@/lib/site/music-player";
+import { initMemojiDialog } from "@/lib/site/memoji-dialog";
 import { initTalkModal } from "@/lib/site/talk-modal";
 import { initClickSound } from "@/lib/site/click-sound";
 import { initToss } from "@/lib/site/toss";
@@ -55,6 +56,7 @@ export default function SiteScripts() {
     initCursor();
     initMusicPlayer();
     initTalkModal();
+    initMemojiDialog();
     initClickSound();
     initToss();
     initContactGradient();

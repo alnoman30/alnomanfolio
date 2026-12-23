@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import NotFoundScripts from "@/components/site/NotFoundScripts";
+import IcyRing from "@/components/site/IcyRing";
+import { MEMOJI_AVATAR } from "@/lib/memojis";
 
 export const metadata: Metadata = {
   title: "Page not found | Abdullah Al Noman",
@@ -35,25 +37,25 @@ export default function NotFound() {
       <div className="grain" aria-hidden="true" />
       <div className="cursor" aria-hidden="true"><div className="cursor__dot" /><div className="cursor__ring"><span className="cursor__label" /></div></div>
       <header className="nav">
-        <a href="/" className="nav__logo" aria-label="Abdullah Al Noman, home">
-          <span className="nav__mark" aria-hidden="true">N</span>
-          <span className="nav__logo-text">Noman<span>.</span></span>
-        </a>
-        <div className="nav__right">
-          <a href="/#contact" className="btn btn--accent btn--small" data-magnetic=""><span className="btn__label">Let's talk</span></a>
+        <div className="nav__bar">
+          <a href="/" className="nav__logo" aria-label="Abdullah Al Noman, home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <span className="nav__mark" aria-hidden="true"><img src={MEMOJI_AVATAR} width={144} height={144} alt="" /></span>
+            <span className="nav__logo-text">Noman<span>.</span></span>
+          </a>
+          <nav className="nav__links" aria-label="Main navigation">
+            <IcyRing />
+            <a href="/#about">About</a>
+            <a href="/#services">Services</a>
+            <a href="/#work">Work</a>
+            <a href="/#resume">Resume</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <div className="nav__right">
+            <a href="/#contact" className="btn btn--accent btn--small" data-magnetic=""><span className="btn__label">Let's talk</span></a>
+          </div>
         </div>
       </header>
-      <nav className="nav__links nav-float" aria-label="Main navigation">
-        <a href="/#about">About</a>
-        {" "}
-        <a href="/#services">Services</a>
-        {" "}
-        <a href="/#work">Work</a>
-        {" "}
-        <a href="/#resume">Resume</a>
-        {" "}
-        <a href="/#contact">Contact</a>
-      </nav>
       <main className="e404__main" id="main">
         <div className="e404__inner">
           <p className="eyebrow eyebrow--dot e404__rise">Error 404 · Page not found</p>

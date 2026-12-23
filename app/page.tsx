@@ -6,6 +6,7 @@ import PageEffects from "@/components/site/PageEffects";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import TalkModal from "@/components/site/TalkModal";
+import MemojiDialog from "@/components/site/MemojiDialog";
 import SiteScripts from "@/components/site/SiteScripts";
 
 import Hero from "@/components/sections/Hero";
@@ -70,6 +71,7 @@ export default function Home() {
 
       <Footer />
       <TalkModal />
+      <MemojiDialog />
       <SiteScripts />
     </>
   );

@@ -24,6 +24,7 @@
 @import "../styles/base.css" layer(site);
 @import "../styles/doodles.css" layer(site);
 @import "../styles/header-hero.css" layer(site);
+@import "../styles/memoji-dialog.css" layer(site);
 @import "../styles/sections.css" layer(site);
 @import "../styles/footer.css" layer(site);
 @import "../styles/chat-popup.css" layer(site);

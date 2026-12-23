@@ -1,0 +1,96 @@
+/* ==========================================================================
+   MEMOJI DIALOG
+   Opens from the memoji in the header: its circle grows to the middle of the
+   screen and shrinks back when closed. lib/site/memoji-dialog.ts sets
+   --from-x / --from-y / --from-s (where the header memoji is) and
+   --lx / --ly (-1 to 1: which way the pointer is).
+   ========================================================================== */
+.memo { position: fixed; inset: 0; z-index: 147; display: none; place-items: center; overflow: hidden; }
+.memo.is-shown { display: grid; }
+
+.memo__scrim {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(60% 60% at 50% 50%, rgba(40, 58, 120, .55), rgba(10, 12, 22, .82));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.memo.is-open .memo__scrim { opacity: 1; }
+
+/* ---------- the circle ---------- */
+.memo__orb {
+  --size: min(80vw, 66svh, 620px);
+  position: relative; width: var(--size); height: var(--size); border-radius: 50%; isolation: isolate;
+  background: var(--memo-ice);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7), 0 50px 120px -30px rgba(60, 100, 255, .65);
+  transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(var(--from-s, .1));
+  transition: transform .62s cubic-bezier(.7, 0, .2, 1);
+}
+.memo.is-open .memo__orb { transform: none; transition-timing-function: cubic-bezier(.6, 0, .1, 1); transition-duration: .75s; }
+/* light on the circle, follows the pointer */
+.memo__shine {
+  position: absolute; inset: 0; z-index: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at calc(50% + var(--lx, 0) * 34%) calc(36% + var(--ly, 0) * 34%), rgba(255, 255, 255, .8), transparent 46%);
+}
+
+.memo__stage {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden; perspective: 900px;
+  clip-path: circle(50%); /* Safari does not always round off tilted children with overflow alone */
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.memo__stage:focus-visible { outline: none; }
+.memo__orb:has(.memo__stage:focus-visible) { outline: 3px solid #ffffff; outline-offset: 6px; }
+/* small: framed like the header memoji. open: the whole bust */
+.memo__zoom { position: absolute; inset: 0; transform-style: preserve-3d; transform: scale(1.19) translate(-.8%, 2.2%); transition: transform .62s cubic-bezier(.7, 0, .2, 1); }
+.memo.is-open .memo__zoom { transform: scale(1.02) translate(-.6%, 0); transition-duration: .75s; }
+.memo__face {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-drag: none; transform-origin: 50% 94%;
+  transform:
+    translate(calc(var(--lx, 0) * 2.4%), calc(var(--ly, 0) * 1.4%))
+    rotateX(calc(var(--ly, 0) * -11deg)) rotateY(calc(var(--lx, 0) * 16deg)) rotate(calc(var(--lx, 0) * 3deg)) scale(1.06);
+  transition: opacity 0s linear .14s; /* the old face stays put until the new one covers it */
+}
+.memo__face.is-on.is-loaded { z-index: 1; opacity: 1; transition: opacity .14s linear; }
+/* the small header picture holds the place until the first big face is here */
+.memo__stand-in { position: absolute; inset: 0; width: 100%; height: 100%; }
+.memo__stage:has(.is-loaded) .memo__stand-in { visibility: hidden; }
+
+/* ---------- ice chips on every tap ---------- */
+.memo__burst { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.memo__burst i { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--g-base); }
+.memo__burst i.is-star {
+  width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 0; background: #ffffff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+/* ---------- speech bubble, hint, close ---------- */
+.memo__bubble {
+  position: absolute; left: 50%; top: calc(50% - min(40vw, 33svh, 310px) - 6px); z-index: 3; margin: 0; max-width: calc(100vw - 32px);
+  padding: 13px 22px 14px; border-radius: 26px 26px 26px 7px; background: #ffffff; color: #14161f;
+  font-weight: 700; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap;
+  box-shadow: 0 18px 40px -16px rgba(10, 20, 70, .6); transform-origin: 20% 100%; pointer-events: none;
+  opacity: 0; transform: translate(-50%, -100%) scale(.5); transition: opacity .2s, transform .3s var(--ease);
+}
+.memo.is-open .memo__bubble { opacity: 1; transform: translate(-50%, -100%) rotate(-3deg); transition: opacity .25s .5s, transform .55s cubic-bezier(.3, 1.6, .5, 1) .5s; }
+.memo__hint {
+  position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; pointer-events: none;
+  font-size: 15px; font-weight: 600; color: rgba(226, 235, 255, .78); opacity: 0; transition: opacity .25s;
+}
+.memo__close {
+  position: absolute; top: max(18px, env(safe-area-inset-top, 0px)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); z-index: 3;
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(226, 235, 255, .38); color: #f4f7ff; font-size: 15px; font-weight: 700;
+  opacity: 0; transition: opacity .25s, background .3s, color .3s;
+}
+.memo__close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.memo__close:hover { background: #ffffff; color: #14161f; }
+.memo.is-open .memo__hint, .memo.is-open .memo__close { opacity: 1; transition: opacity .4s .55s, background .3s, color .3s; }
+
+/* Lenis blocks the wheel and touch while the dialog is open, so the page keeps its
+   scrollbar and nothing jumps sideways. Without Lenis (reduced motion) lock it here. */
+html.memo-open.lenis-stopped { overflow-y: visible; }
+html.memo-open:not(.lenis) { overflow: hidden; }
+/* over the memoji and the music tile only the cursor's dot shows: its big circle
+   inverts what is under it, which would turn the face into a negative */
+html:has(:is(.memo__stage, .nav__mark, .music):hover) .cursor .cursor__ring { opacity: 0; }
+/* no pointer to follow on touch screens: only the second half of the hint */
+.memo__hint-touch { display: none; }
+@media (hover: none) { .memo__hint-mouse { display: none; } .memo__hint-touch { display: inline; } }

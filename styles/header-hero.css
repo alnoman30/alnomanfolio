@@ -3,47 +3,95 @@
    ========================================================================== */
 
 /* ---------- Header ----------
+   Whitish frosted glass with dark text, so it reads on the dark and on the white
+   sections. --frost is shared by the links pill (top of the page) and the island.
    .nav__bar is full width at the top and shrinks to a glass island once the
    page is scrolled (.is-scrolled, main.ts). */
 .nav { position: fixed; left: 0; right: 0; top: 0; z-index: 100; padding: 14px var(--gutter); pointer-events: none; transition: transform .6s var(--ease), padding .7s var(--ease); }
 .nav.is-hidden { transform: translateY(-110%); }
+.nav {
+  --frost: linear-gradient(180deg, rgba(250, 252, 255, .84), rgba(220, 230, 252, .72));
+  --frost-shadow: 0 18px 44px -20px rgba(6, 10, 30, .6), inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(120, 150, 230, .22);
+  --frost-ink: #14161f;
+}
 .nav__bar {
+  --nav-fg: #f4f5f3; --nav-line: rgba(244, 245, 243, .24); --nav-dot: var(--g-ice);
   position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 20px;
   width: 100%; height: 60px; margin: 0 auto; border-radius: 999px; pointer-events: auto;
   transition: width .8s var(--ease), padding .8s var(--ease);
 }
 .nav__bar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(180deg, rgba(50, 52, 64, .8), rgba(22, 22, 26, .86));
-  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
-  border: 1px solid rgba(185, 208, 255, .2);
-  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .16);
+  background: var(--frost); box-shadow: var(--frost-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
   opacity: 0; transition: opacity .45s var(--ease);
 }
-.nav.is-scrolled .nav__bar { width: 640px; padding: 0 7px 0 9px; }
+.nav.is-scrolled .nav__bar { width: 640px; padding: 0 7px; --nav-fg: var(--frost-ink); --nav-line: rgba(20, 22, 31, .22); --nav-dot: var(--g-base); }
 .nav.is-scrolled .nav__bar::before { opacity: 1; }
 
-.nav__logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: #f4f5f3; }
-.nav__mark {
-  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
-  color: #ffffff; font-family: var(--f-head); font-weight: 400; font-size: 21px;
-  transition: transform .6s var(--ease), border-radius .6s var(--ease);
+/* ---------- Icy light around the menu (IcyRing.tsx) ----------
+   A thin icy edge with two lights that travel around it for as long as the page
+   is open. They follow the outline itself (offset-path), so the speed is the same
+   on the long sides and in the round ends. One ring sits on the links pill, one on
+   the island; the one you cannot see is paused. */
+.icy, .icy__line, .icy__glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.icy { --beam: 230px; z-index: 0; }
+.icy__line {
+  overflow: hidden; padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.nav.is-scrolled .nav__mark { border-radius: 50%; }
-.nav__logo:hover .nav__mark { transform: rotate(-8deg) scale(1.06); }
-.nav__logo-text span { color: var(--accent-2-text); }
+.icy__line { background: linear-gradient(90deg, #cfdfff, #a5c2ff 50%, #cfdfff); }
+/* soft halo outside the edge: a thicker copy of the ring, blurred */
+.icy__glow { inset: -3px; filter: blur(7px); opacity: .8; }
+.icy__glow .icy__line { padding: 6px; background: rgba(165, 194, 255, .35); }
+.icy i {
+  position: absolute; width: var(--beam); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff 12%, #dfe9ff 26%, #8fb4ff 48%, #5b8cff 66%, rgba(91, 140, 255, 0));
+  offset-path: rect(0 auto auto 0 round 999px); offset-rotate: 0deg;
+  animation: icy-orbit 7s linear infinite; will-change: transform; /* own layer: moving it repaints nothing */
+}
+.icy i:nth-child(2) { animation-delay: -3.5s; }
+@keyframes icy-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+/* the island's ring fades in with its glass */
+.nav__bar > .icy { opacity: 0; transition: opacity .45s var(--ease); }
+.nav__bar > .icy i { animation-play-state: paused; }
+.nav.is-scrolled .nav__bar > .icy { opacity: 1; }
+.nav.is-scrolled .nav__bar > .icy i { animation-play-state: running; }
+.nav.is-scrolled .nav__links .icy i, .menu-open .nav .icy i { animation-play-state: paused; }
+/* phones: the travelling light stays, the blurred halo goes (it is costly there) */
+@media (max-width: 900px), (hover: none) { .icy__glow { display: none; } }
+/* browsers without offset-path: rect(): turn a conic gradient instead */
+@supports not (offset-path: rect(0 auto auto 0 round 1px)) {
+  .icy i { display: none; }
+  .icy__line, .icy__glow .icy__line {
+    background: conic-gradient(from var(--spin), #cfdfff, #5b8cff 50deg, #ffffff 80deg, #8fb4ff 110deg, #cfdfff 180deg, #5b8cff 230deg, #ffffff 260deg, #8fb4ff 290deg, #cfdfff);
+    animation: spin-grad 7s linear infinite;
+  }
+}
+
+.nav__logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--nav-fg); transition: color .45s var(--ease); }
+/* the memoji: same icy circle that grows into the memoji dialog */
+.nav__mark {
+  position: relative; display: block; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  background: var(--memo-ice); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 6px 16px -6px rgba(20, 40, 120, .55);
+  transition: transform .5s var(--ease), box-shadow .4s var(--ease);
+}
+.nav__mark img { width: 100%; height: 100%; }
+.nav__logo:hover .nav__mark { transform: rotate(-8deg) scale(1.07); box-shadow: 0 0 0 1.5px #ffffff, 0 8px 22px -6px rgba(86, 130, 255, .8); }
+.nav__mark:focus-visible { outline-offset: 4px; border-radius: 50%; }
+.nav__logo-text span { color: var(--nav-dot); transition: color .45s var(--ease); }
 
 /* links in the middle, only while the header is full width */
 .nav__links {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; gap: 4px; padding: 6px; border-radius: 999px;
-  border: 1px solid rgba(244, 245, 243, .16); background: rgba(30, 30, 30, .6);
-  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06);
+  background: var(--frost); box-shadow: var(--frost-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
   transition: opacity .35s var(--ease), scale .6s var(--ease), visibility 0s;
 }
 .nav.is-scrolled .nav__links, .menu-open .nav__links { opacity: 0; scale: .8; visibility: hidden; pointer-events: none; transition: opacity .25s, scale .6s var(--ease), visibility 0s .3s; }
 .nav__links a {
-  position: relative; isolation: isolate; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #f4f5f3;
+  position: relative; isolation: isolate; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--frost-ink);
   transition: color .3s, box-shadow .4s var(--ease);
 }
 .nav__links a::before {
@@ -56,41 +104,57 @@
 
 /* the section you are in, only on the island */
 .nav__here {
-  position: absolute; left: 43%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 10px; margin: 0;
-  font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: #f4f5f3; opacity: 0; visibility: hidden; transition: opacity .25s;
+  position: absolute; left: 46%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 10px; margin: 0;
+  font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--nav-fg); opacity: 0; visibility: hidden; transition: opacity .25s;
 }
 .nav__here .dface { font-size: 24px; }
 .nav.is-scrolled .nav__here { opacity: 1; visibility: visible; transition: opacity .5s var(--ease) .25s; }
 
 /* menu open: back to the full-width bar, without glass */
-.menu-open .nav.is-scrolled .nav__bar { width: 100%; padding: 0; }
-.menu-open .nav .nav__bar::before { opacity: 0; }
+.menu-open .nav.is-scrolled .nav__bar { width: 100%; padding: 0; --nav-fg: #f4f5f3; --nav-line: rgba(244, 245, 243, .24); --nav-dot: var(--g-ice); }
+.menu-open .nav .nav__bar::before, .menu-open .nav .nav__bar > .icy { opacity: 0; }
 .menu-open .nav .nav__here { opacity: 0; visibility: hidden; }
 
 .nav__right { display: flex; align-items: center; gap: 10px; }
 
-/* Music button: plays / pauses one background song (music-player.ts). Icon + wave only. */
+/* Music button: a small black tile (music-player.ts, MusicIcon.tsx).
+   Paused: still bars, crossed by a slash. Pressing pause (or hovering while paused)
+   blurs the bars, draws the slash corner to corner, and the bars come back sharp.
+   Playing: the slash is wiped away and the bars bounce. */
 .music {
-  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 6px; border-radius: 999px;
-  border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; color: var(--bone-2); transition: border-color .3s, color .3s;
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #ffffff;
+  background: #0a0a0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 22px -10px rgba(0, 0, 0, .7);
+  transition: scale .45s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s var(--ease);
 }
-.music:hover { border-color: var(--accent); color: var(--bone); }
-.music__btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #ffffff; }
-.music__btn svg { width: 12px; height: 12px; fill: currentColor; }
-.music__pause { display: none; }
-.music.is-playing .music__play { display: none; }
-.music.is-playing .music__pause { display: block; }
-.music__eq { display: flex; align-items: center; gap: 3px; height: 16px; }
-/* paused: a still, soft waveform; playing: the bars bounce in the accent colour */
-.music__eq i { width: 3px; height: var(--h, 50%); border-radius: 3px; background: currentColor; opacity: .55; transition: opacity .3s; }
-.music__eq i:nth-child(1) { --h: 45%; } .music__eq i:nth-child(2) { --h: 85%; } .music__eq i:nth-child(3) { --h: 60%; } .music__eq i:nth-child(4) { --h: 100%; } .music__eq i:nth-child(5) { --h: 50%; }
-.music:hover .music__eq i { opacity: .9; }
-.music.is-playing .music__eq i { animation: eq .9s ease-in-out infinite alternate; background: var(--accent-2); opacity: 1; }
-.music__eq i:nth-child(2) { animation-delay: -.3s !important; }
-.music__eq i:nth-child(3) { animation-delay: -.6s !important; }
-.music__eq i:nth-child(4) { animation-delay: -.15s !important; }
-.music__eq i:nth-child(5) { animation-delay: -.45s !important; }
-@keyframes eq { from { height: 20%; } to { height: 100%; } }
+.music:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 12px 26px -10px rgba(40, 70, 190, .7); }
+.music:active { scale: .92; transition-duration: .12s; }
+.music:focus-visible { border-radius: 12px; }
+.music__icon { position: relative; display: block; width: 29px; height: 29px; }
+.music__icon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.music__bars line { stroke-width: 2.3px; vector-effect: non-scaling-stroke; /* round ends stay round while a bar stretches */ transform-box: fill-box; transform-origin: 50% 50%; }
+.music__off line { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.music__gap { stroke: #0a0a0b; stroke-width: 2.4; stroke-linecap: butt !important; }
+
+.music:not(.is-playing) .music__bars { animation: music-blur .62s var(--ease); }
+.music:not(.is-playing) .music__off line { animation: music-slash .42s cubic-bezier(.5, .1, .2, 1) .06s backwards; }
+@media (hover: hover) {
+  .music:not(.is-playing):hover .music__bars { animation-name: music-blur-again; }
+  .music:not(.is-playing):hover .music__off line { animation-name: music-slash-again; }
+}
+.music.is-playing .music__off { opacity: 0; transition: opacity .16s; }
+.music.is-playing .music__bars line { animation: music-bar var(--t, 1s) cubic-bezier(.45, 0, .55, 1) infinite; }
+/* --p and --q: how far each bar stretches at the two beats */
+.music__bars line:nth-child(1) { --p: 3.4; --q: 1.6; --t: 1.1s; }
+.music__bars line:nth-child(2) { --p: .5;  --q: 1.1; --t: .95s; }
+.music__bars line:nth-child(3) { --p: .55; --q: .9;  --t: 1.2s; }
+.music__bars line:nth-child(4) { --p: 2.1; --q: 1.3; --t: 1s; }
+.music__bars line:nth-child(5) { --p: .7;  --q: 1.2; --t: .88s; }
+.music__bars line:nth-child(6) { --p: 1.7; --q: 3.2; --t: 1.05s; }
+@keyframes music-bar { 0%, 100% { transform: none; } 32% { transform: scaleY(var(--p)); } 66% { transform: scaleY(var(--q)); } }
+@keyframes music-blur { 0% { filter: blur(0); opacity: 1; } 32% { filter: blur(1.8px); opacity: .4; } 60% { filter: blur(1.2px); opacity: .55; } 100% { filter: blur(0); opacity: 1; } }
+@keyframes music-blur-again { 0% { filter: blur(0); opacity: 1; } 32% { filter: blur(1.8px); opacity: .4; } 60% { filter: blur(1.2px); opacity: .55; } 100% { filter: blur(0); opacity: 1; } }
+@keyframes music-slash { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes music-slash-again { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 
 /* ---------- "Let's talk" modal (frosted glass card) ---------- */
 .talk { position: fixed; inset: 0; z-index: 146; display: grid; place-items: center; padding: 20px; visibility: hidden; pointer-events: none; transition: visibility 0s linear .5s; }
@@ -167,11 +231,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .talk__dot::after { animation: none; } }
 
-.nav__burger { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(244, 245, 243, .24); position: relative; transition: background .35s, border-color .35s; }
+.nav__burger { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--nav-line); position: relative; transition: background .35s, border-color .35s; }
 .nav__burger:hover { background: var(--g-base); border-color: var(--g-base); }
-.nav__burger span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: #f4f5f3; transition: transform .5s var(--ease), top .5s var(--ease), right .4s var(--ease); }
+.nav__burger span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: var(--nav-fg); transition: background .35s, transform .5s var(--ease), top .5s var(--ease), right .4s var(--ease); }
 .nav__burger span:first-child { top: 18px; }
 .nav__burger span:last-child { top: 26px; right: 19px; }
+.nav__burger:hover span { background: #ffffff; }
 .nav__burger:hover span:last-child { right: 13px; }
 body.menu-open .nav__burger span:first-child { top: 22px; transform: rotate(45deg); }
 body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform: rotate(-45deg); }
@@ -355,7 +420,6 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   .nav { padding: 12px var(--gutter); }
   .nav.is-scrolled .nav__bar { width: 100%; }
   .nav__links, .nav__here, .nav .btn { display: none; }
-  .music { padding: 0 10px 0 6px; }
   .menu { padding: 92px var(--gutter) 24px; }
   .menu__main { align-items: flex-start; }
   .menu__links { --fs: clamp(40px, min(13vw, 8.6vh), 92px); }

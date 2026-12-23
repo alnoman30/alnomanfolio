@@ -1,7 +1,8 @@
 /* =========================================================================
    Background music · the header button plays / pauses ONE song.
-   No modal: the button shows only the play / pause icon and the wave bars,
-   which bounce while the song is playing. The song loops.
+   No modal: the button is a small black tile with sound bars. The bars bounce
+   while the song plays; when it is paused a slash is drawn across them
+   (components/site/MusicIcon.tsx, styles/header-hero.css). The song loops.
 
    To change the song, replace the file and the title / artist below.
    ========================================================================= */

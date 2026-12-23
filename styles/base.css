@@ -41,6 +41,7 @@
   --grad-text: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 32%, var(--g-base) 100%); /* accent words in titles */
   --grad-name: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 17%, var(--g-base) 34%, var(--g-deep) 50%, var(--g-base) 66%, var(--g-sky) 83%, var(--g-ice) 100%); /* big names: loops seamlessly */
 
+  --memo-ice: radial-gradient(120% 120% at 50% 12%, #f2f7ff 0%, #cfdfff 30%, #9dbcff 62%, #6f8dff 100%); /* circle behind the memoji: header and dialog */
   --grad-ice: linear-gradient(90deg, #ffffff 0%, #e4edff 16%, var(--g-ice) 34%, #a5c2ff 50%, var(--g-ice) 66%, #e4edff 84%, #ffffff 100%); /* hero name: loops seamlessly */
 
   /* Type: Marcellus (headlines and accent words), Syne (text, UI and notes) */
@@ -169,12 +170,10 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
 @property --spin { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 @keyframes spin-grad { to { --spin: 360deg; } }
 @keyframes flow-grad { to { background-position: 200% 0; } }
-.flow-fill, .nav__mark, .music__btn {
+.flow-fill {
   background: var(--grad-loop); background-size: 200% 100%;
   animation: flow-grad 3s linear infinite;
 }
-/* header logo and music button keep a still gradient (no colour shift) */
-.nav__mark, .music__btn { animation: none; }
 
 /* ---------- Buttons ----------
    Dark pill with a thin border of light that travels around it, and a round

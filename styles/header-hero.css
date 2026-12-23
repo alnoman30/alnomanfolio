@@ -29,46 +29,30 @@
 .nav.is-scrolled .nav__bar { width: 640px; padding: 0 7px; --nav-fg: var(--frost-ink); --nav-line: rgba(20, 22, 31, .22); --nav-dot: var(--g-base); }
 .nav.is-scrolled .nav__bar::before { opacity: 1; }
 
-/* ---------- Icy light around the menu (IcyRing.tsx) ----------
-   A thin icy edge with two lights that travel around it for as long as the page
-   is open. They follow the outline itself (offset-path), so the speed is the same
-   on the long sides and in the round ends. One ring sits on the links pill, one on
-   the island; the one you cannot see is paused. */
-.icy, .icy__line, .icy__glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-.icy { --beam: 230px; z-index: 0; }
-.icy__line {
-  overflow: hidden; padding: 2px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+/* ---------- Meteor around the menu (IcyRing.tsx) ----------
+   One thin line, coloured like the hero meteors, that travels around the outline for as
+   long as the page is open. No halo and no fixed coloured edge. One ring sits on the
+   links pill, one on the island; the one you cannot see is paused.
+   The line runs just outside the edge, so the white head never sinks into the glass. */
+.icy { --m-tail: var(--g-sky); --m-mid: var(--g-ice); --m-head: #ffffff; }
+.nav.is-over-light .icy { --m-tail: var(--g-soft); --m-mid: var(--g-base); --m-head: var(--g-deep); } /* white on white would vanish */
+.icy { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; container-type: size; }
+.icy__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.icy rect {
+  x: -1px; y: -1px; width: calc(100% + 2px); height: calc(100% + 2px);
+  rx: calc(50cqh + 1px); /* always a full pill, whatever the height */
+  fill: none; stroke-width: 2px; transition: stroke .4s var(--ease); stroke-dasharray: var(--len) calc(1000px - var(--len));
+  animation: icy-orbit var(--orbit, 7s) linear infinite;
 }
-.icy__line { background: linear-gradient(90deg, #cfdfff, #a5c2ff 50%, #cfdfff); }
-/* soft halo outside the edge: a thicker copy of the ring, blurred */
-.icy__glow { inset: -3px; filter: blur(7px); opacity: .8; }
-.icy__glow .icy__line { padding: 6px; background: rgba(165, 194, 255, .35); }
-.icy i {
-  position: absolute; width: var(--beam); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(closest-side, #ffffff 12%, #dfe9ff 26%, #8fb4ff 48%, #5b8cff 66%, rgba(91, 140, 255, 0));
-  offset-path: rect(0 auto auto 0 round 999px); offset-rotate: 0deg;
-  animation: icy-orbit 7s linear infinite; will-change: transform; /* own layer: moving it repaints nothing */
-}
-.icy i:nth-child(2) { animation-delay: -3.5s; }
-@keyframes icy-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-/* the island's ring fades in with its glass */
-.nav__bar > .icy { opacity: 0; transition: opacity .45s var(--ease); }
-.nav__bar > .icy i { animation-play-state: paused; }
+@keyframes icy-orbit { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: calc(var(--len) - 1000px); } }
+/* the island is longer, so it gets more time: about the same speed on both */
+.nav__bar > .icy { --orbit: 9s; opacity: 0; transition: opacity .45s var(--ease); }
+.nav__bar > .icy rect { animation-play-state: paused; }
 .nav.is-scrolled .nav__bar > .icy { opacity: 1; }
-.nav.is-scrolled .nav__bar > .icy i { animation-play-state: running; }
-.nav.is-scrolled .nav__links .icy i, .menu-open .nav .icy i { animation-play-state: paused; }
-/* phones: the travelling light stays, the blurred halo goes (it is costly there) */
-@media (max-width: 900px), (hover: none) { .icy__glow { display: none; } }
-/* browsers without offset-path: rect(): turn a conic gradient instead */
-@supports not (offset-path: rect(0 auto auto 0 round 1px)) {
-  .icy i { display: none; }
-  .icy__line, .icy__glow .icy__line {
-    background: conic-gradient(from var(--spin), #cfdfff, #5b8cff 50deg, #ffffff 80deg, #8fb4ff 110deg, #cfdfff 180deg, #5b8cff 230deg, #ffffff 260deg, #8fb4ff 290deg, #cfdfff);
-    animation: spin-grad 7s linear infinite;
-  }
-}
+.nav.is-scrolled .nav__bar > .icy rect { animation-play-state: running; }
+.nav.is-scrolled .nav__links .icy rect, .menu-open .nav .icy rect { animation-play-state: paused; }
+/* no motion wanted: no meteor, a still dash would look like a mistake */
+@media (prefers-reduced-motion: reduce) { .icy { display: none; } }
 
 .nav__logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--nav-fg); transition: color .45s var(--ease); }
 /* the memoji: same icy circle that grows into the memoji dialog */

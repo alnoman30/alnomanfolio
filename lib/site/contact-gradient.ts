@@ -5,8 +5,8 @@
 /* =========================================================================
    Contact card · animated shader gradient with film grain
    A light, dependency-free take on the ShaderGradient "water plane" look:
-   three site blues (sky, #5661ff, navy) flow through soft simplex-noise
-   waves, with a moving grain on top. Plain WebGL, one full-card quad.
+   the icy palette of the hero name (white, frost, ice, soft blue) flows through
+   soft simplex-noise waves, with a moving grain on top. Plain WebGL, one full-card quad.
    Pauses when the card is off screen; draws one still frame for reduced motion.
    If WebGL is missing, the CSS gradient on .contact__bg stays as the fallback.
    ========================================================================= */
@@ -53,18 +53,20 @@ export function initContactGradient(): void {
     "  vec2 q = vec2(snoise(p * 0.45 + vec2(t, -t * 0.6)), snoise(p * 0.45 + vec2(-t * 0.8, t * 0.5) + 4.2));" +
     "  float n1 = snoise(p * 0.55 + q * 0.7 + vec2(0.0, t));" +
     "  float n2 = snoise(p * 0.4 - q * 0.6 + vec2(t * 0.7, 2.0));" +
-    "  vec3 cA = vec3(0.525, 0.635, 1.0);" +    // #86a2ff sky
-    "  vec3 cB = vec3(0.337, 0.380, 1.0);" +    // #5661ff base
-    "  vec3 cC = vec3(0.184, 0.169, 0.659);" + // #2f2ba8 navy
-    "  vec3 cD = vec3(0.09, 0.08, 0.13);" +     // deep ink for depth
-    "  vec3 col = mix(cC, cB, smoothstep(-0.6, 0.6, n1));" +
-    "  col = mix(col, cA, smoothstep(0.15, 0.85, n2) * 0.85);" +
-    // soft light on the crests, depth toward the bottom-left
-    "  col += 0.10 * smoothstep(0.4, 1.0, n1 * n2 + q.x * 0.3);" +
-    "  col = mix(col, cD, smoothstep(0.55, 1.15, (1.0 - uv.y) * 0.9 + (1.0 - uv.x) * 0.25 + q.y * 0.15) * 0.75);" +
+    "  vec3 cW = vec3(0.980, 0.990, 1.0);" +    // white with a breath of blue
+    "  vec3 cF = vec3(0.894, 0.929, 1.0);" +    // #e4edff frost
+    "  vec3 cI = vec3(0.725, 0.816, 1.0);" +    // #b9d0ff ice
+    "  vec3 cS = vec3(0.561, 0.706, 1.0);" +    // #8fb4ff soft blue
+    "  vec3 cD = vec3(0.435, 0.553, 1.0);" +    // #6f8dff the deepest step
+    "  vec3 col = mix(cS, cI, smoothstep(-0.7, 0.15, n1));" +
+    "  col = mix(col, cF, smoothstep(0.0, 0.75, n1));" +
+    "  col = mix(col, cW, smoothstep(0.1, 0.85, n2) * 0.9);" +
+    // blue depth in the troughs and toward the bottom-left, so the ice keeps its shape
+    "  col = mix(col, cD, smoothstep(0.25, 0.95, -n2 * 0.8 - n1 * 0.35) * 0.7);" +
+    "  col = mix(col, cS, smoothstep(0.6, 1.2, (1.0 - uv.y) * 0.8 + (1.0 - uv.x) * 0.3 + q.y * 0.2) * 0.65);" +
     // moving film grain
     "  float g = hash(gl_FragCoord.xy + fract(uTime * 7.0) * 97.0) - 0.5;" +
-    "  col += g * 0.09;" +
+    "  col += g * 0.07;" +
     "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);" +
     "}";
 

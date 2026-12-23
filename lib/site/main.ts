@@ -153,6 +153,16 @@ export function initMain(): void {
     });
   }
 
+  // over a white section the meteor around the island switches to its darker blues (.is-over-light)
+  if ("IntersectionObserver" in window) {
+    var lightUnder = new Set();
+    var lightIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) lightUnder.add(en.target); else lightUnder.delete(en.target); });
+      nav.classList.toggle("is-over-light", lightUnder.size > 0);
+    }, { rootMargin: "-3% 0px -94% 0px" }); // a thin band at the height of the header
+    $$('[data-theme="light"]').forEach(function (s) { lightIO.observe(s); });
+  }
+
   /* ---------- copy email ---------- */
   $$("[data-copy]").forEach(function (el) {
     el.addEventListener("click", function (e) {

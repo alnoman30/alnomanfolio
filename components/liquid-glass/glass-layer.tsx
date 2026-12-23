@@ -729,8 +729,15 @@ export function GlassLayer({
         const b = stepSpring(growX, hov, SPRINGS.hoverX, dt)
         const c = stepSpring(growY, hov, SPRINGS.hoverY, dt)
         const d = stepSpring(scale, target, SPRINGS.press, dt)
-        const apart = dropletRef.current === 'apart' && view.visible && !pressed
         const row = buds.length > 0
+        // Local addition (alnomanfolio): the arrow's droplet is simply there when the button scrolls into
+        // view, instead of splitting off each time (two seconds of drawing on every frame of the scroll).
+        // Out of sight it takes its place at once; it still melts in on a press and while the form is sent.
+        if (!row && !view.visible && hasDroplet) {
+          drop.x = dropletRef.current === 'apart' ? 1 : 0
+          drop.v = 0
+        }
+        const apart = dropletRef.current === 'apart' && (view.visible || !row) && !pressed
         let e = hasDroplet ? stepSpring(drop, apart ? 1 : 0, row ? (apart ? SPRINGS.budBody : SPRINGS.budIn) : apart ? SPRINGS.dropletOut : SPRINGS.dropletIn, dt) : false
         // The row: the body pulls back first, then the droplets come out, one a moment after the other.
         budClock = row && apart ? budClock + dt : 0
@@ -786,6 +793,7 @@ export function GlassLayer({
           budSide = lone !== 'beside' ? 0 : buds[0].x < 0 ? -Math.max(0, -w / 2 - (buds[0].x - buds[0].r)) : Math.max(0, buds[0].x + buds[0].r - w / 2)
           // Springs step before shapes are read: one more frame lets the droplet start moving.
           if (hasDroplet !== had) engine.wake()
+          if (hasDroplet && !had && !ready && marked.length === 1 && dropletRef.current === 'apart') drop.x = 1 // (local addition, see `step`)
           const s = engine.resolveColor(surfaceColorOf(host.parentElement))
           surface = [s[0], s[1], s[2]]
           if (clear) {

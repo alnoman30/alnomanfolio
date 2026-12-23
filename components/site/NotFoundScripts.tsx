@@ -6,6 +6,7 @@ import { initAnalytics } from "@/lib/site/analytics";
 import { initCursor } from "@/lib/site/cursor";
 import { initClickSound } from "@/lib/site/click-sound";
 import { initNotFound } from "@/lib/site/not-found";
+import { initTextRoll } from "@/lib/site/text-roll";
 
 declare global {
   interface Window {
@@ -35,6 +36,7 @@ export default function NotFoundScripts() {
       initNotFound();
       initCursor();
       initClickSound();
+      initTextRoll();
     });
   }, []);
   return null;

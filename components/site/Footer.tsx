@@ -10,6 +10,7 @@ export default function Footer() {
       <RowMeteor />
     </div>
     <footer className="footer">
+      <div className="footer__haze" aria-hidden="true" />
       <div className="footer__top">
         <button className="footer__up" type="button" data-scrolltop="" aria-label="Back to top" data-magnetic=""><svg aria-hidden="true"><use href="#i-arrow-up" /></svg></button>
       </div>

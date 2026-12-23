@@ -16,6 +16,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { onWindowLoad } from "./ready";
 import { setFace, startTitleFaces } from "./doodle-faces";
+import { labelText, setLabelText } from "./text-roll";
 
 export function initMain(): void {
   "use strict";
@@ -170,9 +171,11 @@ export function initMain(): void {
       e.preventDefault();
       var label = $(".crow__a", el);
       navigator.clipboard.writeText(el.dataset.copy).then(function () {
-        var old = label.textContent;
-        label.textContent = "Copied!";
-        setTimeout(function () { label.textContent = old; }, 1800);
+        // the word is split for the hover roll (text-roll.ts), so it is changed through its helpers
+        if (labelText(label) === "Copied!") return;
+        var old = labelText(label);
+        setLabelText(label, "Copied!");
+        setTimeout(function () { setLabelText(label, old); }, 1800);
       }, function () { window.location.href = el.getAttribute("href"); });
     });
   });
@@ -269,7 +272,7 @@ export function initMain(): void {
         lookFrom = btn;
         lookTitle.textContent = title;
         lookLink.href = link.href;
-        lookLink.textContent = link.dataset.label || "Visit site";
+        setLabelText(lookLink, link.dataset.label || "Visit site");
         lookImg.alt = "Full page screenshot of " + title;
         lookImg.src = $(".tcard__shot", card).src; // instant, sharp version replaces it below
         loadFull(card, function (full) { lookImg.src = full.src; });
@@ -750,8 +753,9 @@ export function initMain(): void {
   /* ---------- footer: the navy haze fades in as the footer scrolls into view ---------- */
   var footer = $(".footer");
   if (footer) {
-    gsap.fromTo(footer, { "--haze": 0 }, {
-      "--haze": 1, ease: "none",
+    // opacity and scale only: the GPU can do both without repainting the footer
+    gsap.fromTo($(".footer__haze", footer), { opacity: 0, scaleX: 0.7, scaleY: 0.25 }, {
+      opacity: 1, scaleX: 1, scaleY: 1, ease: "none",
       scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
     });
   }

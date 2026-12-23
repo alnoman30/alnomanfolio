@@ -7,9 +7,12 @@
    A light, dependency-free take on the ShaderGradient "water plane" look:
    the icy palette of the hero name (white, frost, ice, soft blue) flows through
    soft simplex-noise waves, with a moving grain on top. Plain WebGL, one full-card quad.
-   Pauses when the card is off screen; draws one still frame for reduced motion.
+   Pauses when the card is off screen and while the page scrolls, and draws at most
+   30 frames a second (film grain needs no more); one still frame for reduced motion.
    If WebGL is missing, the CSS gradient on .contact__bg stays as the fallback.
    ========================================================================= */
+import { isScrolling } from "./scroll-busy";
+
 export function initContactGradient(): void {
   var host = document.querySelector(".contact__bg");
   if (!host) return;
@@ -94,7 +97,9 @@ export function initContactGradient(): void {
   var uRes = gl.getUniformLocation(prog, "uRes");
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var visible = false, raf = 0, start = performance.now();
+  var visible = false, raf = 0;
+  var FRAME = 1000 / 30 - 4;   // ms between two drawings, a little under 1/30 s so no frame is missed
+  var clock = 8, last = 0;     // seconds of motion so far; stands still while nothing is drawn
 
   function resize() {
     // the gradient is soft, so a capped pixel ratio keeps it cheap without losing anything
@@ -104,33 +109,37 @@ export function initContactGradient(): void {
     gl.viewport(0, 0, w, h);
     gl.uniform2f(uRes, w, h);
   }
-  function draw(now) {
-    gl.uniform1f(uTime, reduce ? 8.0 : (now - start) / 1000 + 8.0);
+  function draw() {
+    gl.uniform1f(uTime, clock);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function loop(now) {
     raf = 0;
     if (!visible) return;
-    draw(now);
     raf = requestAnimationFrame(loop);
+    if (isScrolling()) { last = now; return; } // the page is moving: keep the picture it has
+    if (now - last < FRAME) return;
+    clock += Math.min(now - last, 100) / 1000;
+    last = now;
+    draw();
   }
   function kick() {
-    if (reduce) { draw(performance.now()); return; }
-    if (!raf && visible) raf = requestAnimationFrame(loop);
+    if (reduce) { draw(); return; }
+    if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(loop); }
   }
 
   resize();
-  draw(performance.now());
+  draw();
   host.classList.add("is-gl");
 
-  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); draw(performance.now()); }).observe(host);
-  else window.addEventListener("resize", function () { resize(); draw(performance.now()); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); draw(); }).observe(host);
+  else window.addEventListener("resize", function () { resize(); draw(); });
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
       kick();
-    }, { rootMargin: "100px" }).observe(host);
+    }).observe(host);
   } else { visible = true; kick(); }
 
   document.addEventListener("visibilitychange", function () {

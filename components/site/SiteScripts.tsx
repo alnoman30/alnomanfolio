@@ -18,6 +18,7 @@ import { initToss } from "@/lib/site/toss";
 import { initContactGradient } from "@/lib/site/contact-gradient";
 import { initChatPopup } from "@/lib/site/chat-popup";
 import { initServiceStack } from "@/lib/site/service-stack";
+import { initTextRoll } from "@/lib/site/text-roll";
 import { onWindowLoad } from "@/lib/site/ready";
 
 declare global {
@@ -62,6 +63,7 @@ export default function SiteScripts() {
     initContactGradient();
     initChatPopup();
     initServiceStack();
+    initTextRoll();
 
     // the gallery is not needed for the first screen: load it after the page
     onWindowLoad(() => {

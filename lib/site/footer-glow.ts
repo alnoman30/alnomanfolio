@@ -7,8 +7,11 @@
      --fx / --fi  the white-hot flash: slides left → right once per cycle
    The CSS uses the same vars for the beam and for the lit part of the
    letters, so text and beam always light up together.
-   Runs only while the footer is on screen; reduced motion keeps it still.
+   Runs only while the footer is on screen and holds still while the page
+   scrolls (every step repaints the big name); reduced motion keeps it still.
    ========================================================================== */
+
+import { isScrolling } from "./scroll-busy";
 
 const CYCLE = 5.3; // seconds between two flashes (measured from the reference video)
 const FALL = 2.4; // seconds from the brightest moment down to the dimmest
@@ -46,14 +49,10 @@ export function initFooterGlow(): void {
 
   let raf = 0;
   let last = 0;
-  const t0 = performance.now() - 2000; // begin a moment before the first peak
+  let clock = 2; // seconds of motion so far; begins a moment before the first peak
 
-  const frame = (now: number) => {
-    raf = requestAnimationFrame(frame);
-    if (minStep && now - last < minStep) return;
-    last = now;
-    const t = (now - t0) / 1000;
-
+  // the whole picture for one moment of the motion
+  const paint = (t: number) => {
     // breathing brightness: quicker fall after the peak, slower rise into the next
     const u = ((t % CYCLE) + CYCLE) % CYCLE; // seconds since the last peak
     const e = u < FALL ? 0.5 + 0.5 * Math.cos((Math.PI * u) / FALL) : 0.5 - 0.5 * Math.cos((Math.PI * (u - FALL)) / RISE);
@@ -84,11 +83,21 @@ export function initFooterGlow(): void {
     });
   };
 
-  const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+  const frame = (now: number) => {
+    raf = requestAnimationFrame(frame);
+    if (isScrolling()) { last = now; return; } // keep the light where it is until the page settles
+    if (minStep && now - last < minStep) return;
+    clock += Math.min(now - last, 100) / 1000;
+    last = now;
+    paint(clock);
+  };
+  paint(clock); // before the footer is reached, so nothing jumps when the motion starts
+
+  const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
 
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => (entries[0].isIntersecting ? start() : stop()), { rootMargin: "100px 0px" }).observe(stage);
+    new IntersectionObserver((entries) => (entries[0].isIntersecting ? start() : stop())).observe(stage);
   } else {
     start();
   }

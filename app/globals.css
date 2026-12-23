@@ -22,6 +22,7 @@
 @custom-variant dark (&:where(html, html *));
 
 @import "../styles/base.css" layer(site);
+@import "../styles/text-roll.css" layer(site);
 @import "../styles/doodles.css" layer(site);
 @import "../styles/header-hero.css" layer(site);
 @import "../styles/memoji-dialog.css" layer(site);

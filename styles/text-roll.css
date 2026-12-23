@@ -1,0 +1,21 @@
+/* ==========================================================================
+   TEXT ROLL (hover effect of the buttons, lib/site/text-roll.ts)
+   .roll is the window the letters move through; each letter carries its second
+   copy one line below itself.
+   ========================================================================== */
+.roll {
+  display: inline-block; position: relative; white-space: nowrap; line-height: 1.3;
+  clip-path: inset(0 -.2em); /* cuts above and below only, never the sides of a wide letter */
+  transition: color .32s cubic-bezier(.65, 0, .35, 1);
+}
+.roll__c { display: inline-block; position: relative; }
+.roll__c::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+
+/* dark buttons: the incoming letters turn icy, like the site's other hovers */
+.btn:hover .roll, .btn:focus-visible .roll { color: var(--g-ice); }
+/* here the label itself sets the height: give back the rest of the page's 1.68 line */
+.hero__link .roll, .chip .roll { margin-block: .19em; }
+/* the big menu keeps its own tight line height, so its layout does not move */
+.menu__t .roll { line-height: inherit; }
+/* same letter spacing before and after a chat button is split on first hover */
+.wchat__chip, .wchat__go, .wchat__alt, .wchat__wa { font-kerning: none; }

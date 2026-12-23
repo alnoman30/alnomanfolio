@@ -3,9 +3,9 @@
    Once you scroll it shrinks into a small glass island (logo, where you are,
    Let's talk, menu). The menu opens as a circle from the menu button.
    An icy light keeps travelling around the menu (IcyRing). The memoji opens the
-   memoji dialog; the name next to it goes home.
+   memoji dialog; the name next to it goes home. Let's talk opens the Cal.com calendar.
    Behaviour: lib/site/main.ts (island, menu), lib/site/doodle-faces.ts,
-   lib/site/memoji-dialog.ts and lib/site/music-player.ts. */
+   lib/site/memoji-dialog.ts, lib/site/talk-modal.ts and lib/site/music-player.ts. */
 import DoodleFace from "./DoodleFace";
 import IcyRing from "./IcyRing";
 import MusicIcon from "./MusicIcon";

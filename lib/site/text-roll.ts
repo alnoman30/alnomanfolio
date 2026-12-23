@@ -34,6 +34,7 @@ const TARGETS: [host: string, label: string][] = [
   ["[data-tlook-link]", ""],
   [".tcard__look", ""],
   [".memo__close", ""],
+  [".talk__close", ""],
   // text links that act as buttons
   [".hero__link", ""],
   [".chip", ""],

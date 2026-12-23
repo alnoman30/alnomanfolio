@@ -1,0 +1,107 @@
+/* ==========================================================================
+   LET'S TALK
+   Opens from the header button: the button grows into a dark panel in the
+   middle of the screen and shrinks back when closed, like the memoji dialog.
+   The panel holds the Cal.com calendar. lib/site/talk-modal.ts sets
+   --from-x / --from-y (where the button is), --from-w / --from-h (half its
+   size) and --cal-h (how tall the calendar is right now).
+   Colours inside the calendar: lib/cal.ts
+   ========================================================================== */
+.talk {
+  --keep: 140px; /* screen height left free above and below the panel (Close sits above it) */
+  position: fixed; inset: 0; z-index: 147; display: grid; place-items: center; overflow: hidden;
+  padding: 0 24px; visibility: hidden; pointer-events: none; color: #f4f7ff;
+}
+.talk.is-shown { visibility: visible; }
+.talk.is-open { pointer-events: auto; }
+.talk [data-talk-edge] { position: absolute; }
+
+.talk__scrim {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(60% 60% at 50% 50%, rgba(40, 58, 120, .55), rgba(10, 12, 22, .82));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.talk.is-open .talk__scrim { opacity: 1; }
+
+/* ---------- the panel ---------- */
+.talk__wrap { position: relative; width: min(1090px, 100%); }
+.talk__panel {
+  position: relative; border-radius: 34px; outline: none; opacity: 0;
+  background: radial-gradient(90% 120% at 50% 0%, #20273b, #12141d 70%);
+  /* cut down to the size of the button, over the button */
+  clip-path: inset(calc(50% - var(--from-h, 22px)) calc(50% - var(--from-w, 55px)) round var(--from-h, 22px));
+  transform: translate(var(--from-x, 0), var(--from-y, 0));
+  transition: clip-path .62s cubic-bezier(.7, 0, .2, 1), transform .62s cubic-bezier(.7, 0, .2, 1), opacity .12s linear .5s;
+}
+.talk.is-open .talk__panel {
+  opacity: 1; clip-path: inset(0 round 34px); transform: none;
+  transition: clip-path .75s cubic-bezier(.6, 0, .1, 1), transform .75s cubic-bezier(.6, 0, .1, 1), opacity .1s linear;
+}
+/* soft icy light behind it, no line around it */
+.talk__glow {
+  position: absolute; inset: 0; border-radius: 34px; opacity: 0; pointer-events: none; transition: opacity .12s;
+  box-shadow: 0 50px 130px -30px rgba(134, 170, 255, .5);
+}
+.talk.is-open .talk__glow { opacity: 1; transition: opacity .6s .6s; }
+
+.talk__ghost {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; color: #f4f5f3; transition: opacity .18s .42s;
+}
+.talk.is-open .talk__ghost { opacity: 0; transition: opacity .2s .04s; }
+
+/* ---------- the calendar ---------- */
+.talk__screen {
+  height: min(var(--cal-h, 570px), 100svh - var(--keep)); overflow: hidden auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(185, 208, 255, .35) transparent;
+  opacity: 0; transition: opacity .15s, height .45s var(--ease);
+}
+.talk.is-ready.is-open .talk__screen { opacity: 1; transition: opacity .4s .45s, height .45s var(--ease); }
+.talk__cal { min-height: 100%; color-scheme: dark; /* same as the calendar's theme: keeps its page see-through */ }
+
+.talk__wait {
+  position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(7, 34px); gap: 8px; translate: -50% -50%;
+  opacity: 0; transition: opacity .15s; pointer-events: none;
+}
+.talk.is-open:not(.is-ready, .is-failed) .talk__wait { opacity: 1; transition: opacity .3s .5s; }
+.talk__wait i { aspect-ratio: 1; border-radius: 9px; background: var(--g-ice); opacity: .1; }
+.talk.is-open:not(.is-ready, .is-failed) .talk__wait i { animation: talk-wait 1.5s ease-in-out calc(var(--n) * 90ms) infinite; }
+@keyframes talk-wait { 0%, 60%, 100% { opacity: .1; } 28% { opacity: .5; } }
+
+.talk__fail {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px;
+  visibility: hidden; text-align: center; font-size: 17px; font-weight: 600; color: #d5e2ff;
+}
+.talk__fail p { margin: 0; }
+.talk__fail a { padding: 13px 22px; border-radius: 999px; background: var(--g-ice); color: #14161f; font-size: 15px; font-weight: 700; transition: background .3s; }
+.talk__fail a:hover { background: #e4edff; }
+.talk.is-failed.is-open:not(.is-ready) .talk__fail { visibility: visible; }
+
+/* ---------- close ---------- */
+.talk__close {
+  position: absolute; top: max(18px, env(safe-area-inset-top, 0px)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); z-index: 3;
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(226, 235, 255, .38); color: #f4f7ff; font-size: 15px; font-weight: 700;
+  opacity: 0; transition: opacity .2s, background .3s, color .3s;
+}
+.talk__close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.talk__close:hover { background: #ffffff; color: #14161f; }
+.talk.is-open .talk__close { opacity: 1; transition: opacity .4s .55s, background .3s, color .3s; }
+
+@media (max-width: 900px) {
+  .talk { --keep: 100px; padding: 52px 12px 0; }
+  .talk__panel, .talk__glow { border-radius: 26px; }
+  .talk.is-open .talk__panel { clip-path: inset(0 round 26px); }
+  .talk__wait { grid-template-columns: repeat(7, 28px); gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk__panel { clip-path: inset(0 round 34px); transform: none; }
+  .talk__ghost { display: none; }
+}
+
+/* The calendar is another site's page: the wheel over it never reaches Lenis and would scroll
+   the page behind. Lock it, and keep the scrollbar's place so nothing jumps sideways
+   (painted like the edge of the scrim, so it does not show as a stripe). */
+html.talk-open { overflow: hidden; scrollbar-gutter: stable; background: #0e1018; }
+/* over the calendar the browser's own cursor shows, so ours steps aside */
+html:has(.talk__cal iframe:hover) .cursor { opacity: 0; }

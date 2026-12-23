@@ -44,7 +44,7 @@ npm run build   # static site in ./out
 ```
 app/                 layout (SEO metadata), home page, 404 page, global CSS entry
 components/sections/ one component per section (Hero, About, Services, …, Contact)
-components/site/     header, footer, preloader, music player, talk modal, icon sprite, script boot
+components/site/     header, footer, preloader, music player, "Let's talk" booking (Cal.com), icon sprite, script boot
 components/liquid-glass/  Liquid Glass UI files used by the contact button (MIT, copied as-is)
 lib/site/            the page behaviours (GSAP, Lenis, cursor, chat, gallery, …)
 styles/              site CSS (same partials as before)

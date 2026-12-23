@@ -29,11 +29,11 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=7",
+        "url": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=8",
         "width": 1200,
         "height": 630
       },
-      "thumbnailUrl": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=7"
+      "thumbnailUrl": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=8"
     },
     {
       "@type": "Person",
@@ -47,7 +47,7 @@
       "jobTitle": "Web Developer",
       "description": "Abdullah Al Noman is a web developer from Dhaka, Bangladesh, with a BSc in Computer Science & Engineering from Daffodil International University. He builds websites, web apps and Shopify stores at Getweb Inc.",
       "url": "https://alnoman.vercel.app/",
-      "image": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=7",
+      "image": "https://alnoman.vercel.app/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=8",
       "email": "mailto:alnomaan30@gmail.com",
       "address": {
         "@type": "PostalAddress",

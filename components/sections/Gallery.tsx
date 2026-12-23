@@ -3,7 +3,7 @@ import HeroMeteors from "./HeroMeteors";
 
 export default function Gallery() {
   return (
-    <section className="zg" aria-labelledby="gallery-title" data-zwheel="">
+    <section className="zg" id="gallery" aria-labelledby="gallery-title" data-zwheel="">
       <div className="zg__lines" aria-hidden="true" />
       <HeroMeteors className="zg__meteors" />
       <div className="zg__head">

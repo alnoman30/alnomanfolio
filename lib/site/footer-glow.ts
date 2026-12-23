@@ -3,7 +3,7 @@
    Drives the light beam under the giant footer name (motion from the
    flownix.co footer). Everything is written as CSS vars on .footer__stage:
      --bx / --th  where the long lens of light sits, and how thick it is
-     --hx / --hi  the wide sky-blue part: drifts slowly and breathes
+     --hx / --hi  the wide icy part: drifts slowly and breathes
      --fx / --fi  the white-hot flash: slides left → right once per cycle
    The CSS uses the same vars for the beam and for the lit part of the
    letters, so text and beam always light up together.

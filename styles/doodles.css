@@ -1,0 +1,46 @@
+/* ==========================================================================
+   DOODLE FACES
+   Used for the O in the hero name, the o's in section titles, the header
+   island and the full-screen menu. Markup: lib/doodles.ts.
+   --ex / --ey (-1 to 1) = where the face is looking, set by doodle-faces.ts.
+   ========================================================================== */
+.dface {
+  --face: #5661ff; --ex: 0; --ey: 0;
+  display: inline-block; flex: none; width: 1em; height: 1em; color: #0f0c1c; line-height: 0;
+}
+.dface svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.df-ball { fill: var(--face); transition: fill .45s var(--ease); }
+.df-features, .df-eyes { transition: transform .28s cubic-bezier(.2, .7, .3, 1); }
+/* eyes travel further than the mouth, so the flat face reads as a ball */
+.df-features { transform: translate(calc(var(--ex) * 13px), calc(var(--ey) * 13px)); }
+.df-eyes { transform: translate(calc(var(--ex) * 9px), calc(var(--ey) * 9px)); }
+.df-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: df-blink 5.4s linear infinite; animation-delay: var(--blink, 0s); }
+@keyframes df-blink { 0%, 93%, 100% { transform: scaleY(1); } 96%, 97% { transform: scaleY(.06); } }
+
+/* one blue family for every face; the default above is the brand blue (star) */
+.dface--smile { --face: var(--g-sky); }
+.dface--shy { --face: var(--g-ice); }
+.dface--grumpy { --face: var(--g-soft); }
+.dface--laugh { --face: #a3baff; }
+
+/* the big face in the menu keeps the brand blue, only its expression changes */
+.menu__face.dface { --face: url(#blue-ball); }
+
+/* ---------- Hero name: the O is a face made of ice ---------- */
+/* Marcellus "O": 0.727em circle, centred 0.403em across and 0.348em above the baseline */
+.hero__o { position: relative; display: inline-block; }
+.hero__o-letter { visibility: hidden; }
+.hero__face { position: absolute; left: .0395em; bottom: .088em; width: .727em; height: .727em; color: #1b2350; }
+.hero__face .df-ball { fill: url(#ice-ball); }
+
+/* ---------- Section titles: an o turns into a face for a moment ---------- */
+/* Marcellus "o": 0.525em circle, centred 0.3em across and 0.25em above the baseline.
+   .5lh - .36em is that spot measured from the bottom of the letter's own line box. */
+.c--o { position: relative; }
+.c__face { position: absolute; left: .0375em; bottom: calc(.5lh - .36em); width: .525em; height: .525em; line-height: inherit; transform: scale(0); }
+.c--o.is-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .df-eye { animation: none; }
+  .df-features, .df-eyes { transition: none; }
+}

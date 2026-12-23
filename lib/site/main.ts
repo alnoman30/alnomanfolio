@@ -15,6 +15,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { onWindowLoad } from "./ready";
+import { setFace, startTitleFaces } from "./doodle-faces";
 
 export function initMain(): void {
   "use strict";
@@ -48,12 +49,16 @@ export function initMain(): void {
 
   /* background music: see music-player.ts */
 
-  /* ---------- mobile menu ---------- */
+  /* ---------- full-screen menu: opens as a circle from the menu button ---------- */
   var burger = $(".nav__burger");
   var menu = $("#menu");
   var menuOpen = false;
   function setMenu(open) {
     menuOpen = open;
+    var r = burger.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 20;
+    var at = "px at " + Math.round(x) + "px " + Math.round(y) + "px)";
     body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
@@ -62,19 +67,22 @@ export function initMain(): void {
       gsap.killTweensOf(menu);
       if (open) {
         gsap.set(menu, { visibility: "visible" });
-        gsap.to(menu, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.inOut" });
-        gsap.fromTo($$(".menu__links a", menu), { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.8, delay: 0.3, ease: "expo.out" });
+        gsap.fromTo(menu, { clipPath: "circle(0" + at }, { clipPath: "circle(" + far + at, duration: 0.95, ease: "expo.inOut" });
+        gsap.fromTo($$(".menu__t", menu), { yPercent: 115 }, { yPercent: 0, stagger: 0.055, duration: 0.95, delay: 0.38, ease: "expo.out" });
+        gsap.fromTo($$(".menu__links .dface", menu), { scale: 0, rotate: -140 }, { scale: 1, rotate: 0, stagger: 0.055, duration: 0.8, delay: 0.62, ease: "back.out(1.8)", clearProps: "transform" });
+        gsap.fromTo($(".menu__face", menu), { scale: 0.2, rotate: -70, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1.25, delay: 0.32, ease: "back.out(1.25)" });
+        gsap.fromTo($(".menu__foot", menu), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.75, ease: "power3.out" });
       } else {
-        gsap.to(menu, { clipPath: "inset(0 0 100% 0)", duration: 0.7, ease: "expo.inOut", onComplete: function () { gsap.set(menu, { visibility: "hidden" }); } });
+        gsap.to(menu, { clipPath: "circle(0" + at, duration: 0.7, ease: "expo.inOut", onComplete: function () { gsap.set(menu, { visibility: "hidden" }); } });
       }
     } else {
       menu.style.visibility = open ? "visible" : "hidden";
-      menu.style.clipPath = open ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)";
+      menu.style.clipPath = open ? "none" : "";
     }
     if (lenis) open ? lenis.stop() : lenis.start();
   }
   if (burger && menu) burger.addEventListener("click", function () { setMenu(!menuOpen); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus({ preventScroll: true }); } });
 
   /* ---------- smooth scroll (Lenis) ---------- */
   if (animate && typeof window.Lenis !== "undefined") {
@@ -104,28 +112,42 @@ export function initMain(): void {
   });
   $$("[data-scrolltop]").forEach(function (b) { b.addEventListener("click", function () { scrollToTarget(0); }); });
 
-  /* ---------- header: hide on scroll down, highlight the current section ---------- */
+  /* ---------- header: shrinks to an island on scroll (phones also hide it on the way down) ---------- */
   var nav = $(".nav");
   var lastY = 0;
   function onScroll() {
     var y = window.scrollY;
     nav.classList.toggle("is-scrolled", y > 40);
-    if (!menuOpen) nav.classList.toggle("is-hidden", y > lastY && y > 500);
+    if (!menuOpen) nav.classList.toggle("is-hidden", window.innerWidth <= 900 && y > lastY && y > 500);
     lastY = y;
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   var navLinks = $$(".nav__links a");
+  // the island shows the section you are in, with its own face
+  var here = $("[data-nav-here]");
+  var hereFace = $(".nav__here .dface");
+  var HERE = { home: ["Home", "star"], about: ["About", "smile"], services: ["Services", "laugh"], work: ["Work", "grumpy"], projects: ["All work", "star"], resume: ["Resume", "laugh"], gallery: ["Gallery", "star"], faq: ["FAQ", "shy"], contact: ["Contact", "smile"] };
+  function setHere(id) {
+    if (!here || !HERE[id] || here.textContent === HERE[id][0]) return;
+    here.textContent = HERE[id][0];
+    setFace(hereFace, HERE[id][1]);
+    if (animate) {
+      gsap.fromTo(here, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" });
+      gsap.fromTo(hereFace, { rotate: -90, scale: 0.6 }, { rotate: 0, scale: 1, duration: 0.6, ease: "back.out(2)" });
+    }
+  }
   if ("IntersectionObserver" in window) {
     var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
+        setHere(en.target.id);
         var id = en.target.id === "projects" ? "work" : en.target.id;
         navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "#" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["home", "about", "services", "work", "projects", "resume", "faq", "contact"].forEach(function (id) {
+    ["home", "about", "services", "work", "projects", "resume", "gallery", "faq", "contact"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) navIO.observe(s);
     });
@@ -459,6 +481,7 @@ export function initMain(): void {
     tl.to(loaderText, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 0)
       .to(layers, { yPercent: -110, duration: 1, stagger: 0.08, ease: "expo.inOut" }, 0.15)
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
+      .fromTo(".hero__face", { rotate: -200, scale: 0.7 }, { rotate: 0, scale: 1, duration: 1.7, ease: "expo.out", clearProps: "transform" }, "<")
       .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
       .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")
       .to([".nav", ".hero__intro > *", ".hero__actions > *"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1")
@@ -532,7 +555,7 @@ export function initMain(): void {
   $$(".split").forEach(function (t) {
     var cs = $$(".c", t);
     gsap.set(cs, { yPercent: 115 });
-    whenVisible(t, function () { gsap.to(cs, { yPercent: 0, duration: 1.15, stagger: 0.022, ease: "power3.out", onComplete: function () { t.classList.add("is-revealed"); } }); }, 0.92);
+    whenVisible(t, function () { gsap.to(cs, { yPercent: 0, duration: 1.15, stagger: 0.022, ease: "power3.out", onComplete: function () { t.classList.add("is-revealed"); startTitleFaces(t); } }); }, 0.92);
   });
 
   /* ---------- generic reveals (phones get a plain fade) ---------- */

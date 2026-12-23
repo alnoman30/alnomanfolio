@@ -1,18 +1,18 @@
 /* ==========================================================================
    FOOTER
-   The site's dark band: back-to-top, a giant name lit by a moving light
-   beam (motion from the flownix.co reference, colours from the site's own
-   blue family), then a quiet bottom row.
+   The site's dark band: back-to-top, a giant icy name lit by a moving light
+   beam (motion from the flownix.co reference, same ice colours as the hero
+   name), then a quiet bottom row.
    ========================================================================== */
 
 .footer { position: relative; padding: 70px var(--gutter) 28px; border-top: 1px solid var(--line); overflow: hidden; background: #1e1e1e; color: #f4f5f3; --bone: #f4f5f3; --bone-2: #c4c5c1; --mute: #8d8e8a; --line: rgba(244, 245, 243, .12); --line-2: rgba(244, 245, 243, .24); --accent-text: #a3afff; --accent-2-text: var(--g-ice); }
 /* Meteors running along the top border (RowMeteor.tsx). Zero height, so nothing moves. */
 .footer-edge { position: relative; z-index: 2; height: 0; pointer-events: none; }
 .row-meteor { position: absolute; left: 0; right: 0; top: 0; height: 1px; overflow-x: clip; overflow-y: visible; }
-/* ---------- Soft navy haze ----------
-   A quiet dark-to-navy glow that only sits in the empty band at the top of
-   the footer (above the big name). Navy is the deep blue from the name's
-   gradient; it fades to the plain dark background well before the letters.
+/* ---------- Soft cold haze ----------
+   A quiet ice-blue glow that only sits in the empty band at the top of the
+   footer (above the big name); it fades to the plain dark background well
+   before the letters.
    --haze (0 → 1) is scrubbed by main.js while the footer scrolls into view,
    so the glow fades in and pours down from the top edge. Without motion it
    simply stays at 1. */
@@ -25,8 +25,8 @@ html.anim .footer { --haze: 0; }
   transform: scale(calc(.7 + var(--haze) * .3), calc(.25 + var(--haze) * .75));
   will-change: opacity, transform;
   background:
-    radial-gradient(60% 100% at 50% 0%, rgba(42, 47, 154, .55), transparent 75%),
-    linear-gradient(to bottom, rgba(30, 33, 92, .45), transparent);
+    radial-gradient(60% 100% at 50% 0%, rgba(132, 164, 226, .3), transparent 75%),
+    linear-gradient(to bottom, rgba(74, 94, 140, .26), transparent);
   filter: blur(50px);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%);
@@ -44,11 +44,11 @@ html.anim .footer { --haze: 0; }
 
 /* ---------- Big name + light beam ----------
    Motion from the flownix.co footer, colours from this site: a giant name
-   that is almost the dark background at the top and turns deep blue toward
-   the baseline, and a horizontal light beam sitting right on the baseline.
+   that is almost the dark background at the top and turns to ice toward the
+   baseline, and a horizontal light beam sitting right on the baseline.
    lib/site/footer-glow.ts moves it by setting these vars:
      --bx / --th  where the lens of light sits, and how thick it is
-     --hx / --hi  the wide sky-blue part that drifts slowly and breathes
+     --hx / --hi  the wide icy part that drifts slowly and breathes
      --fx / --fi  the white-hot flash that slides left → right every ~5s
    The same vars light the lower part of the letters, so the text glows
    exactly where the beam is brightest. Without JS it rests in the middle. */
@@ -69,19 +69,19 @@ html.anim .footer { --haze: 0; }
   font-size: var(--fs); line-height: 1; height: 1em; letter-spacing: -.045em; text-align: center;
   color: transparent; -webkit-text-fill-color: transparent;
   background:
-    /* flash: white-hot spot on the letters' feet */
-    radial-gradient(22% 40% at calc(var(--fx) * 100%) 86%, rgba(204, 220, 255, calc(var(--fi) * .82)) 0%, rgba(134, 162, 255, calc(var(--fi) * .6)) 36%, rgba(86, 97, 255, 0) 80%),
-    /* halo: wide soft sky-blue light */
-    radial-gradient(40% 58% at calc(var(--hx) * 100%) 86%, rgba(111, 134, 255, var(--hi)) 0%, rgba(86, 97, 255, calc(var(--hi) * .6)) 42%, rgba(67, 64, 234, 0) 80%),
-    /* base fill: navy at the top, blue at the baseline */
-    linear-gradient(to bottom, #232327 12%, #1f2152 46%, #2f2ba8 84%, #3c3ad0 100%);
+    /* flash: white spot on the letters' feet */
+    radial-gradient(22% 40% at calc(var(--fx) * 100%) 86%, rgba(255, 255, 255, calc(var(--fi) * .85)) 0%, rgba(228, 237, 255, calc(var(--fi) * .6)) 36%, rgba(185, 208, 255, 0) 80%),
+    /* halo: wide soft ice light */
+    radial-gradient(40% 58% at calc(var(--hx) * 100%) 86%, rgba(222, 233, 255, calc(var(--hi) * .9)) 0%, rgba(185, 208, 255, calc(var(--hi) * .55)) 42%, rgba(150, 180, 240, 0) 80%),
+    /* base fill: frost fading in from the dark, ice at the baseline */
+    linear-gradient(to bottom, #26272b 10%, #3d4557 44%, #7f98cb 78%, #a9c3f7 100%);
   -webkit-background-clip: text; background-clip: text;
 }
 .footer__big > span { display: inline-block; white-space: nowrap; padding-left: .045em; /* balances the negative tracking */ }
 
 .footer__beam { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--base) + var(--fs) * .012); height: 0; mix-blend-mode: screen; }
 /* The beam is one long, thin lens of light across the whole width (like the
-   reference): navy at its tapered ends, sky blue where the halo is, and a
+   reference): steel blue at its tapered ends, ice where the halo is, and a
    white-hot spot (the flash) that slides along inside it. The colours only
    change left → right; the masks give it its thin, soft-edged lens shape. */
 .footer__beam > i {
@@ -89,9 +89,9 @@ html.anim .footer { --haze: 0; }
   transform: translateY(-50%) scaleY(var(--th, 1));
   will-change: transform, opacity;
   background:
-    radial-gradient(17% 500% at calc(var(--fx) * 100%) 50%, rgba(255, 255, 255, calc(var(--fi) * var(--fk))) 0%, rgba(236, 242, 255, calc(var(--fi) * var(--fk) * .9)) 22%, rgba(185, 208, 255, calc(var(--fi) * var(--fk) * .55)) 55%, rgba(134, 162, 255, 0) 100%),
-    radial-gradient(32% 500% at calc(var(--hx) * 100%) 50%, rgba(134, 162, 255, var(--hi)) 0%, rgba(86, 97, 255, calc(var(--hi) * .75)) 46%, rgba(67, 64, 234, 0) 100%),
-    linear-gradient(#2f2ba8, #2f2ba8);
+    radial-gradient(17% 500% at calc(var(--fx) * 100%) 50%, rgba(255, 255, 255, calc(var(--fi) * var(--fk))) 0%, rgba(236, 242, 255, calc(var(--fi) * var(--fk) * .9)) 22%, rgba(205, 221, 255, calc(var(--fi) * var(--fk) * .55)) 55%, rgba(185, 208, 255, 0) 100%),
+    radial-gradient(32% 500% at calc(var(--hx) * 100%) 50%, rgba(185, 208, 255, calc(var(--hi) * .85)) 0%, rgba(140, 170, 232, calc(var(--hi) * .65)) 46%, rgba(100, 128, 190, 0) 100%),
+    linear-gradient(#4a5f92, #4a5f92);
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .08) 18%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .72) 42%, #000 50%, rgba(0, 0, 0, .72) 58%, rgba(0, 0, 0, .3) 68%, rgba(0, 0, 0, .08) 82%, transparent 100%),
     radial-gradient(var(--bw, 52%) 50% at calc(var(--bx) * 100%) 50%, #000 0%, #000 52%, rgba(0, 0, 0, .55) 78%, transparent 100%);
@@ -112,18 +112,18 @@ html.anim .footer { --haze: 0; }
   height: max(2px, calc(var(--fs) * .008)); --fk: 1;
   background:
     radial-gradient(20% 500% at calc(var(--fx) * 100%) 50%, rgba(255, 255, 255, var(--fi)) 0%, rgba(230, 238, 255, calc(var(--fi) * .7)) 40%, rgba(185, 208, 255, 0) 100%),
-    radial-gradient(36% 500% at calc(var(--hx) * 100%) 50%, rgba(214, 228, 255, var(--hi)) 0%, rgba(134, 162, 255, calc(var(--hi) * .7)) 50%, rgba(86, 97, 255, 0) 100%),
-    linear-gradient(rgba(111, 134, 255, .7), rgba(111, 134, 255, .7));
+    radial-gradient(36% 500% at calc(var(--hx) * 100%) 50%, rgba(232, 240, 255, var(--hi)) 0%, rgba(185, 208, 255, calc(var(--hi) * .7)) 50%, rgba(140, 170, 232, 0) 100%),
+    linear-gradient(rgba(150, 178, 235, .7), rgba(150, 178, 235, .7));
   -webkit-mask-image: radial-gradient(calc(var(--bw, 52%) * .92) 500% at calc(var(--bx) * 100%) 50%, #000 0%, #000 35%, rgba(0, 0, 0, .45) 70%, transparent 100%);
           mask-image: radial-gradient(calc(var(--bw, 52%) * .92) 500% at calc(var(--bx) * 100%) 50%, #000 0%, #000 35%, rgba(0, 0, 0, .45) 70%, transparent 100%);
   -webkit-mask-composite: source-over; mask-composite: add;
   opacity: calc(.6 + var(--hi) * .4);
 }
-/* the lit "floor" under the beam that fades back into the navy */
+/* the lit "floor" under the beam that fades back into the dark */
 .footer__floor {
   position: absolute; z-index: 0; left: 0; right: 0;
   top: calc(var(--base) + var(--fs) * .06); height: calc(var(--fs) * .36);
-  background: linear-gradient(to bottom, rgba(47, 43, 168, 0) 0%, rgba(47, 43, 168, .22) 30%, rgba(47, 43, 168, .16) 62%, rgba(47, 43, 168, 0) 100%);
+  background: linear-gradient(to bottom, rgba(132, 162, 222, 0) 0%, rgba(132, 162, 222, .15) 30%, rgba(132, 162, 222, .1) 62%, rgba(132, 162, 222, 0) 100%);
 }
 
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px 24px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
@@ -133,19 +133,17 @@ html.anim .footer { --haze: 0; }
 .footer__nav, .footer__social { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer__nav a:hover { color: var(--accent-2-text); }
 
-/* ---------- Social icons: light outline + gradient icon ----------
-   Transparent tiles with a plain border in the gradient's lightest (ice)
-   step; the icons are painted with the site's blue gradient (#soc-grad in
-   Footer.tsx). On hover the tile lifts and a soft blue glow appears. */
-.footer__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* ---------- Social icons: same colours as the contact section's icons ----------
+   Off-white icon, thin neutral border; on hover the tile fills with the blue
+   accent and lifts (see .icon-link in base.css). */
 .footer__social { gap: 10px; }
 .soc {
-  position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  background: transparent; border: 1px solid var(--g-ice);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .35s;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: var(--bone); background: transparent; border: 1px solid var(--line-2);
+  transition: background .35s var(--ease), color .35s, border-color .35s, transform .35s var(--ease);
 }
-.soc svg { position: relative; width: 17px; height: 17px; fill: url(#soc-grad); }
-.soc:hover { transform: translateY(-4px); border-color: #ffffff; box-shadow: 0 12px 26px -12px rgba(86, 97, 255, .85); }
+.soc svg { width: 17px; height: 17px; fill: currentColor; }
+.soc:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transform: translateY(-3px); }
 .soc:focus-visible { outline-offset: 4px; border-radius: 12px; }
 .soc--x svg { width: 15px; height: 15px; }
 

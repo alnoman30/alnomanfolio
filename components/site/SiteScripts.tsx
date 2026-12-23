@@ -9,6 +9,7 @@ import Lenis from "lenis";
 import { initAnalytics } from "@/lib/site/analytics";
 import { initMain } from "@/lib/site/main";
 import { initCursor } from "@/lib/site/cursor";
+import { initDoodleFaces } from "@/lib/site/doodle-faces";
 import { initMusicPlayer } from "@/lib/site/music-player";
 import { initTalkModal } from "@/lib/site/talk-modal";
 import { initClickSound } from "@/lib/site/click-sound";
@@ -50,6 +51,7 @@ export default function SiteScripts() {
 
     initAnalytics();
     initMain();
+    initDoodleFaces();
     initCursor();
     initMusicPlayer();
     initTalkModal();

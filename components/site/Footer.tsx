@@ -33,16 +33,6 @@ export default function Footer() {
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
-        {/* gradient used to paint the social icons (fill: url(#soc-grad)) */}
-        <svg className="footer__defs" width="0" height="0" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="soc-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
-              <stop offset="0" stopColor="#b9d0ff" />
-              <stop offset=".45" stopColor="#86a2ff" />
-              <stop offset="1" stopColor="#5661ff" />
-            </linearGradient>
-          </defs>
-        </svg>
         <div className="footer__social">
           <a className="soc soc--linkedin" href="https://www.linkedin.com/in/abdullah-al-noman30/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
           {" "}

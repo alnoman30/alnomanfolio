@@ -41,6 +41,8 @@
   --grad-text: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 32%, var(--g-base) 100%); /* accent words in titles */
   --grad-name: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 17%, var(--g-base) 34%, var(--g-deep) 50%, var(--g-base) 66%, var(--g-sky) 83%, var(--g-ice) 100%); /* big names: loops seamlessly */
 
+  --grad-ice: linear-gradient(90deg, #ffffff 0%, #e4edff 16%, var(--g-ice) 34%, #a5c2ff 50%, var(--g-ice) 66%, #e4edff 84%, #ffffff 100%); /* hero name: loops seamlessly */
+
   /* Type: Marcellus (headlines and accent words), Syne (text, UI and notes) */
   --f-body: "Syne", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-head: "Marcellus", Georgia, "Times New Roman", serif;

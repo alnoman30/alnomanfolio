@@ -20,6 +20,7 @@ import { initChatPopup } from "@/lib/site/chat-popup";
 import { initServiceStack } from "@/lib/site/service-stack";
 import { initInnerPages } from "@/lib/site/inner-pages";
 import { initTextRoll } from "@/lib/site/text-roll";
+import { initToolCards } from "@/lib/site/tool-cards";
 import { onWindowLoad } from "@/lib/site/ready";
 
 declare global {
@@ -65,6 +66,7 @@ export default function SiteScripts() {
     initChatPopup();
     initServiceStack();
     initInnerPages();
+    initToolCards();
     initTextRoll();
 
     // the gallery is not needed for the first screen: load it after the page

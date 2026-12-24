@@ -136,6 +136,18 @@
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/tormuz.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/svg-optimizer.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/base64-encoder-decoder.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/code-to-screenshot.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/css-gradient-generator.webp</image:loc>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://alnoman.vercel.app/assets/images/gallery/bike-ride-poster.webp</video:thumbnail_loc>
       <video:title>Bike ride</video:title>
@@ -253,6 +265,96 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/svg-optimizer.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/base64-encoder-decoder.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/code-to-screenshot.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/css-gradient-generator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/json-formatter.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/pdf-page-reorder.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/box-shadow-generator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/color-contrast-checker.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/webp-converter.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/tools/regex-tester.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/svg-optimizer</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/base64-encoder-decoder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/code-to-screenshot</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/css-gradient-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/json-formatter</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/pdf-page-reorder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/box-shadow-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/color-contrast-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/webp-converter</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools/regex-tester</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://alnoman.vercel.app/resume</loc>

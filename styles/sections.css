@@ -287,6 +287,36 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 @keyframes look-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
 
+/* ---------- Tools: showcase on the home page, all of them on /tools (ToolGrid.tsx) ----------
+   One solid card without a border: the clip fills the top from edge to edge, the name stands on the card below it.
+   The thumbnail is a frame of the clip; on hover the clip takes over (lib/site/tool-cards.ts). */
+.tools { padding-top: clamp(12px, 2vw, 32px); }
+.tools__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 28px; }
+.tools__all { flex: none; margin-bottom: 8px; }
+.tools__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 24px); margin: 0; padding: 0; list-style: none; }
+.tools__grid--all { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tool { container-type: inline-size; }
+.tool__link {
+  display: flex; flex-direction: column; height: 100%; border-radius: var(--radius); overflow: hidden;
+  background: #2b2b2b; transition: transform .5s var(--ease), background .3s, box-shadow .5s var(--ease);
+}
+.tool__link:hover { transform: translateY(-6px); background: #333333; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85); }
+.tool__link:focus-visible { outline-offset: 4px; border-radius: var(--radius); }
+.tool__media { position: relative; aspect-ratio: 1; }
+.tool__media img, .tool__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tool__clip { opacity: 0; transition: opacity .3s; }
+.is-playing .tool__clip { opacity: 1; transition-duration: 0s; } /* same picture as the thumbnail, so no fade in */
+/* sized by the card, so even the longest name stays on one line; only very narrow cards wrap it */
+.tool__name { margin: auto 0; padding: clamp(13px, 5.6cqi, 22px) 6cqi clamp(14px, 6cqi, 24px); font-family: var(--f-body); font-size: clamp(14px, 5.8cqi, 23px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+@media (max-width: 1100px) {
+  .tools__grid, .tools__grid--all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .tools__all { height: 44px; padding: 0 18px; font-size: 15px; gap: 10px; }
+  .tools__all svg { width: 32px; height: 32px; padding: 9px; margin-left: -13px; }
+  .tool__link, .tool__link:focus-visible { border-radius: 18px; }
+}
+
 /* ---------- Resume ---------- */
 .resume__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); }
 .resume__label { margin: 0 0 26px; font-size: 14px; font-weight: 700; color: var(--mute); }

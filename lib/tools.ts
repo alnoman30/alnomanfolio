@@ -1,24 +1,36 @@
-/* THE TOOLS PAGE (/tools)
-   Every entry in TOOLS becomes one box on the shelf. The page fills itself:
-   no other file needs to change. While the list is empty, the page shows the empty shelf.
+/* THE TOOLS
+   One list for the "Tools showcase" on the home page (the first HOME_TOOLS cards), the Tools page
+   (all of them) and the page of every tool (/tools/<slug>).
 
-   To add a tool, copy this between the [ ] below and change the text:
+   To add a tool:
+   1. put <slug>.mp4 (square) and <slug>.webp (its thumbnail) in public/assets/tools.
+      The thumbnail is the frame at CLIP_START seconds, so the hover starts without a jump
+   2. add a line below, next to a colour that suits it
+   3. add one <url> to public/sitemap.xml
 
-  {
-    name: "Gradient maker",
-    desc: "Pick two colours and copy the CSS.",
-    href: "https://example.com",           // another website, or a page of this site: "/tools/gradient-maker"
-    category: "Design",                    // optional: small label on the box
-    icon: "/assets/images/tools/gradient-maker.svg", // optional: put the file in public/assets/images/tools
-  },
-
-   Without an icon the box gets one of the site's faces. */
+   The order follows the colours of the clips, from sky blue round the colour wheel to mint,
+   so neighbours always go together. */
 export type Tool = {
+  /** address of the page (/tools/<slug>) and file name of the clip and thumbnail */
+  slug: string;
   name: string;
-  desc: string;
-  href: string;
-  category?: string;
-  icon?: string;
 };
 
-export const TOOLS: Tool[] = [];
+export const TOOLS: Tool[] = [
+  { slug: "svg-optimizer", name: "SVG Optimizer" }, // sky blue
+  { slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder" }, // blue
+  { slug: "code-to-screenshot", name: "Code to Screenshot" }, // purple
+  { slug: "css-gradient-generator", name: "CSS Gradient Generator" }, // peach
+  { slug: "json-formatter", name: "JSON Formatter" }, // orange
+  { slug: "pdf-page-reorder", name: "PDF Page Reorder" }, // red
+  { slug: "box-shadow-generator", name: "Box Shadow Generator" }, // sand
+  { slug: "color-contrast-checker", name: "Color Contrast Checker" }, // lime
+  { slug: "webp-converter", name: "WebP Converter" }, // green
+  { slug: "regex-tester", name: "Regex Tester" }, // mint
+];
+
+/** cards on the home page */
+export const HOME_TOOLS = 4;
+
+/** the second of the clip the thumbnail was taken at */
+export const CLIP_START = 2.5;

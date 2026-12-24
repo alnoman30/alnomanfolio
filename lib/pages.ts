@@ -28,6 +28,8 @@ export const PAGES: SitePage[] = [
 ];
 
 export type PagePath = "/" | "/about" | "/services" | "/work" | "/tools" | "/resume" | "/faq" | "/contact";
+/** every address of the site: the menu pages and the page of each tool (lib/tools.ts) */
+export type SitePath = PagePath | `/tools/${string}`;
 
 /** "/about/", "/about.html" and "/about" are the same page. */
 export const cleanPath = (path: string) => path.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
@@ -36,6 +38,9 @@ export function pageOf(path: string): { href: string; label: string; face: Doodl
   const p = cleanPath(path);
   return p === "/" ? HOME : PAGES.find((page) => page.href === p);
 }
+
+/** The menu page an address belongs to: itself, or for a tool ("/tools/json-formatter") the Tools page. */
+export const parentPage = (path: string) => pageOf(path) ?? pageOf(cleanPath(path).split("/").slice(0, 2).join("/"));
 
 /** The page after this one in the menu; the last one leads home. */
 export function nextPage(path: string): { href: string; label: string; face: DoodleName } {

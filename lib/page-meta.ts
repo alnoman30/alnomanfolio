@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import type { PagePath } from "./pages";
+import { parentPage, type SitePath } from "./pages";
 
 export const SITE = "https://alnoman.vercel.app";
 export const OG_IMAGE = `${SITE}/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=8`;
 
-type PageSeo = { path: PagePath; title: string; description: string };
+type PageSeo = { path: SitePath; title: string; description: string };
 
 /** Title, description, canonical and share card of one page (the rest comes from app/layout.tsx). */
 export function pageMeta({ path, title, description }: PageSeo): Metadata {
@@ -49,6 +49,10 @@ export function pageJsonLd(
   more: Record<string, unknown>[] = [],
 ) {
   const url = `${SITE}${path}`;
+  const parent = parentPage(path);
+  const trail = [{ name: "Home", item: `${SITE}/` }];
+  if (parent && parent.href !== path) trail.push({ name: parent.label, item: `${SITE}${parent.href}` });
+  trail.push({ name: label, item: url });
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,10 +71,7 @@ export function pageJsonLd(
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: label, item: url },
-        ],
+        itemListElement: trail.map((step, i) => ({ "@type": "ListItem", position: i + 1, ...step })),
       },
       ...more,
     ],

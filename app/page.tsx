@@ -8,6 +8,7 @@ import Services from "@/components/sections/Services";
 import Toss from "@/components/sections/Toss";
 import FeaturedWork from "@/components/sections/FeaturedWork";
 import AllWork from "@/components/sections/AllWork";
+import Tools from "@/components/sections/Tools";
 import Resume from "@/components/sections/Resume";
 import Gallery from "@/components/sections/Gallery";
 import Faq from "@/components/sections/Faq";
@@ -35,6 +36,7 @@ export default function Home() {
         <Toss />
         <FeaturedWork />
         <AllWork />
+        <Tools />
         <Resume />
         <Gallery />
         <Faq />

@@ -1,7 +1,7 @@
 /* Everything around the content that all pages share: header, menu, page transition,
    footer, dialogs and the scripts. */
 import type { ReactNode } from "react";
-import { HOME, type PagePath } from "@/lib/pages";
+import { HOME, type SitePath } from "@/lib/pages";
 import Footer from "./Footer";
 import Header from "./Header";
 import IconSprite from "./IconSprite";
@@ -39,7 +39,7 @@ const PREFETCH = JSON.stringify({
   prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/assets/*" } }] }, eagerness: "moderate" }],
 });
 
-export default function SiteShell({ path, jsonLd, children }: { path: PagePath; jsonLd?: unknown; children: ReactNode }) {
+export default function SiteShell({ path, jsonLd, children }: { path: SitePath; jsonLd?: unknown; children: ReactNode }) {
   const home = path === HOME.href;
   return (
     <>

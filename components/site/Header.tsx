@@ -13,7 +13,7 @@ import IcyRing from "./IcyRing";
 import MusicIcon from "./MusicIcon";
 import HeroMeteors from "../sections/HeroMeteors";
 import { MEMOJI_AVATAR } from "@/lib/memojis";
-import { HOME, PAGES, pageOf } from "@/lib/pages";
+import { HOME, PAGES, cleanPath, parentPage } from "@/lib/pages";
 
 const SOCIALS = [
   { href: "https://www.linkedin.com/in/abdullah-al-noman30/", label: "LinkedIn", icon: "i-linkedin" },
@@ -22,7 +22,8 @@ const SOCIALS = [
 ];
 
 export default function Header({ path }: { path: string }) {
-  const here = pageOf(path) ?? HOME;
+  const here = parentPage(path) ?? HOME;
+  const current = cleanPath(path) === here.href ? "page" : "true"; // "true": a page below it, e.g. one tool
   const home = here.href === HOME.href;
   return (
     <>
@@ -39,7 +40,7 @@ export default function Header({ path }: { path: string }) {
         <nav className="nav__links" aria-label="Main navigation">
           <IcyRing />
           {PAGES.filter((p) => p.bar).map((p) => (
-            <a href={p.href} key={p.href} className={p.href === here.href ? "is-active" : undefined} aria-current={p.href === here.href ? "page" : undefined}>{p.label}</a>
+            <a href={p.href} key={p.href} className={p.href === here.href ? "is-active" : undefined} aria-current={p.href === here.href ? current : undefined}>{p.label}</a>
           ))}
         </nav>
         {/* island only: the page you are on (on the home page: the section) */}
@@ -75,7 +76,7 @@ export default function Header({ path }: { path: string }) {
           </svg>
           <nav className="menu__links" aria-label="Full menu">
             {PAGES.map((l) => (
-              <a href={l.href} key={l.href} data-face={l.face} style={{ "--in": l.indent }} aria-current={l.href === here.href ? "page" : undefined}>
+              <a href={l.href} key={l.href} data-face={l.face} style={{ "--in": l.indent }} aria-current={l.href === here.href ? current : undefined}>
                 <span className="menu__mask"><span className="menu__t">{l.label}</span></span>
                 <DoodleFace name={l.face} />
               </a>

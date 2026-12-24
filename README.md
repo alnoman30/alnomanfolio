@@ -42,7 +42,7 @@ npm run build   # static site in ./out
 ## Project structure
 
 ```
-app/                 layout (SEO metadata), home page, one folder per page (about, services, work, tools, resume, faq, contact), 404 page, global CSS entry
+app/                 layout (SEO metadata), home page, one folder per page (about, services, work, tools, resume, faq, contact), tools/[slug] for each tool, 404 page, global CSS entry
 components/pages/    the content of the inner pages, their head (PageHead) and the "next page" band (PageNext)
 components/sections/ one component per home page section (Hero, About, Services, …, Contact)
 components/site/     SiteShell (header, footer, dialogs, scripts around every page), page transition (PageCover), preloader, icon sprite
@@ -53,9 +53,13 @@ styles/              site CSS (same partials as before)
 public/assets/       images, fonts, sounds, résumé
 ```
 
-### Add a tool to /tools
+### Add a tool
 
-Add one entry to the `TOOLS` list in `lib/tools.ts`; the comment at the top of that file shows how. Nothing else has to change.
+1. Put `<slug>.mp4` (square clip) and `<slug>.webp` (its thumbnail, the frame at 2.5s) in `public/assets/tools`.
+2. Add one line to the `TOOLS` list in `lib/tools.ts`. The order there is the order of the cards; the first four are on the home page.
+3. Add one `<url>` to `public/sitemap.xml`.
+
+The card on `/tools` and the page `/tools/<slug>` are made from that line.
 
 ### Add a page
 

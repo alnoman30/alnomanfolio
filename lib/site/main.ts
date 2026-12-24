@@ -179,7 +179,7 @@ export function initMain(): void {
   // on the home page the island shows the section you are in, with its own face
   var here = $("[data-nav-here]");
   var hereFace = $(".nav__here .dface");
-  var HERE = { home: ["Home", "star"], about: ["About", "smile"], services: ["Services", "laugh"], work: ["Work", "grumpy"], projects: ["All work", "star"], resume: ["Resume", "laugh"], gallery: ["Gallery", "star"], faq: ["FAQ", "shy"], contact: ["Contact", "smile"] };
+  var HERE = { home: ["Home", "star"], about: ["About", "smile"], services: ["Services", "laugh"], work: ["Work", "grumpy"], projects: ["All work", "star"], tools: ["Tools", "smile"], resume: ["Resume", "laugh"], gallery: ["Gallery", "star"], faq: ["FAQ", "shy"], contact: ["Contact", "smile"] };
   function setHere(id) {
     if (!here || !HERE[id] || here.textContent === HERE[id][0]) return;
     here.textContent = HERE[id][0];
@@ -198,7 +198,7 @@ export function initMain(): void {
         navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "/" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["home", "about", "services", "work", "projects", "resume", "gallery", "faq", "contact"].forEach(function (id) {
+    ["home", "about", "services", "work", "projects", "tools", "resume", "gallery", "faq", "contact"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) navIO.observe(s);
     });

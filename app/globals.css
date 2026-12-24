@@ -29,6 +29,7 @@
 @import "../styles/talk-modal.css" layer(site);
 @import "../styles/sections.css" layer(site);
 @import "../styles/pages.css" layer(site); /* About, Services, Work, Tools, Resume, FAQ and Contact pages */
+@import "../styles/tool-ui.css" layer(site); /* the tools themselves (components/tools); every rule starts with .tw */
 @import "../styles/footer.css" layer(site);
 @import "../styles/chat-popup.css" layer(site);
 @import "../styles/contact-brief.css" layer(site);

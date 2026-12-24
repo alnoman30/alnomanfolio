@@ -6,6 +6,8 @@
 /* ---------- Fonts (self-hosted from Google Fonts) ---------- */
 @font-face { font-family: "Marcellus"; src: url("/assets/fonts/marcellus-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Syne"; src: url("/assets/fonts/syne-var.woff2") format("woff2-variations"); font-weight: 400 800; font-display: swap; }
+/* code inside the tools (/tools/…); only downloaded on those pages */
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-var.woff2") format("woff2-variations"); font-weight: 100 800; font-display: swap; }
 
 /* ---------- Tokens ---------- */
 
@@ -53,6 +55,7 @@
   --f-head: "Marcellus", Georgia, "Times New Roman", serif;
   --f-serif: "Marcellus", Georgia, serif;
   --f-hand: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* tools only */
   --note: #f4f5f3;          /* sticker labels: the off-white of the reference badges */
 
   --gutter: clamp(16px, 4vw, 56px);
@@ -246,7 +249,7 @@ html.has-cursor .cursor[popover] { inset: auto; left: 0; top: 0; width: 0; heigh
 html.has-cursor:not(.cursor-top) dialog[open], html.has-cursor:not(.cursor-top) dialog[open] * { cursor: revert !important; }
 /* hide the system cursor, but keep the normal text cursor in form fields */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
-html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable=true]) { cursor: text !important; }
+html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea, select, [contenteditable=true]) { cursor: text !important; }
 .cursor__dot, .cursor__ring { position: fixed; left: 0; top: 0; border-radius: 50%; opacity: 0; will-change: transform; }
 .cursor__dot { width: 8px; height: 8px; background: #ffffff; transition: opacity .2s; }
 .cursor__ring {

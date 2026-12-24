@@ -13,6 +13,8 @@ My personal portfolio. I'm a web developer from Dhaka, Bangladesh, building webs
 ## Built with
  
 Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4, GSAP, Lenis, Matter.js, [Liquid Glass UI](https://liquidglass.onemorethink.dev) · hosted on Vercel
+
+The tools also use SVGO, pdf.js, pdf-lib, highlight.js, jSquash (WebP) and fflate, each loaded only on the page that needs it. Everything runs in the visitor's browser, there is no server.
  
 ## Projects
  
@@ -47,7 +49,9 @@ components/pages/    the content of the inner pages, their head (PageHead) and t
 components/sections/ one component per home page section (Hero, About, Services, …, Contact)
 components/site/     SiteShell (header, footer, dialogs, scripts around every page), page transition (PageCover), preloader, icon sprite
 components/liquid-glass/  Liquid Glass UI files used by the contact button (MIT, copied as-is)
-lib/                 site data: pages.ts (menu), projects.ts, services.ts, tools.ts, faq.ts
+components/tools/    the ten tools of /tools/<slug>, one file each; ui.tsx holds the shared buttons, sliders, fields and drop zone
+lib/                 site data: pages.ts (menu), projects.ts, services.ts, tools.ts, tool-content.ts (texts of the tool pages), faq.ts
+lib/tools/           the logic behind the tools (JSON, Base64, regex, colors, images, PDF, …)
 lib/site/            the page behaviours (GSAP, Lenis, cursor, chat, gallery, …)
 styles/              site CSS (same partials as before)
 public/assets/       images, fonts, sounds, résumé
@@ -57,9 +61,11 @@ public/assets/       images, fonts, sounds, résumé
 
 1. Put `<slug>.mp4` (square clip) and `<slug>.webp` (its thumbnail, the frame at 2.5s) in `public/assets/tools`.
 2. Add one line to the `TOOLS` list in `lib/tools.ts`. The order there is the order of the cards; the first four are on the home page.
-3. Add one `<url>` to `public/sitemap.xml`.
+3. Build the tool in `components/tools/<Name>.tsx` from the parts in `ui.tsx`, and add it to `components/tools/ToolApp.tsx`.
+4. Write the texts of its page in `lib/tool-content.ts` (how it works, how to, features, questions, SEO title and description).
+5. Add one `<url>` to `public/sitemap.xml`.
 
-The card on `/tools` and the page `/tools/<slug>` are made from that line.
+The card on `/tools`, the page `/tools/<slug>` and its structured data are made from these files. TypeScript tells you if one of them is missing.
 
 ### Add a page
 
@@ -67,7 +73,7 @@ Create `app/<name>/page.tsx` (copy an existing one), add a line to `lib/pages.ts
 
 ## License
  
-Code: [MIT](LICENSE). Photos, screenshots and written content © Abdullah Al Noman, not for reuse.
+Code: [MIT](LICENSE). JetBrains Mono (code in the tools): SIL Open Font License 1.1. Photos, screenshots and written content © Abdullah Al Noman, not for reuse.
  
 ## Contact
  

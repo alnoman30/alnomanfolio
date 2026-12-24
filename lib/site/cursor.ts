@@ -40,9 +40,9 @@ export function initCursor(): void {
 
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var SIZE = { base: 30, hover: 64, view: 96 };
+  var SIZE = { base: 30, hover: 64, view: 96, tool: 38 }; // tool: the small buttons inside a tool (.tw) must stay readable
   var HOVER_SEL = "a, button, summary, label, [role=button], .pill";
-  var FIELD_SEL = "input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable=true]";
+  var FIELD_SEL = "input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea, select, [contenteditable=true]";
 
   var mouse = { x: innerWidth / 2, y: innerHeight / 2 };
   var dotPos = { x: mouse.x, y: mouse.y };
@@ -90,7 +90,7 @@ export function initCursor(): void {
     cur.classList.toggle("is-hover", !!hover);
 
     if (view) label.textContent = view.getAttribute("data-cursor") || "";
-    size = view ? SIZE.view : hover ? SIZE.hover : SIZE.base;
+    size = view ? SIZE.view : hover ? (hover.closest(".tw") ? SIZE.tool : SIZE.hover) : SIZE.base;
     blob.style.width = blob.style.height = size + "px";
     wake();
   }

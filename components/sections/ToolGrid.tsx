@@ -3,7 +3,7 @@
    Behaviour: lib/site/tool-cards.ts · Styles: styles/sections.css, "Tools" */
 import type { Tool } from "@/lib/tools";
 
-type Props = { tools: Tool[]; heading?: "h2" | "h3"; className?: string };
+type Props = { tools: readonly Tool[]; heading?: "h2" | "h3"; className?: string };
 
 export default function ToolGrid({ tools, heading: Name = "h3", className = "" }: Props) {
   return (

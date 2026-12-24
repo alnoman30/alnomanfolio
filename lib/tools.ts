@@ -6,17 +6,13 @@
    1. put <slug>.mp4 (square) and <slug>.webp (its thumbnail) in public/assets/tools.
       The thumbnail is the frame at CLIP_START seconds, so the hover starts without a jump
    2. add a line below, next to a colour that suits it
-   3. add one <url> to public/sitemap.xml
+   3. build the tool in components/tools and add it to components/tools/ToolApp.tsx
+   4. write the texts of its page in lib/tool-content.ts
+   5. add one <url> to public/sitemap.xml
 
    The order follows the colours of the clips, from sky blue round the colour wheel to mint,
    so neighbours always go together. */
-export type Tool = {
-  /** address of the page (/tools/<slug>) and file name of the clip and thumbnail */
-  slug: string;
-  name: string;
-};
-
-export const TOOLS: Tool[] = [
+const LIST = [
   { slug: "svg-optimizer", name: "SVG Optimizer" }, // sky blue
   { slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder" }, // blue
   { slug: "code-to-screenshot", name: "Code to Screenshot" }, // purple
@@ -27,10 +23,26 @@ export const TOOLS: Tool[] = [
   { slug: "color-contrast-checker", name: "Color Contrast Checker" }, // lime
   { slug: "webp-converter", name: "WebP Converter" }, // green
   { slug: "regex-tester", name: "Regex Tester" }, // mint
-];
+] as const;
+
+export type ToolSlug = (typeof LIST)[number]["slug"];
+
+export type Tool = {
+  /** address of the page (/tools/<slug>) and file name of the clip and thumbnail */
+  slug: ToolSlug;
+  name: string;
+};
+
+export const TOOLS: readonly Tool[] = LIST;
 
 /** cards on the home page */
 export const HOME_TOOLS = 4;
 
 /** the second of the clip the thumbnail was taken at */
 export const CLIP_START = 2.5;
+
+/** The tools after this one in the list, round to the start again (the end of every tool page) */
+export function moreTools(slug: ToolSlug, count: number): Tool[] {
+  const at = TOOLS.findIndex((t) => t.slug === slug);
+  return Array.from({ length: count }, (_, i) => TOOLS[(at + 1 + i) % TOOLS.length]);
+}

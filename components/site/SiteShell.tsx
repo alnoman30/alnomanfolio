@@ -43,7 +43,7 @@ export default function SiteShell({ path, jsonLd, children }: { path: SitePath; 
   const home = path === HOME.href;
   return (
     <>
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /> : null}
+      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} /> : null}
       <script dangerouslySetInnerHTML={{ __html: earlyMotion(home) }} />
       <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREFETCH }} />
       <a className="skip-link" href="#main">Skip to content</a>

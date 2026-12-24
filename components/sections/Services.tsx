@@ -7,7 +7,8 @@ import HeroMeteors from "./HeroMeteors";
 
 type Service = {
   id: string; // file name of the clip and poster in /assets/services
-  title: [string, string]; // two lines on the card
+  name: string; // the service itself: already written in the clip, so on the card it is for screen readers and search only
+  title: [string, string]; // two lines on the card: what the client gets, never a repeat of the clip
   desc: string;
   tags: string[];
 };
@@ -15,31 +16,36 @@ type Service = {
 const SERVICES: Service[] = [
   {
     id: "figma",
-    title: ["Figma", "to code"],
+    name: "Figma to code",
+    title: ["Design in,", "site out"],
     desc: "I turn your Figma designs into clean, responsive HTML, Tailwind CSS and JavaScript that looks right on every screen, with smooth animation where it helps.",
     tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
   },
   {
     id: "react",
-    title: ["React", "interfaces"],
+    name: "React interfaces",
+    title: ["Built to", "feel fast"],
     desc: "Fast, component-based front ends with React and Tailwind CSS, for landing pages, dashboards and full web apps.",
     tags: ["React", "Vite", "Tailwind CSS", "TypeScript"],
   },
   {
     id: "laravel",
-    title: ["Laravel", "back ends"],
+    name: "Laravel back ends",
+    title: ["Behind", "the scenes"],
     desc: "Full-stack features with Laravel, PHP and MySQL: product catalogues, carts and checkout, admin panels and blogs.",
     tags: ["Laravel", "PHP", "MySQL"],
   },
   {
     id: "shopify",
-    title: ["Shopify", "stores"],
+    name: "Shopify stores",
+    title: ["Open for", "business"],
     desc: "I set up and customise Shopify stores so your products look good and buying is quick and simple.",
     tags: ["Shopify", "E-commerce"],
   },
   {
     id: "ai",
-    title: ["AI tools &", "automation"],
+    name: "AI tools & automation",
+    title: ["Less", "busywork"],
     desc: "I use AI tools and prompt engineering to speed up development, build AI features into web apps and take repetitive tasks off your plate.",
     tags: ["AI tools", "Prompt engineering", "Automation"],
   },
@@ -72,7 +78,7 @@ export default function Services() {
                     {s.tags.map((t) => <li key={t}>{t}</li>)}
                   </ul>
                 </div>
-                <h3 className="scard__title">{s.title[0]}{" "}<br />{s.title[1]}</h3>
+                <h3 className="scard__title"><span className="visually-hidden">{s.name}: </span>{s.title[0]}{" "}<br />{s.title[1]}</h3>
                 <p className="scard__desc">{s.desc}</p>
                 <div className="scard__media">
                   <video
@@ -83,7 +89,7 @@ export default function Services() {
                     playsInline
                     preload="none"
                     tabIndex={-1}
-                    aria-label={`Preview: ${s.title.join(" ")}`}
+                    aria-label={`Preview: ${s.name}`}
                   />
                 </div>
               </li>

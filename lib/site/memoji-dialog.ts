@@ -107,7 +107,7 @@ export function initMemojiDialog(): void {
   root.querySelectorAll("[data-memo-close]").forEach((el) => el.addEventListener("click", close));
 
   /* keyboard: Escape closes, Tab stays inside, scroll keys do nothing.
-     Capture + stopPropagation: the full-screen menu also listens for Escape. */
+     Capture + stopPropagation: the menu panel also listens for Escape. */
   document.addEventListener("keydown", (e) => {
     if (!isOpen) return;
     if (e.key === "Escape") {

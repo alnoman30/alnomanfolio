@@ -24,11 +24,9 @@ const MAX_SPREAD = 0.18; // …but a long label never waits longer than this for
 
 /** [what the pointer is over, the element inside it that holds the text ("" = the element itself)] */
 const TARGETS: [host: string, label: string][] = [
-  // header and full-screen menu
+  // header and menu panel
   [".nav__links a", ""],
   [".menu__links a", ".menu__t"],
-  [".menu__mail", ""],
-  [".menu__social a", ""],
   // buttons
   [".btn", ".btn__label"],
   ["[data-tlook-link]", ""],

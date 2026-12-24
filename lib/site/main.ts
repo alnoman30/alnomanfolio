@@ -16,6 +16,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { onWindowLoad } from "./ready";
 import { setFace, startTitleFaces } from "./doodle-faces";
+import { createMenuGrid } from "./menu-grid";
 import { labelText, setLabelText } from "./text-roll";
 
 export function initMain(): void {
@@ -50,40 +51,78 @@ export function initMain(): void {
 
   /* background music: see music-player.ts */
 
-  /* ---------- full-screen menu: opens as a circle from the menu button ---------- */
+  /* ---------- menu: a grid panel on the right, drawn by meteors (menu-grid.ts) ----------
+     One timeline: played to open, reversed to close, so it can turn around at any point. */
   var burger = $(".nav__burger");
   var menu = $("#menu");
   var menuOpen = false;
+  var menuGrid = menu ? createMenuGrid($(".menu__sheet", menu), $(".menu__grid", menu)) : null;
+  var menuTl = null;
+  function buildMenu() {
+    var at = { t: 0 };
+    var hide = function () { gsap.set(menu, { visibility: "hidden" }); menu.classList.remove("is-live"); };
+    menuTl = gsap.timeline({ paused: true, onReverseComplete: hide, onComplete: function () { menu.classList.add("is-live"); } })
+      .fromTo($(".menu__scrim", menu), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0)
+      .to(at, { t: menuGrid.duration, duration: menuGrid.duration, ease: "none", onUpdate: function () { menuGrid.draw(at.t); } }, 0)
+      .fromTo($$(".menu__t", menu), { yPercent: 115 }, { yPercent: 0, stagger: 0.055, duration: 0.85, ease: "expo.out" }, 0.7)
+      .fromTo($$(".menu__links .dface", menu), { scale: 0, rotate: -140 }, { scale: 1, rotate: 0, stagger: 0.055, duration: 0.7, ease: "back.out(1.8)" }, 0.88)
+      .fromTo($$(".menu__cell", menu), { opacity: 0, y: 22 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" }, 0.98)
+      .fromTo($(".menu__face", menu), { scale: 0, rotate: -70 }, { scale: 1, rotate: 0, duration: 1, ease: "back.out(1.35)" }, 0.95);
+  }
   function setMenu(open) {
+    if (open === menuOpen) return;
     menuOpen = open;
-    var r = burger.getBoundingClientRect();
-    var x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 20;
-    var at = "px at " + Math.round(x) + "px " + Math.round(y) + "px)";
     body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menu.setAttribute("aria-hidden", !open);
     if (animate) {
-      gsap.killTweensOf(menu);
+      if (!menuTl) buildMenu();
       if (open) {
+        if (!menuTl.progress()) menuGrid.measure(); // new paths every time it opens
         gsap.set(menu, { visibility: "visible" });
-        gsap.fromTo(menu, { clipPath: "circle(0" + at }, { clipPath: "circle(" + far + at, duration: 0.95, ease: "expo.inOut" });
-        gsap.fromTo($$(".menu__t", menu), { yPercent: 115 }, { yPercent: 0, stagger: 0.055, duration: 0.95, delay: 0.38, ease: "expo.out" });
-        gsap.fromTo($$(".menu__links .dface", menu), { scale: 0, rotate: -140 }, { scale: 1, rotate: 0, stagger: 0.055, duration: 0.8, delay: 0.62, ease: "back.out(1.8)", clearProps: "transform" });
-        gsap.fromTo($(".menu__face", menu), { scale: 0.2, rotate: -70, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1.25, delay: 0.32, ease: "back.out(1.25)" });
-        gsap.fromTo($(".menu__foot", menu), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.75, ease: "power3.out" });
+        menuTl.timeScale(1).play();
       } else {
-        gsap.to(menu, { clipPath: "circle(0" + at, duration: 0.7, ease: "expo.inOut", onComplete: function () { gsap.set(menu, { visibility: "hidden" }); } });
+        menu.classList.remove("is-live");
+        menuTl.timeScale(1.9).reverse();
       }
     } else {
+      if (open) { menuGrid.measure(); menuGrid.draw(menuGrid.duration); }
       menu.style.visibility = open ? "visible" : "hidden";
-      menu.style.clipPath = open ? "none" : "";
     }
     if (lenis) open ? lenis.stop() : lenis.start();
   }
-  if (burger && menu) burger.addEventListener("click", function () { setMenu(!menuOpen); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus({ preventScroll: true }); } });
+  if (burger && menu) {
+    burger.addEventListener("click", function () { setMenu(!menuOpen); });
+    $("[data-menu-close]", menu).addEventListener("click", function () { setMenu(false); });
+    window.addEventListener("resize", function () { if (menuOpen) menuGrid.measure(); });
+    // the wheel must not reach the page behind; it only scrolls the panel when that is too short for its links
+    var panel = $(".menu__panel", menu);
+    menu.addEventListener("wheel", function (e) {
+      if (!panel.contains(e.target) || panel.scrollHeight <= panel.clientHeight) e.preventDefault();
+    }, { passive: false });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!menuOpen) return;
+    var from = document.activeElement;
+    // the calendar or the memoji can open on top of the menu: their keys are their own
+    if (from && from !== body && !from.closest(".nav, .menu")) return;
+    if (e.key === "Escape") { setMenu(false); burger.focus({ preventScroll: true }); return; }
+    if (e.key === "Tab") { // stay between the header and the panel
+      var stops = $$(".nav__bar a, .nav__bar button", document).concat($$("a", menu)).filter(function (el) { return getComputedStyle(el).visibility === "visible" && el.offsetWidth; });
+      var edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
+      if (from === edge) { e.preventDefault(); (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus({ preventScroll: true }); }
+      return;
+    }
+    // the page behind the blur must not scroll; the arrows walk through the links instead
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].indexOf(e.key) < 0 && !(e.key === " " && !/^(BUTTON|A)$/.test(from.tagName))) return;
+    e.preventDefault();
+    var links = $$(".menu__links a", menu);
+    var step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    var now = links.indexOf(from);
+    links[now < 0 ? (step > 0 ? 0 : links.length - 1) : (now + step + links.length) % links.length].focus({ preventScroll: true });
+  });
 
   /* ---------- smooth scroll (Lenis) ---------- */
   if (animate && typeof window.Lenis !== "undefined") {

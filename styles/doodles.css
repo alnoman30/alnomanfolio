@@ -1,7 +1,7 @@
 /* ==========================================================================
    DOODLE FACES
    Used for the O in the hero name, the o's in section titles, the header
-   island and the full-screen menu. Markup: lib/doodles.ts.
+   island and the menu panel. Markup: lib/doodles.ts.
    --ex / --ey (-1 to 1) = where the face is looking, set by doodle-faces.ts.
    ========================================================================== */
 .dface {

@@ -169,7 +169,7 @@ export function initTalkModal(): void {
   trigger.addEventListener("click", open);
   root.querySelectorAll("[data-talk-close]").forEach((el) => el.addEventListener("click", close));
 
-  // Capture + stopPropagation: the full-screen menu also listens for Escape
+  // Capture + stopPropagation: the menu panel also listens for Escape
   document.addEventListener("keydown", (e) => {
     if (!isOpen || e.key !== "Escape") return;
     e.preventDefault();

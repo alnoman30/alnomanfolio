@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HEADER, MOBILE MENU AND HERO
+   HEADER, MENU PANEL AND HERO
    ========================================================================== */
 
 /* ---------- Header ----------
@@ -150,37 +150,84 @@
 body.menu-open .nav__burger span:first-child { top: 22px; transform: rotate(45deg); }
 body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform: rotate(-45deg); }
 
-/* ---------- Full-screen menu ---------- */
+/* ---------- Menu panel ----------
+   The page goes soft and out of focus, and a grid panel in the page's own dark colour
+   is drawn on the right: half of the screen (--panel), the whole screen on phones.
+   Nine rows: header, six links, two for the social icons and the face. The canvas paints the
+   panel and its grid (menu-grid.ts), which also sets --cw, the width of one column. */
 .menu {
-  position: fixed; inset: 0; z-index: 95; visibility: hidden; clip-path: circle(0 at 100% 0); overflow: hidden auto;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 96px var(--gutter) 28px;
-  background: #1a1a1c; color: #f4f5f3;
+  --panel: 50vw;
+  position: fixed; inset: 0; z-index: 95; visibility: hidden; color: var(--bone);
 }
-.menu__glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(46% 66% at 76% 50%, rgba(86, 97, 255, .42), transparent 72%), radial-gradient(40% 50% at 10% 100%, rgba(47, 43, 168, .35), transparent 70%); }
-.menu__main { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 4vw; }
-.menu__links { --fs: clamp(44px, min(7.6vw, 11.6vh), 132px); display: flex; flex-direction: column; font-size: var(--fs); }
+.menu__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14, 16, 26, .55), rgba(14, 16, 26, 0) 170px), rgba(18, 20, 32, .36);
+  -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%);
+}
+/* over a white section the blur is bright, and the logo on it is white */
+.nav.is-over-light + .menu .menu__scrim { background: linear-gradient(180deg, rgba(14, 16, 26, .45), rgba(14, 16, 26, 0) 170px), rgba(18, 20, 32, .58); }
+.menu-open .cursor.is-view { mix-blend-mode: normal !important; } /* "Close" on the blur: plain white, readable on any section */
+.menu__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: var(--panel); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.menu__panel::-webkit-scrollbar { display: none; }
+.menu__sheet {
+  --ch: calc(max(100vh, 540px) / 9); --ch: calc(max(100dvh, 540px) / 9); --cw: calc(var(--panel) / 9);
+  position: relative; display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); height: max(100%, 540px); overflow: hidden;
+}
+.menu__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the same meteors as on the page keep running once the panel is there */
+.menu__meteors {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+}
+.menu:not(.is-live) .menu__meteors { display: none; }
+
+.menu__links { --fs: min(calc(var(--ch) * .86), calc(var(--panel) * .15)); position: relative; grid-row: 2 / 8; display: grid; grid-template-rows: subgrid; font-size: var(--fs); }
+/* one link per grid row, starting on a grid column */
 .menu__links a {
-  display: flex; align-items: center; gap: .24em; width: fit-content; padding-left: calc(var(--in) * .36em);
-  font-family: var(--f-head); font-weight: 400; line-height: 1.08; letter-spacing: -.02em;
-  transition: opacity .35s, translate .6s var(--ease);
+  position: relative; display: flex; align-items: center; gap: .26em; padding-left: calc(var(--cw) * (var(--in) + .36));
+  font-family: var(--f-head); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; transition: color .35s;
 }
+.menu__links a > * { transition: translate .6s var(--ease), opacity .35s; }
 .menu__mask { display: block; overflow: hidden; padding: 0 .06em .06em 0; margin-bottom: -.06em; }
 .menu__t { display: block; }
-.menu__links .dface { font-size: .52em; transition: scale .5s var(--ease), rotate .5s var(--ease); }
-@media (hover: hover) {
-  .menu__links:hover a:not(:hover) { opacity: .28; }
-  .menu__links a:hover { translate: .14em 0; }
-  .menu__links a:hover .dface { scale: 1.18; rotate: 14deg; }
+.menu__links .dface { font-size: .56em; transition: scale .5s var(--ease), rotate .5s var(--ease), translate .6s var(--ease), opacity .35s; }
+/* hover: the row lights up and a meteor runs along its line */
+.menu__links a::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(86, 97, 255, .3), rgba(86, 97, 255, 0) 85%); transition: opacity .4s var(--ease); }
+.menu__links a::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 150px; height: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--g-ice) 70%, #ffffff); filter: drop-shadow(0 0 5px rgba(214, 227, 255, .95));
 }
-.menu__face { width: min(38vw, 62vh); height: min(38vw, 62vh); margin-right: 3vw; filter: drop-shadow(0 50px 60px rgba(8, 8, 40, .55)); }
+@keyframes menu-row { 0% { translate: -150px 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { translate: var(--panel) 0; opacity: 0; } }
+@media (hover: hover) {
+  .menu__links:hover a:not(:hover) > * { opacity: .34; }
+  .menu__links a:hover > * { translate: calc(var(--fs) * .16) 0; }
+  .menu__links a:hover::before { opacity: 1; }
+  .menu__links a:hover::after { animation: menu-row .95s cubic-bezier(.4, .1, .4, 1); }
+  .menu__links a:hover .dface { scale: 1.16; rotate: 14deg; }
+}
+.menu__links a:focus-visible { outline-offset: -6px; border-radius: 0; }
+
+/* bottom row: the same icons as in the contact section (.icon-link in base.css), in line with the links */
+.menu__social { position: relative; z-index: 1; grid-row: 9; display: flex; align-items: center; gap: 10px; padding-left: calc(var(--cw) * .36); }
+.menu__cell { display: grid; }
+.menu__cell .icon-link:focus-visible { border-radius: 50%; }
+
+/* the big face sits in the 2 × 2 cells in the corner */
+.menu__face {
+  position: absolute; right: calc(var(--cw) - min(var(--cw), var(--ch)) * .8); bottom: calc(var(--ch) - min(var(--cw), var(--ch)) * .8);
+  width: calc(min(var(--cw), var(--ch)) * 1.6); height: calc(min(var(--cw), var(--ch)) * 1.6); filter: drop-shadow(0 24px 30px rgba(8, 8, 40, .55));
+}
+/* fewer than six columns (phones, tablets): the icons need that room, so the face peeks in from the side */
+.menu__sheet.is-narrow .menu__face { right: calc(var(--cw) * -.92); }
+.menu__sheet.is-narrow .menu__links a { padding-left: calc(var(--cw) * (max(0, var(--in) - 1) + .36)); }
 .menu__face svg { animation: bob 6s cubic-bezier(.45, 0, .55, 1) infinite; }
 
-.menu__foot { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 34px; padding-top: 20px; border-top: 1px solid rgba(244, 245, 243, .14); font-size: 16px; font-weight: 600; }
-.menu__where { margin: 0; color: #a9aaa6; }
-.menu__social { display: flex; gap: 8px 24px; flex-wrap: wrap; margin-left: auto; }
-.menu__foot a { transition: color .3s; }
-.menu__foot a:hover { color: var(--g-ice); }
 .menu-open .wchat { opacity: 0; visibility: hidden; }
+/* With a mouse the page keeps its scrollbar while the menu is open: hiding it would make the
+   blurred page jump sideways. The wheel and the keys are stopped by Lenis and main.ts. */
+@media (hover: hover) and (pointer: fine) { html.lenis-stopped:has(> body.menu-open) { overflow: clip visible; } }
 
 /* ---------- Hero (desktop: pinned parallax stage) ---------- */
 .hero { position: relative; }
@@ -329,12 +376,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   .nav { padding: 12px var(--gutter); }
   .nav.is-scrolled .nav__bar { width: 100%; }
   .nav__links, .nav__here, .nav .btn { display: none; }
-  .menu { padding: 92px var(--gutter) 24px; }
-  .menu__main { align-items: flex-start; }
-  .menu__links { --fs: clamp(40px, min(13vw, 8.6vh), 92px); }
-  .menu__links a { padding-left: calc(var(--in) * .2em); }
-  .menu__face { position: absolute; right: -9vw; bottom: 0; width: min(46vw, 26vh); height: min(46vw, 26vh); margin: 0; }
-  .menu__social { margin-left: 0; }
+  .menu { --panel: 70vw; }
 
   .hero__stage { --cell: 64px; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 104px var(--gutter) 48px; text-align: center; }
   .hero__name { position: relative; top: auto; order: 1; font-size: 22vw; line-height: .9; white-space: normal; }
@@ -365,3 +407,8 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   .hero__glow { top: 26%; width: 120vw; height: 120vw; }
 }
 @media (max-width: 380px) { .hero__tagline .line { white-space: normal; } }
+
+/* phones: the panel takes the whole screen (kept last so it wins) */
+@media (max-width: 640px) {
+  .menu { --panel: 100vw; }
+}

@@ -86,6 +86,10 @@
 .nav__links a:hover::before, .nav__links a.is-active::before { opacity: 1; }
 .nav__links a:hover, .nav__links a.is-active { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(86, 97, 255, .85); }
 
+/* six links: a tighter pill on small laptops; below that there is only room for the menu button */
+@media (max-width: 1180px) { .nav__links { gap: 2px; } .nav__links a { padding: 8px 10px; font-size: 14px; } }
+@media (max-width: 1010px) { .nav__links { display: none; } }
+
 /* the section you are in, only on the island */
 .nav__here {
   position: absolute; left: 46%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 10px; margin: 0;
@@ -125,6 +129,7 @@
   .music:not(.is-playing):hover .music__bars { animation-name: music-blur-again; }
   .music:not(.is-playing):hover .music__off line { animation-name: music-slash-again; }
 }
+.music.is-fresh .music__bars, .music.is-fresh .music__off line { animation: none !important; } /* just loaded, not touched yet */
 .music.is-playing .music__off { opacity: 0; transition: opacity .16s; }
 .music.is-playing .music__bars line { animation: music-bar var(--t, 1s) cubic-bezier(.45, 0, .55, 1) infinite; }
 /* --p and --q: how far each bar stretches at the two beats */
@@ -153,7 +158,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* ---------- Menu panel ----------
    The page goes soft and out of focus, and a grid panel in the page's own dark colour
    is drawn on the right: half of the screen (--panel), the whole screen on phones.
-   Nine rows: header, six links, two for the social icons and the face. The canvas paints the
+   Ten rows: header, seven links, two for the social icons and the face. The canvas paints the
    panel and its grid (menu-grid.ts), which also sets --cw, the width of one column. */
 .menu {
   --panel: 50vw;
@@ -172,8 +177,8 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .menu__panel::-webkit-scrollbar { display: none; }
 .menu__sheet {
-  --ch: calc(max(100vh, 540px) / 9); --ch: calc(max(100dvh, 540px) / 9); --cw: calc(var(--panel) / 9);
-  position: relative; display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); height: max(100%, 540px); overflow: hidden;
+  --ch: calc(max(100vh, 580px) / 10); --ch: calc(max(100dvh, 580px) / 10); --cw: calc(var(--panel) / 9);
+  position: relative; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); height: max(100%, 580px); overflow: hidden;
 }
 .menu__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the same meteors as on the page keep running once the panel is there */
@@ -183,7 +188,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .menu:not(.is-live) .menu__meteors { display: none; }
 
-.menu__links { --fs: min(calc(var(--ch) * .86), calc(var(--panel) * .15)); position: relative; grid-row: 2 / 8; display: grid; grid-template-rows: subgrid; font-size: var(--fs); }
+.menu__links { --fs: min(calc(var(--ch) * .86), calc(var(--panel) * .15)); position: relative; grid-row: 2 / 9; display: grid; grid-template-rows: subgrid; font-size: var(--fs); }
 /* one link per grid row, starting on a grid column */
 .menu__links a {
   position: relative; display: flex; align-items: center; gap: .26em; padding-left: calc(var(--cw) * (var(--in) + .36));
@@ -208,9 +213,11 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   .menu__links a:hover .dface { scale: 1.16; rotate: 14deg; }
 }
 .menu__links a:focus-visible { outline-offset: -6px; border-radius: 0; }
+/* the page you are on */
+.menu__links a[aria-current] .menu__t { color: var(--g-ice); }
 
 /* bottom row: the same icons as in the contact section (.icon-link in base.css), in line with the links */
-.menu__social { position: relative; z-index: 1; grid-row: 9; display: flex; align-items: center; gap: 10px; padding-left: calc(var(--cw) * .36); }
+.menu__social { position: relative; z-index: 1; grid-row: 10; display: flex; align-items: center; gap: 10px; padding-left: calc(var(--cw) * .36); }
 .menu__cell { display: grid; }
 .menu__cell .icon-link:focus-visible { border-radius: 50%; }
 

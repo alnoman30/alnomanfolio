@@ -129,11 +129,11 @@ html.anim .footer__haze { opacity: 0; }
   background: linear-gradient(to bottom, rgba(132, 162, 222, 0) 0%, rgba(132, 162, 222, .15) 30%, rgba(132, 162, 222, .1) 62%, rgba(132, 162, 222, 0) 100%);
 }
 
-.footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px 24px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+.footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px 20px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
 .footer__bottom p { margin: 0; }
 @media (min-width: 641px) { .footer__bottom { padding-right: var(--chat-gap); } }
 @media (max-width: 640px) { .footer__bottom > p:last-child { padding-right: 64px; } }
-.footer__nav, .footer__social { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer__nav, .footer__social { display: flex; gap: 8px 15px; flex-wrap: wrap; }
 .footer__nav a:hover { color: var(--accent-2-text); }
 
 /* the same round icons as in the contact section and the menu (.icon-link in base.css) */

@@ -138,7 +138,9 @@ html.anim .split .serif { background: none; padding-bottom: 0; } /* only when ma
   background: var(--grad-text); background-size: var(--gw, 100%) 100%; background-repeat: no-repeat;
   background-position: calc(var(--gx, 0px) * -1) 0;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  padding-bottom: .2em; margin-bottom: -.2em; /* the gradient only paints inside the letter's box: room for g, q and y */
 }
+.split .serif .c--o { padding-bottom: 0; margin-bottom: 0; } /* the face on an o is placed from the bottom of the box (doodles.css) */
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;

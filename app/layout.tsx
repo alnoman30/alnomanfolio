@@ -63,6 +63,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preload" href="/assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/assets/fonts/syne-var.woff2" as="font" type="font/woff2" crossOrigin="" />
+        {/* first paint only once the header and the page transition are parsed, so nothing blinks between two pages */}
+        <link rel="expect" href="#menu" blocking="render" />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>

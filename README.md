@@ -42,14 +42,24 @@ npm run build   # static site in ./out
 ## Project structure
 
 ```
-app/                 layout (SEO metadata), home page, 404 page, global CSS entry
-components/sections/ one component per section (Hero, About, Services, …, Contact)
-components/site/     header, footer, preloader, music player, "Let's talk" booking (Cal.com), icon sprite, script boot
+app/                 layout (SEO metadata), home page, one folder per page (about, services, work, tools, resume, faq, contact), 404 page, global CSS entry
+components/pages/    the content of the inner pages, their head (PageHead) and the "next page" band (PageNext)
+components/sections/ one component per home page section (Hero, About, Services, …, Contact)
+components/site/     SiteShell (header, footer, dialogs, scripts around every page), page transition (PageCover), preloader, icon sprite
 components/liquid-glass/  Liquid Glass UI files used by the contact button (MIT, copied as-is)
+lib/                 site data: pages.ts (menu), projects.ts, services.ts, tools.ts, faq.ts
 lib/site/            the page behaviours (GSAP, Lenis, cursor, chat, gallery, …)
 styles/              site CSS (same partials as before)
 public/assets/       images, fonts, sounds, résumé
 ```
+
+### Add a tool to /tools
+
+Add one entry to the `TOOLS` list in `lib/tools.ts`; the comment at the top of that file shows how. Nothing else has to change.
+
+### Add a page
+
+Create `app/<name>/page.tsx` (copy an existing one), add a line to `lib/pages.ts` and one `<url>` to `public/sitemap.xml`.
 
 ## License
  

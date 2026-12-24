@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import NotFoundScripts from "@/components/site/NotFoundScripts";
 import IcyRing from "@/components/site/IcyRing";
 import { MEMOJI_AVATAR } from "@/lib/memojis";
+import { PAGES } from "@/lib/pages";
 
 export const metadata: Metadata = {
   title: "Page not found | Abdullah Al Noman",
@@ -45,14 +46,10 @@ export default function NotFound() {
           </a>
           <nav className="nav__links" aria-label="Main navigation">
             <IcyRing />
-            <a href="/#about">About</a>
-            <a href="/#services">Services</a>
-            <a href="/#work">Work</a>
-            <a href="/#resume">Resume</a>
-            <a href="/#contact">Contact</a>
+            {PAGES.filter((p) => p.bar).map((p) => <a href={p.href} key={p.href}>{p.label}</a>)}
           </nav>
           <div className="nav__right">
-            <a href="/#contact" className="btn btn--accent btn--small" data-magnetic=""><span className="btn__label">Let's talk</span></a>
+            <a href="/contact" className="btn btn--accent btn--small" data-magnetic=""><span className="btn__label">Let's talk</span></a>
           </div>
         </div>
       </header>
@@ -75,7 +72,7 @@ export default function NotFound() {
           <div className="e404__actions e404__rise">
             <a href="/" className="btn btn--accent" data-magnetic=""><span className="btn__label">Back to home</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
             {" "}
-            <a href="/#work" className="btn btn--accent" data-magnetic=""><span className="btn__label">See my work</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+            <a href="/work" className="btn btn--accent" data-magnetic=""><span className="btn__label">See my work</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
           </div>
           <p className="e404__key e404__rise">{"Press "}<kbd id="key-h">H</kbd>{" to fly home"}</p>
         </div>

@@ -281,7 +281,7 @@ export function initChatPopup(): void {
       return '<a href="' + w.url + '" target="_blank" rel="noopener"><b>' + esc(w.name) + "</b><span>" + esc(w.type) + "</span>" + ICON.arrow + "</a>";
     }).join(""));
     say("A few things I built, all live:", list);
-    say('There are 10 projects in <a href="#projects" class="wchat__jump">All work</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
+    say('There are 10 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
     chips([{ label: "Start a project", go: project, primary: true }, back()]);
   }
   function hiring() {
@@ -353,16 +353,6 @@ export function initChatPopup(): void {
   }
   launch.addEventListener("click", function () { root.getAttribute("data-open") === "true" ? close() : open(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.getAttribute("data-open") === "true") close(); });
-  // "All work" link inside the chat: close the chat and scroll to the section
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest(".wchat__jump");
-    if (!a) return;
-    var t = document.querySelector(a.getAttribute("href"));
-    if (!t) return;
-    e.preventDefault(); close();
-    if (window.__lenis) window.__lenis.scrollTo(t, { offset: 0, duration: 1.4 }); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  });
-
   function mount() {
     document.body.appendChild(root);
     // show the launcher once the intro loader is gone

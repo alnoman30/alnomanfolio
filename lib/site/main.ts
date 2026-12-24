@@ -17,6 +17,7 @@ import Lenis from "lenis";
 import { onWindowLoad } from "./ready";
 import { setFace, startTitleFaces } from "./doodle-faces";
 import { createMenuGrid } from "./menu-grid";
+import { initPageCover, uncover } from "./page-cover";
 import { labelText, setLabelText } from "./text-roll";
 
 export function initMain(): void {
@@ -124,6 +125,15 @@ export function initMain(): void {
     links[now < 0 ? (step > 0 ? 0 : links.length - 1) : (now + step + links.length) % links.length].focus({ preventScroll: true });
   });
 
+  // page-cover.ts: the page is left, or came back from the browser's memory
+  window.addEventListener("menu:close", function (e) {
+    if (!menuOpen) return;
+    setMenu(false);
+    if (e.detail !== "now" || !menuTl) return;
+    menuTl.progress(0).pause();
+    gsap.set(menu, { visibility: "hidden" });
+  });
+
   /* ---------- smooth scroll (Lenis) ---------- */
   if (animate && typeof window.Lenis !== "undefined") {
     lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
@@ -164,8 +174,9 @@ export function initMain(): void {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  var home = !!$(".hero"); // the other pages: the island shows the page itself (Header.tsx)
   var navLinks = $$(".nav__links a");
-  // the island shows the section you are in, with its own face
+  // on the home page the island shows the section you are in, with its own face
   var here = $("[data-nav-here]");
   var hereFace = $(".nav__here .dface");
   var HERE = { home: ["Home", "star"], about: ["About", "smile"], services: ["Services", "laugh"], work: ["Work", "grumpy"], projects: ["All work", "star"], resume: ["Resume", "laugh"], gallery: ["Gallery", "star"], faq: ["FAQ", "shy"], contact: ["Contact", "smile"] };
@@ -178,13 +189,13 @@ export function initMain(): void {
       gsap.fromTo(hereFace, { rotate: -90, scale: 0.6 }, { rotate: 0, scale: 1, duration: 0.6, ease: "back.out(2)" });
     }
   }
-  if ("IntersectionObserver" in window) {
+  if (home && "IntersectionObserver" in window) {
     var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         setHere(en.target.id);
         var id = en.target.id === "projects" ? "work" : en.target.id;
-        navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "#" + id); });
+        navLinks.forEach(function (l) { l.classList.toggle("is-active", l.getAttribute("href") === "/" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["home", "about", "services", "work", "projects", "resume", "gallery", "faq", "contact"].forEach(function (id) {
@@ -380,9 +391,12 @@ export function initMain(): void {
     io.observe(stage);
   })();
 
+  /* ---------- links to other pages: the page transition ---------- */
+  initPageCover(animate);
+
   /* ---------- stop here without GSAP or with reduced motion ---------- */
   if (!animate) {
-    doc.classList.remove("anim"); // the inline head script turns it on early; no motion here
+    doc.classList.remove("anim", "is-covered", "cover-on"); // the inline head script turns it on early; no motion here
     var ld = $(".loader");
     if (ld) ld.remove();
     return;
@@ -454,11 +468,18 @@ export function initMain(): void {
      because of stale trigger positions (lazy images, fonts, pinned sections). */
   var pending = [];
   function whenVisible(el, fn, line) { if (el) pending.push({ el: el, fn: fn, line: line || 0.9 }); }
-  function checkPending() {
+  // atOnce: everything on the first screen goes straight to its finished state (page transition)
+  function checkPending(atOnce) {
     if (!pending.length || body.classList.contains("is-loading")) return;
     var vh = window.innerHeight, n = 0;
     pending = pending.filter(function (p) {
-      if (p.el.getBoundingClientRect().top < vh * p.line) { p.fn(Math.min(n++, 5) * 0.08); return false; }
+      var top = p.el.getBoundingClientRect().top;
+      if (atOnce === true && top < vh) {
+        var tween = p.fn(0);
+        if (tween && tween.progress) tween.progress(1);
+        return false;
+      }
+      if (top < vh * p.line) { p.fn(Math.min(n++, 5) * 0.08); return false; }
       return true;
     });
   }
@@ -467,6 +488,45 @@ export function initMain(): void {
   window.addEventListener("scroll", queueCheck, { passive: true });
   window.addEventListener("resize", queueCheck);
 
+  /* ---------- opening of the page ----------
+     Home page, opened directly: preloader, then the hero.
+     Any page under the grid of the page transition: the first screen is put in its finished state
+     behind the grid, then the grid is undrawn and uncovers it (page-cover.ts). */
+  var covered = doc.classList.contains("cover-on");
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  function unlockPage() {
+    body.classList.remove("is-loading");
+    ScrollTrigger.refresh();
+    if (lenis) lenis.start();
+    checkPending();
+  }
+  function showPage() {
+    body.classList.remove("is-loading");
+    ScrollTrigger.refresh();
+    if (lenis) lenis.start();
+    // a link to a section of another page ("/#gallery"): go there while the grid still covers everything
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) goTo(target);
+    setTimeout(function () { checkPending(true); uncover(); }, target ? 500 : 40);
+  }
+  // the sections above the target still settle for a moment (pinned parts, images), so the
+  // position is set again a few times, unless the visitor has started to scroll
+  function goTo(target) {
+    var free = false;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { free = true; }, { once: true, passive: true }); });
+    var go = function () {
+      if (free) return;
+      if (lenis) lenis.scrollTo(target, { immediate: true, force: true }); else target.scrollIntoView();
+    };
+    go();
+    [120, 400, 900, 1600, 2400].forEach(function (ms) { setTimeout(go, ms); });
+  }
+  if (home) heroIntro();
+  else {
+    Promise.race([fontsReady, new Promise(function (res) { setTimeout(res, 1200); })]).then(covered ? showPage : unlockPage);
+  }
+
+  function heroIntro() {
   /* ---------- hero start state ---------- */
   var heroWords = $$(".hero__word");
   /* one continuous name gradient: each word shifts its background by its own left offset */
@@ -474,16 +534,7 @@ export function initMain(): void {
   setWordOffsets();
   window.addEventListener("resize", setWordOffsets);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setWordOffsets);
-  gsap.set(heroWords, { yPercent: 70, opacity: 0 });
-  gsap.set(".hero__portrait img", { yPercent: 28 });
-  gsap.set(".tile", { opacity: 0, scale: 0.6 });
-  gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
-
-  /* ---------- preloader → intro ---------- */
   var loader = $(".loader");
-  var layers = $$(".loader i").reverse();   // top curtain first
-  var loaderText = $$(".loader__lead, .loader__words");
-  var steps = Math.max($$(".loader__word").length - 1, 0);
   var imgReady = new Promise(function (res) {
     var im = $(".hero__portrait img");
     if (!im || im.complete) return res();
@@ -491,7 +542,21 @@ export function initMain(): void {
     im.addEventListener("error", res);
     setTimeout(res, 1500);
   });
-  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  // coming from another page: no preloader and no entrance, the finished hero is uncovered by the grid
+  if (covered) {
+    if (loader) loader.remove();
+    Promise.all([imgReady, fontsReady]).then(showPage);
+    return;
+  }
+  gsap.set(heroWords, { yPercent: 70, opacity: 0 });
+  gsap.set(".hero__portrait img", { yPercent: 28 });
+  gsap.set(".tile", { opacity: 0, scale: 0.6 });
+  gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
+
+  /* ---------- preloader → intro ---------- */
+  var layers = $$(".loader i").reverse();   // top curtain first
+  var loaderText = $$(".loader__lead, .loader__words");
+  var steps = Math.max($$(".loader__word").length - 1, 0);
   // the text fades in while the stack scrolls through every word in one smooth move, then holds
   var textDone = new Promise(function (res) {
     gsap.timeline({ onComplete: res })
@@ -512,10 +577,7 @@ export function initMain(): void {
     // Scrolling is free as soon as the curtains are out of the way; the hero finishes its entrance
     // on its own. (Waiting for the whole entrance kept the page locked for about two more seconds.)
     function unlock() {
-      body.classList.remove("is-loading");
-      ScrollTrigger.refresh();
-      if (lenis) lenis.start();
-      checkPending();
+      unlockPage();
       window.addEventListener("scroll", hurry, { passive: true });
     }
     // Scrolled before the entrance is over: finish it quickly. The note is handed over at once,
@@ -539,6 +601,7 @@ export function initMain(): void {
       .to([".nav", ".hero__intro > *", ".hero__actions > *"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1")
       .add(noteIn, "<0.45");
   }
+  } // heroIntro
 
   /* ---------- scroll progress ---------- */
   gsap.to(".progress span", { scaleX: 1, ease: "none", scrollTrigger: { trigger: body, start: "top top", end: "bottom bottom", scrub: 0.3 } });
@@ -583,7 +646,7 @@ export function initMain(): void {
     });
     return tl;
   }
-  gsap.matchMedia().add("(min-width: 901px)", function () {
+  if (home) gsap.matchMedia().add("(min-width: 901px)", function () {
     var tl = heroParallax();
     return function () {
       if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(true); tl.kill(); }
@@ -592,7 +655,7 @@ export function initMain(): void {
   });
 
   /* hero glow and portrait lean toward the pointer */
-  if (finePointer) {
+  if (home && finePointer) {
     var glow = $(".hero__glow");
     var gx = gsap.quickTo(glow, "x", { duration: 1.4, ease: "power3" });
     var gy = gsap.quickTo(glow, "y", { duration: 1.4, ease: "power3" });
@@ -607,15 +670,15 @@ export function initMain(): void {
   $$(".split").forEach(function (t) {
     var cs = $$(".c", t);
     gsap.set(cs, { yPercent: 115 });
-    whenVisible(t, function () { gsap.to(cs, { yPercent: 0, duration: 1.15, stagger: 0.022, ease: "power3.out", onComplete: function () { t.classList.add("is-revealed"); startTitleFaces(t); } }); }, 0.92);
+    whenVisible(t, function () { return gsap.to(cs, { yPercent: 0, duration: 1.15, stagger: 0.022, ease: "power3.out", onComplete: function () { t.classList.add("is-revealed"); startTitleFaces(t); } }); }, 0.92);
   });
 
   /* ---------- generic reveals (phones get a plain fade) ---------- */
   $$("[data-reveal]").forEach(function (el) {
     whenVisible(el, function (d) {
       el.classList.add("is-in");
-      if (small) gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" });
-      else gsap.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, delay: d * 1.5, duration: 1.2, ease: "power3.out", clearProps: "transform" });
+      if (small) return gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" });
+      return gsap.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, delay: d * 1.5, duration: 1.2, ease: "power3.out", clearProps: "transform" });
     }, small ? 1.05 : 0.9);
   });
 
@@ -624,13 +687,13 @@ export function initMain(): void {
     if (n.closest(".hero")) return;
     gsap.set(n, small ? { opacity: 0 } : { opacity: 0, scale: 0.6 });
     whenVisible(n, function () {
-      gsap.to(n, small ? { opacity: 1, duration: 0.9, delay: 0.2 } : { opacity: 1, scale: 1, duration: 1, delay: 0.25, ease: "back.out(1.6)", clearProps: "scale" });
+      return gsap.to(n, small ? { opacity: 1, duration: 0.9, delay: 0.2 } : { opacity: 1, scale: 1, duration: 1, delay: 0.25, ease: "back.out(1.6)", clearProps: "scale" });
     }, 0.92);
   });
   $$(".eyebrow").forEach(function (e) {
     if (e.closest(".hero")) return;
     gsap.set(e, { opacity: 0, x: -16 });
-    whenVisible(e, function () { gsap.to(e, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }); }, 0.94);
+    whenVisible(e, function () { return gsap.to(e, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }); }, 0.94);
   });
 
   /* Light sections are styled in CSS ([data-theme="light"]) and stay light;
@@ -736,7 +799,7 @@ export function initMain(): void {
 
   /* ---------- work: horizontal pinned scroll (desktop) ---------- */
   var mm = gsap.matchMedia();
-  mm.add("(min-width: 901px)", function () {
+  if ($(".work__pin")) mm.add("(min-width: 901px)", function () {
     var pin = $(".work__pin");
     var tr = $(".work__track");
     var cards = $$(".pcard", tr);
@@ -785,7 +848,7 @@ export function initMain(): void {
   var cardImg = $(".contact__card img");
   if (cardImg) {
     gsap.set(".contact__card", { clipPath: "inset(100% 0 0 0 round 28px)" });
-    whenVisible($(".contact__card"), function () { gsap.to(".contact__card", { clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.2, ease: "expo.inOut" }); }, 0.95);
+    whenVisible($(".contact__card"), function () { return gsap.to(".contact__card", { clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.2, ease: "expo.inOut" }); }, 0.95);
     gsap.fromTo(cardImg, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".contact__card", start: "top bottom", end: "bottom top", scrub: true } });
   }
 

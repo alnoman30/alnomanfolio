@@ -1,34 +1,9 @@
 import CategorySelect from "./CategorySelect";
 import HeroMeteors from "./HeroMeteors";
+import { PROJECTS } from "@/lib/projects";
 
-type Project = {
-  name: string;
-  kind: string;
-  cat: string;
-  stack: string;
-  tag: string;
-  href: string;
-  label: "Visit site" | "View code";
-  cover: string;
-  full: string;
-  alt: string;
-};
-
-/** Projects in the order they show. The first FIRST_SHOWN are visible, the rest wait behind "Load more". */
-const PROJECTS: Project[] = [
-  { name: "Aahari", kind: "Restaurant ordering website", cat: "react laravel", stack: "React · Laravel 12 · Tailwind CSS", tag: "Live site", href: "https://aahari.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/aahari-restaurant-ordering-website-cover.webp", full: "/assets/images/projects/aahari-restaurant-ordering-website.webp", alt: "Aahari restaurant ordering website by Abdullah Al Noman, home page and admin dashboard" },
-  { name: "OpenLoop", kind: "AI personal assistant app", cat: "react", stack: "Next.js · Supabase · Gemini AI", tag: "Live app", href: "https://openloop-alnoman.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp", full: "/assets/images/projects/openloop-ai-assistant-nextjs-app.webp", alt: "OpenLoop AI personal assistant app by Abdullah Al Noman" },
-  { name: "MemoryVault AI", kind: "AI document vault app", cat: "react", stack: "Next.js · Supabase · Gemini AI", tag: "Live app", href: "https://memoryvault-ai-alnoman30s-projects.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/memoryvault-ai-nextjs-app-cover.webp", full: "/assets/images/projects/memoryvault-ai-nextjs-app.webp", alt: "MemoryVault AI document vault app by Abdullah Al Noman" },
-  { name: "Tormuz", kind: "Startup agency website", cat: "html", stack: "HTML · Tailwind CSS v4 · Vite", tag: "Live site", href: "https://alnoman30.github.io/Tormuz/", label: "Visit site", cover: "/assets/images/projects/grid/tormuz-cover.webp", full: "/assets/images/projects/tormuz.webp", alt: "Tormuz startup agency website homepage" },
-  { name: "Panto", kind: "Furniture store website", cat: "react", stack: "React.js · Vercel", tag: "Live site", href: "https://alnoman-panto-design.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/reactjs-panto-furniture-cover.webp", full: "/assets/images/projects/reactjs-panto-furniture.webp", alt: "Panto React furniture store homepage" },
-  { name: "Ultras", kind: "Full-stack e-commerce", cat: "laravel", stack: "Laravel · PHP", tag: "Source code", href: "https://github.com/alnoman30/Ultras-Ecommerce-Fullstack-Laravel", label: "View code", cover: "/assets/images/projects/grid/laravel-ecommerce-ultras-cover.webp", full: "/assets/images/projects/laravel-ecommerce-ultras.webp", alt: "Ultras Laravel e-commerce storefront" },
-  { name: "Canvix", kind: "Agency website", cat: "react", stack: "React.js · Vercel", tag: "Live site", href: "https://alnoman-canvix-agency.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/canvix-agency-reactjs-frontend-cover.webp", full: "/assets/images/projects/canvix-agency-reactjs-frontend.webp", alt: "Canvix React agency website homepage" },
-  { name: "Syrah", kind: "Wine shop front end", cat: "html", stack: "Front end · GitHub Pages", tag: "Live site", href: "https://alnoman30.github.io/Syrah_frontend_design/", label: "Visit site", cover: "/assets/images/projects/grid/syrah-wine-frontend-design-cover.webp", full: "/assets/images/projects/syrah-wine-frontend-design.webp", alt: "Syrah wine shop website homepage" },
-  { name: "Clickverse", kind: "Full-stack blog", cat: "laravel", stack: "Laravel · PHP", tag: "Source code", href: "https://github.com/alnoman30/clickverse-fullstack-laravel", label: "View code", cover: "/assets/images/projects/grid/clickverse-cover.webp", full: "/assets/images/projects/clickverse.webp", alt: "Clickverse Laravel blog homepage" },
-  { name: "Task Assistant", kind: "Task manager app", cat: "react", stack: "React.js · Vercel", tag: "Live site", href: "https://alnoman-task-assistant.vercel.app/", label: "Visit site", cover: "/assets/images/projects/grid/react-js-task-manager-cover.webp", full: "/assets/images/projects/react-js-task-manager.webp", alt: "Task Assistant React task manager app" },
-];
-
-/** Keep in step with the same number in lib/site/main.ts (applyCards). */
+/** The first FIRST_SHOWN projects are visible, the rest wait behind "Load more".
+    Keep in step with the same number in lib/site/main.ts (applyCards). */
 const FIRST_SHOWN = 6;
 
 /* PROJECT INDEX: ALL WORK (image-first card grid with search, category menu and quick look).

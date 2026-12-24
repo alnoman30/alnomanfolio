@@ -4,6 +4,9 @@
    while the song plays; when it is paused a slash is drawn across them
    (components/site/MusicIcon.tsx, styles/header-hero.css). The song loops.
 
+   The song goes on when you move to another page: its position is kept for this
+   browser tab. A browser that does not allow that carries on with the first click.
+
    To change the song, replace the file and the title / artist below.
    ========================================================================= */
 const SONG = {
@@ -22,7 +25,11 @@ export function initMusicPlayer(): void {
   audio.loop = true;
   audio.volume = 0.6;
 
+  // the icon stands still until someone reaches for it (it would replay on every page otherwise)
+  ["pointerenter", "focus", "click"].forEach((ev) => button.addEventListener(ev, () => button.classList.remove("is-fresh"), { once: true }));
+
   function setPlaying(on: boolean) {
+    if (on) button!.classList.remove("is-fresh");
     button!.classList.toggle("is-playing", on);
     button!.setAttribute("aria-pressed", on ? "true" : "false");
     button!.setAttribute("aria-label", on ? "Pause music" : "Play music");
@@ -34,19 +41,57 @@ export function initMusicPlayer(): void {
     if (p) p.catch(() => setPlaying(false));
   }
 
+  /* ---------- from page to page ---------- */
+  const KEY = "music-at"; // seconds; only there while the song plays, gone once the visitor pauses it
+  const keep = (at: string | null) => {
+    try {
+      if (at === null) sessionStorage.removeItem(KEY);
+      else sessionStorage.setItem(KEY, at);
+    } catch { /* storage is off: the song starts again by hand */ }
+  };
+  audio.addEventListener("timeupdate", () => { if (!audio.paused) keep(audio.currentTime.toFixed(2)); });
+  window.addEventListener("pagehide", () => audio.pause());
+  function pause() {
+    audio.pause();
+    keep(null);
+  }
+  function resume(from: number) {
+    audio.src = SONG.src;
+    audio.addEventListener("loadedmetadata", () => { audio.currentTime = from; }, { once: true });
+    const go = () => audio.play();
+    go().catch(() => {
+      setPlaying(false);
+      // not allowed without a click on this page: carry on with the first one
+      window.addEventListener("pointerdown", (e) => {
+        if (!button!.contains(e.target as Node) && audio.paused) go().catch(() => {});
+      }, { once: true });
+    });
+  }
+  try {
+    const at = sessionStorage.getItem(KEY);
+    if (at) resume(parseFloat(at) || 0);
+  } catch { /* storage is off */ }
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return; // back button, page kept in memory
+    try {
+      const at = sessionStorage.getItem(KEY);
+      if (at) resume(parseFloat(at) || 0);
+    } catch { /* storage is off */ }
+  });
+
   audio.addEventListener("play", () => setPlaying(true));
-  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("pause", () => setPlaying(!audio.paused)); // a late event can arrive after the song went on
   audio.addEventListener("error", () => setPlaying(false));
 
   button.addEventListener("click", () => {
     if (audio.paused) play();
-    else audio.pause();
+    else pause();
   });
 
   if ("mediaSession" in navigator) {
     try {
       navigator.mediaSession.setActionHandler("play", play);
-      navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+      navigator.mediaSession.setActionHandler("pause", pause);
       audio.addEventListener("play", () => {
         if ("MediaMetadata" in window) {
           navigator.mediaSession.metadata = new MediaMetadata({ title: SONG.title, artist: SONG.artist });

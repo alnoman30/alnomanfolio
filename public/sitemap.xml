@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://alnoman.vercel.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -95,9 +95,6 @@
       <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-with-red-car.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/noman-face.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/canvix-agency-reactjs-frontend.webp</image:loc>
     </image:image>
     <image:image>
@@ -110,28 +107,10 @@
       <image:loc>https://alnoman.vercel.app/assets/images/projects/aahari-restaurant-ordering-website.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/canvix-agency-reactjs-frontend.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/clickverse.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/laravel-ecommerce-ultras.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/openloop-ai-assistant-nextjs-app-cover.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/react-js-task-manager.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/reactjs-panto-furniture.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/syrah-wine-frontend-design.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://alnoman.vercel.app/assets/images/projects/covers/tormuz.webp</image:loc>
@@ -199,5 +178,98 @@
       <video:content_loc>https://alnoman.vercel.app/assets/images/gallery/friends-hangout.mp4</video:content_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/about</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/noman-about.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/Noman-final-deffence.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/alnomaan30-motorcycle-pink-sweater.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-hehe-holding-white-cat.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/noman-in-coxbazar-sea-beach.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/alnomaan30-friends-evening-chat.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/gallery/alnomaan30-maroon-kurta-mural.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/services</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/work</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/aahari-restaurant-ordering-website-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/memoryvault-ai-nextjs-app-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/tormuz-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/reactjs-panto-furniture-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/laravel-ecommerce-ultras-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/canvix-agency-reactjs-frontend-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/syrah-wine-frontend-design-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/clickverse-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alnoman.vercel.app/assets/images/projects/grid/react-js-task-manager-cover.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/tools</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/resume</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alnoman.vercel.app/contact</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

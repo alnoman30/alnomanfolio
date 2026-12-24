@@ -4,52 +4,7 @@
    Without JavaScript (or with reduced motion) the cards are a plain list. */
 
 import HeroMeteors from "./HeroMeteors";
-
-type Service = {
-  id: string; // file name of the clip and poster in /assets/services
-  name: string; // the service itself: already written in the clip, so on the card it is for screen readers and search only
-  title: [string, string]; // two lines on the card: what the client gets, never a repeat of the clip
-  desc: string;
-  tags: string[];
-};
-
-const SERVICES: Service[] = [
-  {
-    id: "figma",
-    name: "Figma to code",
-    title: ["Design in,", "site out"],
-    desc: "I turn your Figma designs into clean, responsive HTML, Tailwind CSS and JavaScript that looks right on every screen, with smooth animation where it helps.",
-    tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
-  },
-  {
-    id: "react",
-    name: "React interfaces",
-    title: ["Built to", "feel fast"],
-    desc: "Fast, component-based front ends with React and Tailwind CSS, for landing pages, dashboards and full web apps.",
-    tags: ["React", "Vite", "Tailwind CSS", "TypeScript"],
-  },
-  {
-    id: "laravel",
-    name: "Laravel back ends",
-    title: ["Behind", "the scenes"],
-    desc: "Full-stack features with Laravel, PHP and MySQL: product catalogues, carts and checkout, admin panels and blogs.",
-    tags: ["Laravel", "PHP", "MySQL"],
-  },
-  {
-    id: "shopify",
-    name: "Shopify stores",
-    title: ["Open for", "business"],
-    desc: "I set up and customise Shopify stores so your products look good and buying is quick and simple.",
-    tags: ["Shopify", "E-commerce"],
-  },
-  {
-    id: "ai",
-    name: "AI tools & automation",
-    title: ["Less", "busywork"],
-    desc: "I use AI tools and prompt engineering to speed up development, build AI features into web apps and take repetitive tasks off your plate.",
-    tags: ["AI tools", "Prompt engineering", "Automation"],
-  },
-];
+import { SERVICES } from "@/lib/services";
 
 export default function Services() {
   return (

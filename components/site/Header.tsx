@@ -1,7 +1,7 @@
 /* Header and menu panel.
    At the top of the page the header is a plain full-width bar with the links.
    Once you scroll it shrinks into a small glass island (logo, where you are,
-   Let's talk, menu). The menu opens the full-width bar again, blurs the page and
+   Let's talk, menu). The links come from lib/pages.ts. The menu opens the full-width bar again, blurs the page and
    draws a dark grid panel on the right (meteors run along the grid lines and the
    cells fill in behind them, menu-grid.ts).
    An icy light keeps travelling around the menu (IcyRing). The memoji opens the
@@ -12,25 +12,18 @@ import DoodleFace from "./DoodleFace";
 import IcyRing from "./IcyRing";
 import MusicIcon from "./MusicIcon";
 import HeroMeteors from "../sections/HeroMeteors";
-import type { DoodleName } from "@/lib/doodles";
 import { MEMOJI_AVATAR } from "@/lib/memojis";
+import { HOME, PAGES, pageOf } from "@/lib/pages";
 
-/* indent: how many grid columns the link moves to the right */
-const LINKS: { href: string; label: string; face: DoodleName; indent: number }[] = [
-  { href: "#about", label: "About", face: "star", indent: 1 },
-  { href: "#services", label: "Services", face: "smile", indent: 2 },
-  { href: "#work", label: "Work", face: "grumpy", indent: 0 },
-  { href: "#resume", label: "Resume", face: "laugh", indent: 2 },
-  { href: "#faq", label: "FAQ", face: "shy", indent: 3 },
-  { href: "#contact", label: "Contact", face: "star", indent: 1 },
-];
 const SOCIALS = [
   { href: "https://www.linkedin.com/in/abdullah-al-noman30/", label: "LinkedIn", icon: "i-linkedin" },
   { href: "https://github.com/alnoman30", label: "GitHub", icon: "i-github" },
   { href: "https://www.instagram.com/noman.hehe/", label: "Instagram", icon: "i-instagram" },
 ];
 
-export default function Header() {
+export default function Header({ path }: { path: string }) {
+  const here = pageOf(path) ?? HOME;
+  const home = here.href === HOME.href;
   return (
     <>
     <header className="nav">
@@ -41,19 +34,21 @@ export default function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={MEMOJI_AVATAR} width={144} height={144} alt="" draggable={false} />
           </button>
-          <a href="#home" className="nav__logo-text" aria-label="Abdullah Al Noman, home">Noman<span>.</span></a>
+          <a href={home ? "#home" : "/"} className="nav__logo-text" aria-label="Abdullah Al Noman, home">Noman<span>.</span></a>
         </div>
         <nav className="nav__links" aria-label="Main navigation">
           <IcyRing />
-          {LINKS.filter((l) => l.label !== "FAQ").map((l) => <a href={l.href} key={l.href}>{l.label}</a>)}
+          {PAGES.filter((p) => p.bar).map((p) => (
+            <a href={p.href} key={p.href} className={p.href === here.href ? "is-active" : undefined} aria-current={p.href === here.href ? "page" : undefined}>{p.label}</a>
+          ))}
         </nav>
-        {/* island only: the section you are in */}
+        {/* island only: the page you are on (on the home page: the section) */}
         <p className="nav__here" aria-hidden="true">
-          <DoodleFace name="star" />
-          <span data-nav-here="">Home</span>
+          <DoodleFace name={here.face} />
+          <span data-nav-here="">{here.label}</span>
         </p>
         <div className="nav__right">
-          <button id="music-toggle" className="music" type="button" aria-pressed="false" aria-label="Play music">
+          <button id="music-toggle" className="music is-fresh" type="button" aria-pressed="false" aria-label="Play music">
             <MusicIcon />
           </button>
           <button id="talk-toggle" className="btn btn--accent btn--small" type="button" data-magnetic="" aria-haspopup="dialog" aria-expanded="false" aria-controls="talk"><span className="btn__label">Let's talk</span></button>
@@ -79,8 +74,8 @@ export default function Header() {
             </defs>
           </svg>
           <nav className="menu__links" aria-label="Full menu">
-            {LINKS.map((l) => (
-              <a href={l.href} key={l.href} data-face={l.face} style={{ "--in": l.indent }}>
+            {PAGES.map((l) => (
+              <a href={l.href} key={l.href} data-face={l.face} style={{ "--in": l.indent }} aria-current={l.href === here.href ? "page" : undefined}>
                 <span className="menu__mask"><span className="menu__t">{l.label}</span></span>
                 <DoodleFace name={l.face} />
               </a>
@@ -96,7 +91,7 @@ export default function Header() {
             ))}
           </div>
           {/* big face: looks at the pointer and takes the expression of the link you are on */}
-          <DoodleFace name="star" className="menu__face" />
+          <DoodleFace name={here.face} className="menu__face" />
         </div>
       </div>
     </div>

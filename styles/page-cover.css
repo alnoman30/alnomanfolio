@@ -1,0 +1,48 @@
+/* ==========================================================================
+   PAGE TRANSITION  (components/site/PageCover.tsx, lib/site/page-cover.ts)
+   .cover-on    the grid is on the screen (set before the first paint of a page)
+   .cover-live  the canvas draws it; without this class it is plain CSS, looking the same
+   .is-covered  the page cannot be used yet: the header waits in its quiet, full-width state
+   ========================================================================== */
+.cover { --cell: 88px; position: fixed; inset: 0; z-index: 97; visibility: hidden; overflow: hidden; color: var(--bone); }
+@media (max-width: 900px) { .cover { --cell: 64px; } }
+.cover-on .cover { visibility: visible; }
+.cover-on:not(.cover-live) .cover {
+  background:
+    linear-gradient(rgba(214, 227, 255, .075) 1px, transparent 1px) center top / var(--cell) var(--cell),
+    linear-gradient(90deg, rgba(214, 227, 255, .075) 1px, transparent 1px) center top / var(--cell) var(--cell),
+    var(--ink);
+}
+.cover__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-on .loader { display: none; } /* coming from another page: the grid is the opening, not the preloader */
+/* under the grid, like the rest of the page (the header alone stays above it) */
+.cover-on .wchat, .cover-on .progress { z-index: 96; }
+/* the page keeps its scrollbar, so nothing jumps sideways when the grid comes or goes; Lenis stops the wheel */
+html.cover-on.lenis-stopped { overflow: clip visible; }
+html.cover-on body.is-loading { overflow: visible; }
+
+/* the header stays where it is from one page to the next */
+.is-covered .nav { transform: none; }
+.is-covered .nav .nav__bar { width: 100%; padding: 0; --nav-fg: #f4f5f3; --nav-line: rgba(244, 245, 243, .24); --nav-dot: var(--g-ice); }
+.is-covered .nav .nav__bar::before, .is-covered .nav .nav__bar > .icy { opacity: 0; }
+.is-covered .nav .nav__here { opacity: 0; visibility: hidden; }
+.is-covered .nav .nav__links { opacity: 0; scale: .8; visibility: hidden; pointer-events: none; transition: opacity .25s, scale .6s var(--ease), visibility 0s .3s; }
+.is-covered body.menu-open .nav__burger span:first-child { top: 18px; transform: none; } /* left from the open menu: the cross turns back into lines */
+.is-covered body.menu-open .nav__burger span:last-child { top: 26px; right: 19px; transform: none; }
+.is-covered .menu__links a, .is-covered .menu__social, .is-covered .menu__face { transition: opacity .3s; opacity: 0; }
+
+/* ---------- The big page name (title of the inner pages, components/pages/PageHead.tsx) ---------- */
+.bigword {
+  --bw: clamp(76px, 15.5vw, 262px);
+  position: absolute; left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); top: clamp(112px, 17svh, 176px);
+  display: flex; align-items: center; gap: .2em; margin: 0;
+  font-family: var(--f-head); font-weight: 400; font-size: var(--bw); line-height: 1; letter-spacing: -.035em; white-space: nowrap;
+}
+.bigword__mask { display: block; overflow: hidden; padding: .04em .06em .2em .04em; margin: -.04em -.06em -.2em -.04em; }
+.bigword__t {
+  display: block; padding-bottom: .2em; margin-bottom: -.2em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 48%, rgba(122, 158, 255, .5)), linear-gradient(90deg, #ffffff 0%, #e4edff 40%, var(--g-ice) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.bigword__face { font-size: .5em; margin-top: .22em; }
+@media (max-width: 900px) { .bigword { --bw: clamp(64px, 21.5vw, 150px); top: 108px; } }

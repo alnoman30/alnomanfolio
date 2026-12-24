@@ -1,7 +1,8 @@
 /* FOOTER */
+import { PAGES } from "@/lib/pages";
 import RowMeteor from "../sections/RowMeteor";
 
-export default function Footer() {
+export default function Footer({ path }: { path: string }) {
   return (
     <>
     {/* meteors on the footer's top border; outside the footer because it clips its content */}
@@ -27,12 +28,9 @@ export default function Footer() {
       <div className="footer__bottom">
         <p>{"© "}<span data-year="">2026</span>{" Abdullah Al Noman. All rights reserved."}</p>
         <nav className="footer__nav" aria-label="Footer navigation">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#resume">Resume</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
+          {PAGES.map((p) => (
+            <a href={p.href} key={p.href} aria-current={p.href === path ? "page" : undefined}>{p.label}</a>
+          ))}
         </nav>
         <div className="footer__social">
           <a className="icon-link" href="https://www.linkedin.com/in/abdullah-al-noman30/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>

@@ -1,27 +1,45 @@
-import WorkPage from "@/components/pages/WorkPage";
 import SiteShell from "@/components/site/SiteShell";
-import { pageJsonLd, pageMeta } from "@/lib/page-meta";
-import { PROJECTS } from "@/lib/projects";
+import structuredData from "@/lib/structured-data.json";
 
-const SEO = {
-  path: "/work",
-  title: "Work and Projects | Abdullah Al Noman, Web Developer",
-  description:
-    "Ten projects by Abdullah Al Noman: a restaurant ordering website, two AI apps, Laravel builds and front ends in React and Tailwind CSS. With live sites and source code.",
-} as const;
+import Hero from "@/components/sections/Hero";
+import Marquee from "@/components/sections/Marquee";
+import About from "@/components/sections/About";
+import Services from "@/components/sections/Services";
+import Toss from "@/components/sections/Toss";
+import FeaturedWork from "@/components/sections/FeaturedWork";
+import AllWork from "@/components/sections/AllWork";
+import Resume from "@/components/sections/Resume";
+import Gallery from "@/components/sections/Gallery";
+import Faq from "@/components/sections/Faq";
+import Contact from "@/components/sections/Contact";
 
-export const metadata = pageMeta(SEO);
-
-const list = {
-  "@type": "ItemList",
-  name: "Projects by Abdullah Al Noman",
-  itemListElement: PROJECTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: p.href })),
-};
-
-export default function Page() {
+/* Home page ("/"). Title, description and share card come from app/layout.tsx.
+   The Work page is app/work/page.tsx: every page.tsx has the same file name, so check the folder before replacing one. */
+export default function Home() {
   return (
-    <SiteShell path={SEO.path} jsonLd={pageJsonLd(SEO, "Work", "CollectionPage", { mainEntity: list })}>
-      <WorkPage />
-    </SiteShell>
+    <>
+      {/* hero photo: the LCP image, fetched before anything else */}
+      <link
+        rel="preload"
+        href="/assets/images/noman-main-hero.webp?v=3"
+        as="image"
+        fetchPriority="high"
+        imageSrcSet="/assets/images/noman-main-hero-800.webp?v=3 800w, /assets/images/noman-main-hero.webp?v=3 1127w"
+        imageSizes="(max-width: 900px) min(100vw, 520px), min(96vh, 64vw)"
+      />
+      <SiteShell path="/" jsonLd={structuredData}>
+        <Hero />
+        <Marquee />
+        <About />
+        <Services />
+        <Toss />
+        <FeaturedWork />
+        <AllWork />
+        <Resume />
+        <Gallery />
+        <Faq />
+        <Contact />
+      </SiteShell>
+    </>
   );
 }

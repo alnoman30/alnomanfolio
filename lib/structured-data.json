@@ -155,6 +155,13 @@
           "item": {
             "@id": "https://alnoman.vercel.app/#project-aahari"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-lintel"
+          }
         }
       ]
     },
@@ -292,6 +299,18 @@
       "description": "A multi-page wine shop website front end with a brand story, product grid, events, a deal-of-the-week countdown and a latest-news slider, hosted on GitHub Pages.",
       "url": "https://alnoman30.github.io/Syrah_frontend_design/",
       "image": "https://alnoman.vercel.app/assets/images/projects/syrah-wine-frontend-design.webp",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://alnoman.vercel.app/#project-lintel",
+      "name": "Lintel Real Estate Website",
+      "alternateName": "Lintel",
+      "description": "A six-page real estate website front end built with HTML, Tailwind CSS v4, GSAP, Splide.js and Lenis, with a filterable list of homes, saved homes and a details page for every property, hosted on GitHub Pages.",
+      "url": "https://alnoman30.github.io/Lintel-Real-estate/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/lintel-real-estate-website.webp",
       "author": {
         "@id": "https://alnoman.vercel.app/#person"
       }

@@ -23,6 +23,7 @@ The tools also use SVGO, pdf.js, pdf-lib, highlight.js, jSquash (WebP) and fflat
 | Aahari, restaurant ordering website with admin panel | React, Laravel 12, Tailwind CSS | [Live site](https://aahari.vercel.app/) |
 | OpenLoop, AI personal assistant for unfinished tasks | Next.js, Supabase, Gemini AI | [Live app](https://openloop-alnoman.vercel.app/) |
 | MemoryVault AI, document vault with AI chat | Next.js, Supabase, Gemini AI | [Live app](https://memoryvault-ai-alnoman30s-projects.vercel.app/) |
+| Lintel, real estate website | HTML, Tailwind CSS v4, GSAP | [Live site](https://alnoman30.github.io/Lintel-Real-estate/) |
 | Tormuz, startup agency website | HTML, Tailwind CSS v4, Vite | [Live site](https://alnoman30.github.io/Tormuz/) |
 | Panto, furniture store website | React.js | [Live site](https://alnoman-panto-design.vercel.app/) |
 | Ultras, e-commerce website | Laravel, PHP | [Code](https://github.com/alnoman30/Ultras-Ecommerce-Fullstack-Laravel) |

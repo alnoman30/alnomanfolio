@@ -18,7 +18,7 @@ export default function AllWork() {
         <div>
           <p className="eyebrow">Project index</p>
           <h2 className="title split" id="index-title">{"All "}<span className="serif">work</span></h2>
-          <p className="hand-note"><span className="hand" style={{ "--r": "3deg" }}>10 builds and counting</span></p>
+          <p className="hand-note"><span className="hand" style={{ "--r": "3deg" }}>{`${PROJECTS.length} builds and counting`}</span></p>
         </div>
         <div className="allwork__tools">
           <SearchField label="Search projects" data-tsearch="" />

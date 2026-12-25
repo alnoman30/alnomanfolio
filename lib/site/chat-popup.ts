@@ -281,7 +281,7 @@ export function initChatPopup(): void {
       return '<a href="' + w.url + '" target="_blank" rel="noopener"><b>' + esc(w.name) + "</b><span>" + esc(w.type) + "</span>" + ICON.arrow + "</a>";
     }).join(""));
     say("A few things I built, all live:", list);
-    say('There are 10 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
+    say('There are 11 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
     chips([{ label: "Start a project", go: project, primary: true }, back()]);
   }
   function hiring() {

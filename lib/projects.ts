@@ -69,6 +69,14 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    name: "Lintel", kind: "Real estate website", cat: "html", stack: "HTML · Tailwind CSS v4 · GSAP", tag: "Live site",
+    href: "https://alnoman30.github.io/Lintel-Real-estate/", label: "Visit site",
+    cover: `${DIR}/grid/lintel-real-estate-website-cover.webp?v=1`, full: `${DIR}/lintel-real-estate-website.webp`,
+    alt: "Lintel real estate website homepage",
+    group: "front",
+    desc: "A six-page real estate website where you can filter homes, save the ones you like and open each one, with GSAP animation on scroll.",
+  },
+  {
     name: "Tormuz", kind: "Startup agency website", cat: "html", stack: "HTML · Tailwind CSS v4 · Vite", tag: "Live site",
     href: "https://alnoman30.github.io/Tormuz/", label: "Visit site",
     cover: `${DIR}/grid/tormuz-cover.webp?v=2`, full: `${DIR}/tormuz.webp`,

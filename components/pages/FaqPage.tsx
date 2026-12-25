@@ -15,7 +15,7 @@ export default function FaqPage() {
         lead="What people ask before we start. Can't find your question? Just ask me."
         actions={<a href="/contact" className="btn btn--accent" data-magnetic=""><span className="btn__label">Ask a question</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>}
       >
-        <JumpList label="Questions by topic" items={FAQ.map((g) => ({ href: `#${g.id}`, text: g.title, side: <span className="jump__n">{g.items.length}</span> }))} />
+        <JumpList label="Questions by topic" items={FAQ.map((g) => ({ href: `#${g.id}`, text: g.title }))} />
       </PageHead>
 
       <section className="section qa" data-theme="light" aria-label="Questions and answers" data-qa="">

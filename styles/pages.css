@@ -38,7 +38,6 @@
 .jump a:hover { padding-left: 14px; color: var(--g-ice); }
 .jump .pill__icon { width: 40px; height: 40px; }
 .jump .pill__icon svg { width: 22px; height: 22px; }
-.jump__n { font-family: var(--f-head); font-size: 1.35em; font-weight: 400; line-height: 1; color: var(--accent-text); }
 
 /* shared: a big word on the left, its meaning on the right */
 .rows { margin: clamp(36px, 4.5vw, 68px) 0 0; }
@@ -64,12 +63,12 @@
 /* the way on: the next page, set like a link in the menu panel */
 .pnext { --cell: 88px; position: relative; margin-top: clamp(60px, 8vw, 120px); overflow: hidden; border-top: 1px solid var(--line); }
 .pnext a {
-  position: relative; display: block; box-sizing: border-box; padding: clamp(40px, 5vw, 76px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(48px, 6vw, 92px);
+  position: relative; display: block; box-sizing: border-box; padding: clamp(24px, 2.2vw, 36px) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(28px, 2.5vw, 42px);
   background-image: linear-gradient(rgba(214, 227, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(214, 227, 255, .05) 1px, transparent 1px);
   background-size: var(--cell) var(--cell); background-position: center top;
 }
-.pnext__k { display: block; margin-bottom: 8px; font-size: clamp(16px, 1.3vw, 20px); font-weight: 600; color: var(--bone-2); }
-.pnext__w { display: inline-flex; align-items: center; gap: .24em; font-family: var(--f-head); font-size: clamp(64px, 12vw, 210px); line-height: 1.04; letter-spacing: -.03em; transition: translate .7s var(--ease), color .4s; }
+.pnext__k { display: block; margin-bottom: 4px; font-size: clamp(15px, 1vw, 17px); font-weight: 600; color: var(--bone-2); }
+.pnext__w { display: inline-flex; align-items: center; gap: .24em; font-family: var(--f-head); font-size: clamp(44px, 4.8vw, 84px); line-height: 1.04; letter-spacing: -.03em; transition: translate .7s var(--ease), color .4s; }
 .pnext__w .dface { font-size: .5em; margin-top: .2em; transition: scale .5s var(--ease), rotate .5s var(--ease); }
 .pnext a::before { content: ""; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(86, 97, 255, .34), rgba(86, 97, 255, 0) 80%); transition: opacity .45s var(--ease); }
 .pnext a > * { position: relative; }

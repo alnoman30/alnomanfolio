@@ -52,7 +52,7 @@ export default function WorkPage() {
       >
         <JumpList
           label="Projects on this page"
-          items={GROUPS.map((g) => ({ href: `#${g.id}`, text: g.jump, side: <span className="jump__n">{of(g.group).length}</span> }))}
+          items={GROUPS.map((g) => ({ href: `#${g.id}`, text: g.jump }))}
         />
       </PageHead>
 

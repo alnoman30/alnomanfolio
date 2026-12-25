@@ -13,9 +13,8 @@ export default function FeaturedWork() {
           <article className="pcard" data-cursor="Visit">
             <a href="https://aahari.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
               <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/aahari-restaurant-ordering-website-cover.webp" alt="Aahari restaurant ordering website by Abdullah Al Noman, home page and admin dashboard" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__cover" src="/assets/images/projects/covers/aahari-restaurant-ordering-website-cover.webp?v=2" alt="Aahari restaurant ordering website by Abdullah Al Noman, home page and admin dashboard" width="1200" height="900" loading="lazy" decoding="async" />
                 <img className="pcard__full" data-src="/assets/images/projects/aahari-restaurant-ordering-website.webp" alt="" aria-hidden="true" />
-                <span className="pcard__shade" aria-hidden="true" />
                 <span className="pcard__tag">Live site</span>
               </div>
               <div className="pcard__meta"><span>Restaurant ordering website</span><span>React · Laravel 12 · Tailwind CSS</span></div>
@@ -29,9 +28,8 @@ export default function FeaturedWork() {
           <article className="pcard" data-cursor="Visit">
             <a href="https://openloop-alnoman.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
               <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/openloop-ai-assistant-nextjs-app-cover.webp" alt="OpenLoop AI personal assistant app by Abdullah Al Noman" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__cover" src="/assets/images/projects/covers/openloop-ai-assistant-nextjs-app-cover.webp?v=2" alt="OpenLoop AI personal assistant app by Abdullah Al Noman" width="1200" height="900" loading="lazy" decoding="async" />
                 <img className="pcard__full" data-src="/assets/images/projects/openloop-ai-assistant-nextjs-app.webp" alt="" aria-hidden="true" />
-                <span className="pcard__shade" aria-hidden="true" />
                 <span className="pcard__tag">Live app</span>
               </div>
               <div className="pcard__meta"><span>AI personal assistant app</span><span>Next.js · Supabase · Gemini AI</span></div>
@@ -45,9 +43,8 @@ export default function FeaturedWork() {
           <article className="pcard" data-cursor="Visit">
             <a href="https://memoryvault-ai-alnoman30s-projects.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
               <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp" alt="MemoryVault AI document vault app by Abdullah Al Noman" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__cover" src="/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp?v=2" alt="MemoryVault AI document vault app by Abdullah Al Noman" width="1200" height="900" loading="lazy" decoding="async" />
                 <img className="pcard__full" data-src="/assets/images/projects/memoryvault-ai-nextjs-app.webp" alt="" aria-hidden="true" />
-                <span className="pcard__shade" aria-hidden="true" />
                 <span className="pcard__tag">Live app</span>
               </div>
               <div className="pcard__meta"><span>AI document vault app</span><span>Next.js · Supabase · Gemini AI</span></div>
@@ -61,9 +58,8 @@ export default function FeaturedWork() {
           <article className="pcard" data-cursor="Visit">
             <a href="https://alnoman30.github.io/Tormuz/" target="_blank" rel="noopener noreferrer" className="pcard__link">
               <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/tormuz.webp" alt="Tormuz startup agency website homepage" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__cover" src="/assets/images/projects/covers/tormuz.webp?v=2" alt="Tormuz startup agency website homepage" width="1200" height="900" loading="lazy" decoding="async" />
                 <img className="pcard__full" data-src="/assets/images/projects/tormuz.webp" alt="" aria-hidden="true" />
-                <span className="pcard__shade" aria-hidden="true" />
                 <span className="pcard__tag">Live site</span>
               </div>
               <div className="pcard__meta"><span>Startup agency website</span><span>HTML · Tailwind CSS v4 · Vite</span></div>

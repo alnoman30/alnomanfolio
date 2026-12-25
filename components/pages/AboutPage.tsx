@@ -16,7 +16,7 @@ const STORY: Chapter[] = [
   {
     title: "Then I wondered what happens after the click",
     text: "A page can look finished and still do nothing. Someone has to take the order, save it and show it to the owner, so I learned React, Next.js, Laravel and MySQL. Ultras became a full online store, and Clickverse a blog with its own dashboard. Aahari brought it all together: guests order food, book a table and follow their delivery, and the restaurant runs everything from one panel.",
-    img: "/assets/images/projects/grid/aahari-restaurant-ordering-website-cover.webp",
+    img: "/assets/images/projects/grid/aahari-restaurant-ordering-website-cover.webp?v=2",
     alt: "Menu page of Aahari, the restaurant ordering website Noman built",
     w: 1920, h: 1200,
     note: "Aahari, built end to end",
@@ -24,7 +24,7 @@ const STORY: Chapter[] = [
   {
     title: "Now some of my apps answer back",
     text: "AI helps me build and test faster, but I like it best inside the product. OpenLoop remembers what you promised, what you owe and what you are still waiting for. MemoryVault AI has read all your documents, and shows you the exact page its answer comes from. You can talk to both in Bangla or English.",
-    img: "/assets/images/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp",
+    img: "/assets/images/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp?v=2",
     alt: "OpenLoop, the AI personal assistant Noman built",
     w: 1920, h: 1200,
     note: "OpenLoop, my AI assistant",

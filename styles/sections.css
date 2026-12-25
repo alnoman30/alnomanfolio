@@ -160,8 +160,6 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .pcard.is-scrolling .pcard__full { opacity: 1; object-position: 50% 100%; transition: opacity .5s, object-position var(--dur, 6s) linear .25s; }
 .pcard.is-scrolling .pcard__cover { opacity: 0; }
 .pcard__tag { position: absolute; left: 16px; top: 16px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bone); font-size: 12px; font-weight: 700; }
-.pcard__shade { position: absolute; inset: auto 0 0 0; height: 40%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgba(18, 18, 18, .5)); transition: opacity .4s; }
-.pcard__link:hover .pcard__shade { opacity: 0; }
 .pcard__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--mute); }
 .pcard__title { margin: 6px 0 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; transition: color .3s; }
 .pcard__link:hover .pcard__title { color: var(--accent-text); }

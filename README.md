@@ -60,7 +60,7 @@ public/assets/       images, fonts, sounds, résumé
 ### Add a tool
 
 1. Put `<slug>.mp4` (square clip) and `<slug>.webp` (its thumbnail, the frame at 2.5s) in `public/assets/tools`.
-2. Add one line to the `TOOLS` list in `lib/tools.ts`. The order there is the order of the cards; the first four are on the home page.
+2. Add one line to the `TOOLS` list in `lib/tools.ts`; `find` holds extra words for the search box on `/tools`. The order there is the order of the cards; the first four are on the home page.
 3. Build the tool in `components/tools/<Name>.tsx` from the parts in `ui.tsx`, and add it to `components/tools/ToolApp.tsx`.
 4. Write the texts of its page in `lib/tool-content.ts` (how it works, how to, features, questions, SEO title and description).
 5. Add one `<url>` to `public/sitemap.xml`.

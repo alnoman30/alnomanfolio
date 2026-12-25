@@ -21,6 +21,7 @@ import { initServiceStack } from "@/lib/site/service-stack";
 import { initInnerPages } from "@/lib/site/inner-pages";
 import { initTextRoll } from "@/lib/site/text-roll";
 import { initToolCards } from "@/lib/site/tool-cards";
+import { initToolSearch } from "@/lib/site/tool-search";
 import { onWindowLoad } from "@/lib/site/ready";
 
 declare global {
@@ -67,6 +68,7 @@ export default function SiteScripts() {
     initServiceStack();
     initInnerPages();
     initToolCards();
+    initToolSearch();
     initTextRoll();
 
     // the gallery is not needed for the first screen: load it after the page

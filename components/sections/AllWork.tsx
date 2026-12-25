@@ -1,5 +1,6 @@
 import CategorySelect from "./CategorySelect";
 import HeroMeteors from "./HeroMeteors";
+import SearchField from "@/components/site/SearchField";
 import { PROJECTS } from "@/lib/projects";
 
 /** The first FIRST_SHOWN projects are visible, the rest wait behind "Load more".
@@ -20,13 +21,7 @@ export default function AllWork() {
           <p className="hand-note"><span className="hand" style={{ "--r": "3deg" }}>10 builds and counting</span></p>
         </div>
         <div className="allwork__tools">
-          <label className="tsearch">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            {" "}
-            <span className="visually-hidden">Search projects</span>
-            {" "}
-            <input type="search" placeholder="Search projects" autoComplete="off" data-tsearch="" />
-          </label>
+          <SearchField label="Search projects" data-tsearch="" />
           <CategorySelect />
         </div>
       </div>

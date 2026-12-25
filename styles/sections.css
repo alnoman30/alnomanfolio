@@ -190,10 +190,23 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 .allwork__tools { display: flex; align-items: center; gap: 10px; }
 
 .tsearch { position: relative; display: flex; align-items: center; width: 320px; max-width: 100%; height: 48px; border-radius: 999px; background: var(--bone); color: #1e1e1e; }
-.tsearch svg { position: absolute; left: 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .6; pointer-events: none; }
-.tsearch input { width: 100%; height: 100%; padding: 0 20px 0 46px; border: 0; border-radius: inherit; background: transparent; color: inherit; font: 500 15px/1 var(--f-body); outline: none; }
+.tsearch__glass { position: absolute; left: 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .6; pointer-events: none; }
+.tsearch input { width: 100%; height: 100%; padding: 0 50px 0 46px; border: 0; border-radius: inherit; background: transparent; color: inherit; font: 500 15px/1 var(--f-body); outline: none; }
 .tsearch input::placeholder { color: #6b6c68; }
 .tsearch:focus-within { box-shadow: 0 0 0 3px rgba(86, 97, 255, .55); }
+/* clear button: a soft round one of our own instead of the browser's blue cross; turns like the round arrows of the site */
+.tsearch input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; appearance: none; }
+.tsearch__clear { position: absolute; right: 9px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(30, 30, 30, .09); color: #1e1e1e;
+  transition: opacity .25s, visibility .25s, scale .4s var(--ease), background .3s, color .3s; }
+.tsearch__clear::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; } /* easier to hit with a finger */
+.tsearch__clear svg { pointer-events: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; transition: rotate .45s var(--ease); }
+.tsearch__clear:hover { background: #1e1e1e; color: #fff; }
+.tsearch__clear:hover svg { rotate: 90deg; }
+.tsearch__clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tsearch input:placeholder-shown ~ .tsearch__clear { opacity: 0; visibility: hidden; scale: .5; }
+/* like in the field itself, the browser's own cursor shows here: the big circle of ours would cover the button */
+html.has-cursor .tsearch__clear { cursor: pointer !important; }
+html:has(.tsearch__clear:hover) .cursor { opacity: 0; }
 
 .tcat { position: relative; }
 /* category filter: Liquid Glass select (components/sections/CategorySelect.tsx).

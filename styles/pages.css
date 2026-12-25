@@ -240,6 +240,14 @@ html.anim .ghub__card.is-in .ghub__cat { clip-path: inset(0); transition: clip-p
 /* ---------- Tools (the cards: styles/sections.css, "Tools") ---------- */
 .phead:has(+ .shelf) { min-height: 0; }
 .shelf { padding-top: clamp(20px, 3vw, 48px); }
+/* search box, on the right of the head: the pill of the project search (.tsearch in sections.css), a little bigger */
+.toolfind { display: block; width: 100%; max-width: 420px; margin-left: auto; }
+.toolfind .tsearch { width: 100%; height: 56px; }
+.toolfind .tsearch__glass { left: 22px; }
+.toolfind .tsearch__clear { right: 11px; width: 34px; height: 34px; }
+.toolfind .tsearch input { padding: 0 58px 0 52px; font-size: 16px; } /* under 16px an iPhone zooms in on the field */
+.shelf__empty { margin-top: 0; }
+@media (min-width: 901px) { .phead:has(+ .shelf) { padding-bottom: clamp(44px, 6svh, 72px); } } /* the cards follow, so no extra room for the chat button */
 
 /* ---------- One tool (components/pages/ToolPage.tsx; the tool itself: tool-ui.css) ---------- */
 .onetool { --cell: 88px; position: relative; box-sizing: border-box; min-height: 100svh; padding: clamp(112px, 14svh, 140px) var(--gutter) clamp(64px, 7vw, 110px); }
@@ -368,7 +376,7 @@ html.anim .ghub__card.is-in .ghub__cat { clip-path: inset(0); transition: clip-p
 @media (max-width: 900px) {
   .phead { --cell: 64px; --bw: clamp(64px, 21.5vw, 150px); --bw-top: 108px; min-height: 0; padding-top: calc(var(--bw-top) + var(--bw) * 1.12 + 28px); padding-bottom: 48px; }
   .phead__row, .rows__row, .now, .chapter, .chapter:nth-child(even), .sv, .qa, .ct, .cv__part, .guide__part, .onetool__in { grid-template-columns: minmax(0, 1fr); }
-  .jump { max-width: none; }
+  .jump, .toolfind { max-width: none; }
   .pnext, .onetool { --cell: 64px; }
 
   .portrait { width: min(76vw, 360px); margin: 8px auto 0; }

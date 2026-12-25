@@ -95,7 +95,6 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
   display: flex; flex-direction: column;
   /* brand blue: breaks up the dark sections around it. --line is the grid colour on blue */
   --cell: 88px; --line: rgba(255, 255, 255, .2); color: #ffffff;
-  --select-bg: rgba(185, 208, 255, .99); --select-text: #1e1e1e; /* purple would vanish on purple: ice here */
   background: radial-gradient(120% 95% at 100% 0%, var(--g-sky) 0%, var(--g-soft) 12%, var(--g-base) 32%, var(--g-deep) 64%, var(--g-navy) 100%);
 }
 /* grid + meteors, same look as the hero and services (HeroMeteors.tsx) */

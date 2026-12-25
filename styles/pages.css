@@ -46,18 +46,21 @@
 .rows dt { font-family: var(--f-head); font-size: clamp(34px, 4.4vw, 74px); line-height: 1.02; letter-spacing: -.025em; }
 .rows dd { margin: 0; max-width: 34em; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; color: var(--bone-2); }
 
-/* the blue panel, same as "Everything your website needs" on the home page */
+/* the ice panel: the light steps of the site's blue (same family as the contact card), dark text on it */
 .now {
-  position: relative; margin: 0 clamp(8px, 1.5vw, 24px); padding: clamp(40px, 5.4vw, 88px) calc(var(--gutter) - clamp(8px, 1.5vw, 24px) + 8px); border-radius: clamp(26px, 3.2vw, 52px); color: #ffffff;
+  position: relative; margin: 0 clamp(8px, 1.5vw, 24px); padding: clamp(40px, 5.4vw, 88px) calc(var(--gutter) - clamp(8px, 1.5vw, 24px) + 8px); border-radius: clamp(26px, 3.2vw, 52px); color: #1e1e1e;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 90px); align-items: start;
-  background: radial-gradient(120% 95% at 100% 0%, var(--g-sky) 0%, var(--g-soft) 12%, var(--g-base) 32%, var(--g-deep) 64%, var(--g-navy) 100%);
-  --select-bg: rgba(185, 208, 255, .99); --select-text: #1e1e1e;
+  background:
+    radial-gradient(70% 120% at 100% 0%, #ffffff 0%, transparent 70%),
+    radial-gradient(60% 110% at 26% 0%, #e4edff 0%, transparent 72%),
+    radial-gradient(80% 110% at 0% 100%, #8fb4ff 0%, transparent 72%),
+    var(--g-ice);
 }
 .now__title { margin: 0; font-family: var(--f-head); font-weight: 400; font-size: clamp(42px, 5vw, 86px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 .now__list { margin: 0; }
-.now__list > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .26); }
+.now__list > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid rgba(30, 30, 30, .2); }
 .now__list > div:last-child { padding-bottom: 0; }
-.now__list dt { font-size: 15px; font-weight: 600; line-height: 1.6; color: rgba(255, 255, 255, .84); }
+.now__list dt { font-size: 15px; font-weight: 600; line-height: 1.6; color: rgba(30, 30, 30, .78); }
 .now__list dd { margin: 0; font-size: clamp(18px, 1.5vw, 23px); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
 
 /* the way on: the next page, set like a link in the menu panel */
@@ -156,7 +159,6 @@ html.anim .steps__stage:not(.is-on) .steps__line { stroke-dashoffset: 100; }
   --mx: 50%; --my: 0px;
   position: relative; box-sizing: border-box; height: 100%; padding: clamp(24px, 1.9vw, 32px) clamp(20px, 1.75vw, 30px); overflow: hidden; isolation: isolate; border: 1px solid var(--g-base); border-radius: 6px; color: #ffffff;
   box-shadow: 0 40px 60px -36px rgba(47, 43, 168, .55); transition: box-shadow .6s var(--ease);
-  --select-bg: rgba(185, 208, 255, .99); --select-text: #1e1e1e;
 }
 /* the blurred colours inside the glass, drifting slowly */
 .step__card::before { content: ""; position: absolute; inset: -32%; z-index: -2; background: var(--glass); filter: blur(26px); animation: step-drift 13s ease-in-out calc(var(--i) * -3s) infinite alternate paused; }
@@ -212,7 +214,7 @@ html.anim .steps__stage:not(.is-on) .steps__line { stroke-dashoffset: 100; }
 
 /* More on GitHub: a flat card with a pixel cat (components/pages/PixelCat.tsx), and a word from Noman next to it */
 .ghub { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: clamp(36px, 5.1vw, 92px); align-items: center; margin-top: clamp(84px, 10vw, 150px); padding-block: clamp(64px, 6.2vw, 104px); }
-.ghub__card { position: relative; display: block; box-sizing: border-box; padding: clamp(28px, 2.5vw, 45px) clamp(26px, 2.55vw, 46px); border-radius: 20px; background: var(--g-ice); color: #14161f; --select-text: #ffffff; }
+.ghub__card { position: relative; display: block; box-sizing: border-box; padding: clamp(28px, 2.5vw, 45px) clamp(26px, 2.55vw, 46px); border-radius: 20px; background: var(--g-ice); color: #14161f; }
 .ghub__tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 7px; border: 1.3px solid currentColor; border-radius: 999px; font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; transition: background .3s, color .3s, border-color .3s; }
 .ghub__tag svg { width: 14px; height: 14px; transition: translate .35s var(--ease); }
 .ghub__card h2 { margin: 20px 0 10px; font-size: clamp(34px, 3vw, 54px); font-weight: 600; line-height: 1.06; letter-spacing: -.045em; }

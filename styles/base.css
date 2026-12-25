@@ -38,10 +38,12 @@
   --accent-text: #a3afff;   /* blue used as text on charcoal */
   --accent-2-text: var(--g-ice);
   --on-accent: #ffffff;     /* text on accent fills */
-  /* Selected text: brand purple behind, white on top, in every section (light ones too).
+  /* Selected text: purple behind, the site's charcoal on top, the same in every section.
+     A lighter step of the brand purple, so the dark text stays readable on it and it still
+     shows on the purple panels. Written out, not var(--ink): light sections swap that to white.
      .99 on purpose: browsers wash out a fully opaque selection colour. */
-  --select-bg: rgba(86, 97, 255, .99); /* --g-base */
-  --select-text: #ffffff;
+  --select-bg: rgba(133, 138, 255, .99);
+  --select-text: #1e1e1e;
   --grad: linear-gradient(100deg, var(--g-ice), var(--g-sky), var(--g-base), var(--g-deep));
   --grad-loop: linear-gradient(110deg, var(--g-soft), var(--g-base), var(--g-deep), var(--g-base), var(--g-soft));
   --grad-text: linear-gradient(90deg, var(--g-ice) 0%, var(--g-sky) 32%, var(--g-base) 100%); /* accent words in titles */
@@ -106,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* text-fill: gradient titles paint their letters transparent, so the fill has to be set as well */
 ::selection { background: var(--select-bg); color: var(--select-text); -webkit-text-fill-color: var(--select-text); text-shadow: none; }
 /* pictures get a light tint of the same purple, so they stay visible inside a selection */
-img::selection, video::selection, svg::selection, canvas::selection { background: rgba(86, 97, 255, .35); }
+img::selection, video::selection, svg::selection, canvas::selection { background: rgba(133, 138, 255, .35); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .visually-hidden {

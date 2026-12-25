@@ -263,19 +263,24 @@ html.has-cursor :is(input:not([type=button]):not([type=submit]):not([type=checkb
 .cursor.is-visible.is-field .cursor__dot, .cursor.is-visible.is-field .cursor__ring { opacity: 0; }
 
 /* ---------- Preloader ---------- */
-/* Four curtains stacked on top of each other: the dark one covers the page, the coloured
-   ones wait behind it. main.js slides them up one after another, 0.08s apart, so they
-   trail as stripes. The middle two are shorter, which makes the stripes uneven. */
-.loader { position: fixed; inset: 0; z-index: 180; overflow: hidden; pointer-events: none; }
+/* The grid of the page transition (page-cover.css), drawn by the same meteors. Until the canvas
+   takes over (.is-open), the plain background covers the page, so nothing shows before the scripts run. */
+.loader { --cell: 88px; position: fixed; inset: 0; z-index: 180; overflow: hidden; pointer-events: none; background: var(--ink); }
+@media (max-width: 900px) { .loader { --cell: 64px; } }
+.loader.is-open { background: none; }
 html:not(.anim) .loader { display: none; }
-.loader i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
-.loader i:nth-child(1) { background: var(--g-ice); }
-.loader i:nth-child(2) { background: var(--g-base); height: 90%; }
-.loader i:nth-child(3) { background: var(--g-navy); height: 80%; }
-.loader i:nth-child(4) { background: #121212; }
-/* "Web" stays put while a word stack scrolls past next to it and stops on "Developer" */
+.loader__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* With a mouse the page keeps its scrollbar, as in the page transition, so nothing jumps sideways
+   when the preloader ends. The wheel is stopped by Lenis, the keys by main.js. */
+@media (hover: hover) and (pointer: fine) {
+  html:has(.loader).lenis-stopped { overflow: clip visible; }
+  html:has(.loader) body.is-loading { overflow: visible; }
+}
+/* "Web" stays put while a word stack scrolls past next to it and stops on "Developer".
+   The word has one wide cell of the grid for itself: main.js puts the box between its lines. */
 .loader__text {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .28em;
+  position: absolute; left: 0; right: 0; top: calc(50% - var(--cell) / 2); height: var(--cell);
+  display: flex; align-items: center; justify-content: center; gap: .28em; background: var(--ink);
   color: #f4f5f3; font-family: var(--f-head); font-weight: 400; white-space: nowrap;
   font-size: clamp(32px, 4.4vw, 68px); line-height: 1.2; letter-spacing: -.01em;
 }

@@ -1,11 +1,11 @@
-/* Preloader: "Web + scrolling word" on top of four stacked curtains that slide up one after another */
+/* PRELOADER (home page, opened directly)
+   The grid of the page transition: meteors draw it around "Web + scrolling word", then they
+   take it away again, which uncovers the page piece by piece.
+   Behaviour: lib/site/main.ts (heroIntro) · Drawing: lib/site/menu-grid.ts · Styles: styles/base.css */
 export default function Preloader() {
   return (
     <div className="loader" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
+      <canvas className="loader__grid" />
       <div className="loader__text">
         <span className="loader__lead">Web</span>
         {" "}

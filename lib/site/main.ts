@@ -553,30 +553,54 @@ export function initMain(): void {
   gsap.set(".tile", { opacity: 0, scale: 0.6 });
   gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
 
-  /* ---------- preloader → intro ---------- */
-  var layers = $$(".loader i").reverse();   // top curtain first
+  /* ---------- preloader → intro ----------
+     The grid of the page transition: drawn around the word, then taken away the same way it came. */
+  var loaderBox = $(".loader__text");
   var loaderText = $$(".loader__lead, .loader__words");
   var steps = Math.max($$(".loader__word").length - 1, 0);
+  var grid = createMenuGrid(loader, $(".loader__grid"), { cells: "page", maxDpr: 1.5 });
+  var gridAt = { t: 0 };
+  var drawGrid = function () { grid.draw(gridAt.t); };
+  // the word gets the row nearest to the middle of the screen, and as many cells as it is wide
+  function placeWord() {
+    var l = grid.lines(), w = loader.clientWidth, h = loader.clientHeight;
+    var half = (loaderText[1].getBoundingClientRect().right - loaderText[0].getBoundingClientRect().left) / 2 + 16;
+    var row = 0;
+    var off = function (j) { return Math.abs((l.ys[j] + l.ys[j + 1]) / 2 - h / 2); };
+    for (var j = 1; j < l.ys.length - 1; j++) if (off(j) < off(row)) row = j;
+    var left = Math.max.apply(null, l.xs.filter(function (x) { return x <= w / 2 - half; }).concat(0));
+    var right = Math.min.apply(null, l.xs.filter(function (x) { return x >= w / 2 + half; }).concat(w));
+    gsap.set(loaderBox, { left: left + 1, right: w - right, top: l.ys[row] + 1, height: l.ys[row + 1] - l.ys[row] - 1 });
+  }
+  function measureLoader() { grid.measure(); placeWord(); }
+  measureLoader();
+  fontsReady.then(placeWord); // it is as wide as its font; the grid stays as it is, it is being drawn
+  window.addEventListener("resize", measureLoader);
+  var stopKeys = function (e) { if (["ArrowDown", "PageDown", "End", " "].indexOf(e.key) >= 0) e.preventDefault(); };
+  window.addEventListener("keydown", stopKeys); // the page must not scroll behind the preloader
   // the text fades in while the stack scrolls through every word in one smooth move, then holds
   var textDone = new Promise(function (res) {
     gsap.timeline({ onComplete: res })
-      .to(loaderText, { opacity: 1, duration: 1.2, ease: "power1.out" })
-      .to(".loader__stack", { yPercent: -100 * steps / (steps + 1), duration: 1.5, ease: "power3.inOut" }, 0.35)
-      .to({}, { duration: 0.45 });
+      .to(gridAt, { t: grid.duration, duration: grid.duration, ease: "none", onUpdate: drawGrid }, 0)
+      .to(loaderText, { opacity: 1, duration: 1, ease: "power1.out" }, 0.3)
+      .to(".loader__stack", { yPercent: -100 * steps / (steps + 1), duration: 1.5, ease: "power3.inOut" }, 0.5)
+      .to({}, { duration: 0.4 });
   });
-  // the curtains cover the page until the text has played and the hero photo and fonts are ready
+  // the grid covers the page until the text has played and the hero photo and fonts are ready
   Promise.all([textDone, imgReady, fontsReady]).then(intro);
 
   function intro() {
     var tl = gsap.timeline({
       onComplete: function () {
         window.removeEventListener("scroll", hurry);
+        window.removeEventListener("resize", measureLoader);
         if (loader) loader.remove();
       }
     });
-    // Scrolling is free as soon as the curtains are out of the way; the hero finishes its entrance
+    // Scrolling is free as soon as the grid is out of the way; the hero finishes its entrance
     // on its own. (Waiting for the whole entrance kept the page locked for about two more seconds.)
     function unlock() {
+      window.removeEventListener("keydown", stopKeys);
       unlockPage();
       window.addEventListener("scroll", hurry, { passive: true });
     }
@@ -589,17 +613,20 @@ export function initMain(): void {
       gsap.set(".hero__note", { opacity: 1, clearProps: "transform" });
       tl.timeScale(3);
     }
-    tl.call(unlock, null, 1.1);
+    var OPEN = 0.15; // the word leaves first …
+    var time = grid.duration / 1.15; // … then the grid, a little slower than between two pages
     var noteIn = gsap.to(".hero__note", { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", clearProps: "transform" });
-    // text lifts away, then the curtains slide up in quick succession, so their colours trail behind as stripes
-    tl.to(loaderText, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 0)
-      .to(layers, { yPercent: -110, duration: 1, stagger: 0.08, ease: "expo.inOut" }, 0.15)
-      .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, "-=.55")
+    tl.to(loaderBox, { opacity: 0, duration: 0.3, ease: "power2.in" }, 0)
+      .call(function () { drawGrid(); loader.classList.add("is-open"); }, null, OPEN) // from here on only the canvas covers the page
+      .to(gridAt, { t: 0, duration: time, ease: "none", onUpdate: drawGrid }, OPEN)
+      .call(unlock, null, OPEN + time)
+      // the hero comes in behind the grid, so every cell that empties already shows a piece of it
+      .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, OPEN + 0.1)
+      .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, OPEN + 0.25)
       .fromTo(".hero__face", { rotate: -200, scale: 0.7 }, { rotate: 0, scale: 1, duration: 1.7, ease: "expo.out", clearProps: "transform" }, "<")
-      .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, "-=1.1")
-      .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, "-=1.1")
-      .to([".nav", ".hero__intro > *", ".hero__actions > *"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, "-=1")
-      .add(noteIn, "<0.45");
+      .to([".hero__intro > *", ".hero__actions > *", ".nav"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, OPEN + 0.12)
+      .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, OPEN + 0.45)
+      .add(noteIn, OPEN + 0.8);
   }
   } // heroIntro
 

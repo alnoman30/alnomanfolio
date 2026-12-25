@@ -13,6 +13,7 @@
 
    The page transition (page-cover.ts) uses the same drawing over the whole screen,
    with { cells: "page" }: its lines then lie exactly on the grid of the page.
+   So does the preloader of the home page (main.ts, heroIntro).
    ========================================================================== */
 const ROWS = 10; // header, seven links, two for the icons and the face (same in the CSS)
 const TAIL = 170; // px, light behind a meteor's head
@@ -23,6 +24,8 @@ export type MenuGrid = {
   duration: number;
   measure: () => void;
   draw: (t: number) => void;
+  /** the cell borders as last measured, in px: 0 … width and 0 … height */
+  lines: () => { xs: number[]; ys: number[] };
 };
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -176,5 +179,5 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
     c.globalCompositeOperation = "source-over";
   }
 
-  return { duration, measure, draw };
+  return { duration, measure, draw, lines: () => ({ xs, ys }) };
 }

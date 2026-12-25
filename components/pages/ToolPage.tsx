@@ -26,9 +26,9 @@ export default function ToolPage({ tool }: { tool: Tool }) {
           <aside className="onetool__how" aria-labelledby="how-title">
             <h2 id="how-title">How it works</h2>
             <ol>
-              {c.quick.map((step, i) => <li key={step}><span aria-hidden="true">{i + 1}</span>{step}</li>)}
+              {c.quick.map(([icon, text], i) => <li key={text} style={{ "--i": i }}><span className="onetool__key"><ToolIcon name={icon} /></span>{text}</li>)}
             </ol>
-            <p><ToolIcon name="lock" />{c.privacy}</p>
+            <p className="onetool__safe"><span className="onetool__key"><ToolIcon name="lock" /></span><span><strong>{c.privacy[0]}</strong> {c.privacy[1]}</span></p>
           </aside>
           <div className="onetool__app">
             <ToolApp slug={tool.slug} />

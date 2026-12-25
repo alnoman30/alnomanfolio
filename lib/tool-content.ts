@@ -1,17 +1,20 @@
 /* THE TEXTS OF EVERY TOOL PAGE (components/pages/ToolPage.tsx), one entry per tool of lib/tools.ts.
    The order on the page: lead → how it works (next to the title) → the tool → how to → what you can do →
    what it is → more about it → questions. The questions also go into the structured data. */
+import type { ToolIconName } from "@/components/tools/ToolIcon";
 import type { ToolSlug } from "./tools";
+
+type QuickStep = [icon: ToolIconName, text: string];
 
 export type ToolContent = {
   /** <title> and description for search engines */
   seo: { title: string; description: string };
   /** one or two sentences under the name */
   lead: string;
-  /** "How it works": three short steps next to the title */
-  quick: [string, string, string];
-  /** the line with the lock */
-  privacy: string;
+  /** "How it works": three short steps next to the title, each with the icon of what you do in it */
+  quick: [QuickStep, QuickStep, QuickStep];
+  /** the promise with the lock: a short first sentence (set bold), then the rest */
+  privacy: [string, string];
   howTo: { title: string; intro: string; steps: string[] };
   can: string[];
   what: { title: string; text: string[] };
@@ -19,8 +22,9 @@ export type ToolContent = {
   faq: { q: string; a: string }[];
 };
 
-const FILES_STAY = "Your files stay on your device. Nothing is uploaded to a server.";
-const TEXT_STAYS = "Everything runs in your browser. What you paste here is never sent anywhere.";
+const FILES_STAY: [string, string] = ["Your files stay on your device", "Nothing is uploaded to a server."];
+const TEXT_STAYS: [string, string] = ["Everything runs in your browser", "What you paste here is never sent anywhere."];
+const NO_ACCOUNT: [string, string] = ["Runs in your browser", "No account, nothing to install."];
 
 export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
   "svg-optimizer": {
@@ -29,7 +33,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Make SVG files smaller without changing how they look. Clean up exports from Figma or Illustrator, compare before and after, and download them one by one or as a ZIP.",
     },
     lead: "Clean the leftovers out of your SVG files and make them smaller, without changing how they look.",
-    quick: ["Drop your SVG files, or paste the code", "Check the picture and adjust the options", "Copy the code or download the files"],
+    quick: [["upload", "Drop your SVG files, or paste the code"], ["sliders", "Check the picture and adjust the options"], ["download", "Copy the code or download the files"]],
     privacy: FILES_STAY,
     howTo: {
       title: "How to optimize an SVG",
@@ -78,7 +82,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Encode text or files to Base64 and decode Base64 back to text, images or files. Supports data URLs, URL-safe Base64, emoji and every language. Free, in your browser.",
     },
     lead: "Turn text and files into Base64, and Base64 back into text, images and files.",
-    quick: ["Choose Encode or Decode", "Type, paste or drop a file", "Copy the result or save it as a file"],
+    quick: [["swap", "Choose Encode or Decode"], ["text", "Type, paste or drop a file"], ["copy", "Copy the result or save it as a file"]],
     privacy: TEXT_STAYS,
     howTo: {
       title: "How to encode and decode Base64",
@@ -127,8 +131,8 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Turn code into a clean, sharp image for posts, slides and docs. Syntax colors for over 20 languages, themes, backgrounds and PNG export up to 4x. No sign-up, no watermark.",
     },
     lead: "Turn a piece of code into a clean picture for your posts, slides and docs.",
-    quick: ["Paste your code and choose the language", "Pick a theme, a background and the size", "Copy the image or download it as PNG"],
-    privacy: "The picture is drawn in your browser. Your code is never sent anywhere.",
+    quick: [["code", "Paste your code and choose the language"], ["palette", "Pick a theme, a background and the size"], ["image", "Copy the image or download it as PNG"]],
+    privacy: ["The picture is drawn in your browser", "Your code is never sent anywhere."],
     howTo: {
       title: "How to turn code into an image",
       intro: "A real screenshot of your editor is often blurry, badly cropped and full of side panels. This tool draws the code itself, so the picture is sharp and shows only what matters.",
@@ -176,8 +180,8 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Make linear, radial and conic CSS gradients with a live preview. Drag color stops, set opacity, mix in OKLCH and copy the CSS or Tailwind class. Free, no sign-up.",
     },
     lead: "Build linear, radial and conic gradients by eye, then copy the finished CSS or Tailwind class.",
-    quick: ["Choose linear, radial or conic", "Set the colors and drag them into place", "Copy the CSS or the Tailwind class"],
-    privacy: "Runs in your browser. No account, nothing to install.",
+    quick: [["shapes", "Choose linear, radial or conic"], ["palette", "Set the colors and drag them into place"], ["copy", "Copy the CSS or the Tailwind class"]],
+    privacy: NO_ACCOUNT,
     howTo: {
       title: "How to make a CSS gradient",
       intro: "Writing a gradient by hand is mostly guessing numbers. Here you see every change at once and only copy the code when it looks right.",
@@ -225,7 +229,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Format, validate and minify JSON online. See the exact line and reason of every error, browse big files as a tree, sort keys and keep long numbers intact.",
     },
     lead: "Make JSON readable, find the mistake in it, or squeeze it onto one line.",
-    quick: ["Paste your JSON or open a file", "Choose the spacing, or Minify", "Copy the result or save it"],
+    quick: [["braces", "Paste your JSON or open a file"], ["sliders", "Choose the spacing, or Minify"], ["copy", "Copy the result or save it"]],
     privacy: TEXT_STAYS,
     howTo: {
       title: "How to format JSON",
@@ -274,7 +278,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Rearrange the pages of a PDF by dragging them. Rotate or remove pages, add pages of another PDF and save a new file. Free, no sign-up, nothing is uploaded.",
     },
     lead: "Drag the pages of a PDF into the right order, turn or remove some, and save a new file.",
-    quick: ["Select or drop your PDF file", "Drag the pages into the right order", "Save the new PDF"],
+    quick: [["file", "Select or drop your PDF file"], ["reorder", "Drag the pages into the right order"], ["download", "Save the new PDF"]],
     privacy: FILES_STAY,
     howTo: {
       title: "How to reorder PDF pages",
@@ -323,8 +327,8 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Design CSS box shadows with several layers and a live preview. Start from ready examples, adjust blur, spread and opacity, and copy the CSS or Tailwind class.",
     },
     lead: "Design soft, layered shadows with sliders and copy the CSS when it looks right.",
-    quick: ["Start from a ready shadow", "Adjust each layer with the sliders", "Copy the CSS or the Tailwind class"],
-    privacy: "Runs in your browser. No account, nothing to install.",
+    quick: [["layers", "Start from a ready shadow"], ["sliders", "Adjust each layer with the sliders"], ["copy", "Copy the CSS or the Tailwind class"]],
+    privacy: NO_ACCOUNT,
     howTo: {
       title: "How to make a CSS box shadow",
       intro: "Good shadows are rarely one value. They are two or three soft layers on top of each other, and that is hard to get right in a code editor.",
@@ -372,8 +376,8 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Check the contrast between text and background against WCAG AA and AAA. See the ratio, a live sample and the closest colors that pass. Free and instant.",
     },
     lead: "Check if people can read your text, and get the closest colors that pass when they can't.",
-    quick: ["Enter the text and background color", "See which WCAG levels they pass", "Take a suggested color if they fail"],
-    privacy: "Runs in your browser. No account, nothing to install.",
+    quick: [["pipette", "Enter the text and background color"], ["gauge", "See which WCAG levels they pass"], ["wand", "Take a suggested color if they fail"]],
+    privacy: NO_ACCOUNT,
     howTo: {
       title: "How to check color contrast",
       intro: "A light grey text can look elegant on your screen and disappear on a phone in the sun. A number tells you before your visitors do.",
@@ -421,7 +425,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Convert PNG, JPG and other images to WebP, or WebP back to JPG and PNG. Many files at once, with quality, lossless and resize options. Nothing is uploaded.",
     },
     lead: "Convert PNG and JPG images to small WebP files, or turn WebP back into JPG and PNG.",
-    quick: ["Drop your images", "Choose the format and the quality", "Download them one by one or as a ZIP"],
+    quick: [["image", "Drop your images"], ["sliders", "Choose the format and the quality"], ["download", "Download them one by one or as a ZIP"]],
     privacy: FILES_STAY,
     howTo: {
       title: "How to convert images to WebP",
@@ -470,7 +474,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContent> = {
       description: "Test JavaScript regular expressions live. See every match and group, try a replacement, use ready examples and a cheat sheet. Free and private, in your browser.",
     },
     lead: "Write a regular expression and see right away what it finds, group by group.",
-    quick: ["Type a pattern or load an example", "Paste the text you want to search", "Check the matches, groups and replacement"],
+    quick: [["pattern", "Type a pattern or load an example"], ["text", "Paste the text you want to search"], ["check", "Check the matches, groups and replacement"]],
     privacy: TEXT_STAYS,
     howTo: {
       title: "How to test a regular expression",

@@ -6,13 +6,7 @@ import { projectByName } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
 import PageHead, { JumpList } from "./PageHead";
 import PageNext from "./PageNext";
-
-const STEPS = [
-  { title: "You send a short brief", text: "Your goals, your audience, and any designs or reference sites you like. A few lines are enough." },
-  { title: "I suggest a plan", text: "I reply by email with my questions, the stack that fits and the next steps." },
-  { title: "I build it", text: "Mobile-first, with the code in Git, and you see the work while it takes shape." },
-  { title: "We put it live", text: "I check it on phones and desktops, keep it light, and publish it." },
-];
+import ProjectSteps from "./ProjectSteps";
 
 function Clip({ id, name, className }: { id: string; name: string; className: string }) {
   return (
@@ -83,15 +77,7 @@ export default function ServicesPage() {
 
       <section className="section steps" data-theme="light" aria-labelledby="steps-title">
         <h2 className="title split" id="steps-title">{"How a project "}<span className="serif">goes</span></h2>
-        <ol className="steps__list">
-          {STEPS.map((s, i) => (
-            <li key={s.title} data-reveal="">
-              <span className="steps__n" aria-hidden="true">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <ProjectSteps />
         <div className="steps__foot" data-reveal="">
           <p>Not sure which service you need? Tell me about the project and I'll suggest the right one.</p>
           <a href="/contact" className="btn btn--accent" data-magnetic=""><span className="btn__label">Start a project</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>

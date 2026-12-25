@@ -6,24 +6,24 @@ type Chapter = { title: string; text: string; img: string; alt: string; w: numbe
 
 const STORY: Chapter[] = [
   {
-    title: "The front end came first",
-    text: "I started with HTML, CSS and JavaScript, then moved to Tailwind CSS and GSAP to make pages feel alive. At Daffodil International University I studied Computer Science & Engineering and was a programmer in the Computer & Programming Club. A web development course at Creative IT Institute taught me to build for the phone first.",
-    img: "/assets/images/gallery/Noman-final-deffence.webp",
-    alt: "Abdullah Al Noman in front of the Department of Computer Science & Engineering on his final defence day",
-    w: 900, h: 1124,
-    note: "final defence day",
+    title: "It started with a blank page",
+    text: "First HTML, then CSS, then the JavaScript that made things move. I studied Computer Science & Engineering at Daffodil International University and was a programmer in its Computer & Programming Club. A web development course at Creative IT Institute taught me to build for the phone first, and I still do. The photo is from the day I graduated.",
+    img: "/assets/images/gallery/noman-graduation-1.webp",
+    alt: "Abdullah Al Noman in his graduation cap and gown, with the Daffodil International University campus behind him",
+    w: 900, h: 987,
+    note: "graduation day",
   },
   {
-    title: "Then everything behind it",
-    text: "A good-looking page is only half of a product, so I went on to React, Next.js, Laravel and MySQL. Ultras became a full online store and Clickverse a blog with its own dashboard. Aahari put it all together: a restaurant website with a cart, checkout, table booking, order tracking and an admin panel.",
+    title: "Then I wondered what happens after the click",
+    text: "A page can look finished and still do nothing. Someone has to take the order, save it and show it to the owner, so I learned React, Next.js, Laravel and MySQL. Ultras became a full online store, and Clickverse a blog with its own dashboard. Aahari brought it all together: guests order food, book a table and follow their delivery, and the restaurant runs everything from one panel.",
     img: "/assets/images/projects/grid/aahari-restaurant-ordering-website-cover.webp",
     alt: "Menu page of Aahari, the restaurant ordering website Noman built",
     w: 1920, h: 1200,
     note: "Aahari, built end to end",
   },
   {
-    title: "Now AI is in the toolbox",
-    text: "AI tools and prompt engineering help me build, test and automate faster. They are also inside the things I make: OpenLoop keeps track of your promises and payments, and MemoryVault AI answers questions about your own documents. Both understand Bangla and English.",
+    title: "Now some of my apps answer back",
+    text: "AI helps me build and test faster, but I like it best inside the product. OpenLoop remembers what you promised, what you owe and what you are still waiting for. MemoryVault AI has read all your documents, and shows you the exact page its answer comes from. You can talk to both in Bangla or English.",
     img: "/assets/images/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp",
     alt: "OpenLoop, the AI personal assistant Noman built",
     w: 1920, h: 1200,
@@ -32,9 +32,9 @@ const STORY: Chapter[] = [
 ];
 
 const CARES = [
-  { word: "Clean code", text: "Components and names that make sense, so the next change is easy, for me or for whoever comes after me." },
-  { word: "Fast pages", text: "Light images, little code, and nothing that loads before you need it." },
-  { word: "Easy to use", text: "Mobile-first layouts, text you can read and buttons that do what they say." },
+  { word: "Clean code", text: "Names that make sense and parts that fit together, so the next change is simple, for me or for whoever opens the project after me." },
+  { word: "Fast pages", text: "Light images, little code, and nothing that loads before you need it. Nobody should have to wait for a website." },
+  { word: "Easy to use", text: "Text you can read, buttons that do what they say, and a layout that works with one thumb." },
 ];
 
 const PHOTOS = [
@@ -52,7 +52,7 @@ export default function AboutPage() {
         path="/about"
         more="Abdullah Al Noman, web developer in Dhaka"
         className="phead--about"
-        lead="I'm Abdullah Al Noman, a web developer from Dhaka. Most people call me Noman. I build websites and web apps, front to back."
+        lead="I'm Abdullah Al Noman, a web developer from Dhaka. Call me Noman. I build the part of a website you see, and the part that quietly does the work."
         actions={
           <>
             <a href="/contact" className="btn btn--accent" data-magnetic=""><span className="btn__label">Start a project</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
@@ -99,7 +99,7 @@ export default function AboutPage() {
       <section className="now" aria-labelledby="now-title">
         <h2 className="now__title" id="now-title">Right now</h2>
         <dl className="now__list">
-          <div><dt>Day job</dt><dd>Frontend Developer and Sales Development Representative at Getweb Inc.</dd></div>
+          <div><dt>Day job</dt><dd>Frontend Developer and Sales Development Representative at Getweb Inc. I write the code, and I talk with the clients.</dd></div>
           <div><dt>Open to</dt><dd>Client projects from anywhere, and a full-time role in Dhaka, on-site or hybrid</dd></div>
           <div><dt>I speak</dt><dd>Bengali (native) and English (professional)</dd></div>
           <div><dt>Dhaka time</dt><dd data-clock="">GMT+6</dd></div>
@@ -111,6 +111,7 @@ export default function AboutPage() {
           <h2 className="title split" id="away-title">{"Away from "}<span className="serif">the keyboard</span></h2>
           <a href="/#gallery" className="hero__link">{"See all photos "}<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
+        <p className="section__lead away__lead" data-reveal="">A motorbike, the sea at Cox's Bazar, long evenings with friends, and one very patient cat.</p>
         <ul className="away__strip">
           {PHOTOS.map((p) => (
             <li key={p.src} data-reveal=""><img src={`/assets/images/gallery/${p.src}.webp`} alt={p.alt} width="480" height="600" loading="lazy" decoding="async" /></li>

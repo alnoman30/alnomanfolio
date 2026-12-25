@@ -6,6 +6,7 @@
    2. FAQ: the big face changes with the question you are on
    3. Contact: how far Dhaka is from the visitor's own clock
    4. any [data-talk-open] button opens the Cal.com calendar
+   5. Services: the cards and the line of "How a project goes" appear when you reach them
    ========================================================================== */
 import type { DoodleName } from "@/lib/doodles";
 import { setFace } from "./doodle-faces";
@@ -85,9 +86,31 @@ function initTalkButtons() {
   document.querySelectorAll("[data-talk-open]").forEach((b) => b.addEventListener("click", () => window.openTalk?.()));
 }
 
+/* ---------- 5. How a project goes ---------- */
+function initSteps() {
+  const stage = document.querySelector<HTMLElement>("[data-steps]");
+  if (!stage) return;
+  if (!("IntersectionObserver" in window)) { stage.classList.add("is-on"); return; }
+  // is-on: cards and line come in, once · is-seen: the light on the line only runs while it is on the screen
+  new IntersectionObserver(([e]) => {
+    stage.classList.toggle("is-seen", e.isIntersecting);
+    if (e.isIntersecting) stage.classList.add("is-on");
+  }, { rootMargin: "0px 0px -22% 0px" }).observe(stage);
+
+  // a soft light under the mouse
+  stage.querySelectorAll<HTMLElement>(".step__card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+      card.style.setProperty("--my", `${e.clientY - box.top}px`);
+    }, { passive: true });
+  });
+}
+
 export function initInnerPages(): void {
   initServiceClips();
   initListeningFace();
   initTimeGap();
   initTalkButtons();
+  initSteps();
 }

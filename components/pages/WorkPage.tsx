@@ -5,6 +5,7 @@
 import { PROJECTS, type Project, type ProjectGroup } from "@/lib/projects";
 import PageHead, { JumpList } from "./PageHead";
 import PageNext from "./PageNext";
+import PixelCat from "./PixelCat";
 
 const of = (group: ProjectGroup) => PROJECTS.filter((p) => p.group === group);
 
@@ -67,10 +68,21 @@ export default function WorkPage() {
         </section>
       ))}
 
-      <section className="now wmore" aria-labelledby="more-title">
-        <h2 className="now__title" id="more-title">There is more on GitHub</h2>
-        <p>My other repositories, and the code of this website too.</p>
-        <a href="https://github.com/alnoman30?tab=repositories" target="_blank" rel="noopener noreferrer" className="btn btn--accent" data-magnetic=""><span className="btn__label">View my GitHub</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+      <section className="section ghub" data-theme="light" aria-labelledby="more-title">
+        <a className="ghub__card" href="https://github.com/alnoman30?tab=repositories" target="_blank" rel="noopener noreferrer" data-reveal="">
+          <span className="ghub__tag">View my GitHub<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+          <h2 id="more-title">More on GitHub</h2>
+          <p>My other repositories, and the code of this website too.</p>
+          <span className="ghub__cat"><PixelCat /></span>
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <figure className="ghub__say" data-reveal="">
+          <blockquote>Don't take my word for it. Open the code and see how I work.</blockquote>
+          <figcaption>
+            <img src="/assets/images/noman-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+            <span><strong>Abdullah Al Noman</strong>Web Developer</span>
+          </figcaption>
+        </figure>
       </section>
 
       <PageNext path="/work" />

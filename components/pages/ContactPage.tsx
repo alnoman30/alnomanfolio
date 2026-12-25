@@ -5,13 +5,6 @@ import ContactBrief from "@/components/sections/ContactBrief";
 import PageHead from "./PageHead";
 import PageNext from "./PageNext";
 
-const HELPS = [
-  { title: "The goal", text: "What should the site do for you: sell, explain, bring in enquiries?" },
-  { title: "The people", text: "Who will use it, and mostly on a phone or on a computer?" },
-  { title: "The look", text: "A Figma file if you have one, or two or three sites you like." },
-  { title: "The date", text: "When you would like it to be online." },
-];
-
 const SOCIALS = [
   { href: "https://www.linkedin.com/in/abdullah-al-noman30/", label: "LinkedIn", icon: "i-linkedin" },
   { href: "https://github.com/alnoman30", label: "GitHub", icon: "i-github" },
@@ -66,18 +59,6 @@ export default function ContactPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="section helps" data-theme="light" aria-labelledby="helps-title">
-        <h2 className="title split" id="helps-title">{"What helps in a "}<span className="serif">first message</span></h2>
-        <dl className="rows">
-          {HELPS.map((h) => (
-            <div className="rows__row" key={h.title} data-reveal="">
-              <dt>{h.title}</dt>
-              <dd>{h.text}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <PageNext path="/contact" />

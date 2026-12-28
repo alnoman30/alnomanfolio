@@ -1,3 +1,5 @@
+import { PROJECTS } from "@/lib/projects";
+
 /* ABOUT (light section) */
 export default function About() {
   return (
@@ -16,7 +18,7 @@ export default function About() {
       <div className="about__grid">
         <div className="facts">
           <div className="fact" data-reveal="">
-            <span className="fact__num"><span data-count="10">10</span></span>
+            <span className="fact__num"><span data-count={PROJECTS.length}>{PROJECTS.length}</span></span>
             <span className="fact__label">Projects in this portfolio, all with live sites or source code</span>
           </div>
           <div className="fact" data-reveal="">

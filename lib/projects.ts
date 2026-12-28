@@ -69,6 +69,14 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    name: "Varnox", kind: "Car detailing website", cat: "html", stack: "HTML · Tailwind CSS v4 · GSAP", tag: "Live site",
+    href: "https://alnoman30.github.io/varnox/", label: "Visit site",
+    cover: `${DIR}/grid/varnox-car-detailing-website-cover.webp?v=1`, full: `${DIR}/varnox-car-detailing-website.webp`,
+    alt: "Varnox car detailing website homepage",
+    group: "front",
+    desc: "A five-page car detailing website with a filterable portfolio, a before and after slider and a quote form, with GSAP animation on scroll.",
+  },
+  {
     name: "Lintel", kind: "Real estate website", cat: "html", stack: "HTML · Tailwind CSS v4 · GSAP", tag: "Live site",
     href: "https://alnoman30.github.io/Lintel-Real-estate/", label: "Visit site",
     cover: `${DIR}/grid/lintel-real-estate-website-cover.webp?v=1`, full: `${DIR}/lintel-real-estate-website.webp`,

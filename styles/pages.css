@@ -182,41 +182,48 @@ html.anim .steps__stage:not(.is-on) .steps__line { stroke-dashoffset: 100; }
 .steps__foot p { margin: 0; max-width: 32em; font-size: clamp(17px, 1.3vw, 20px); color: var(--bone-2); }
 
 /* ---------- Work ---------- */
-.wgroup { padding-bottom: 0; }
-.wgroup__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: clamp(36px, 4.4vw, 68px); }
+.phead.phead--short { min-height: 0; padding-bottom: 0; }
+.works { padding-top: clamp(40px, 4.4vw, 68px); padding-bottom: 0; }
+
+/* above the projects: the categories on the left, the search field on the right */
+.works__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; margin-bottom: clamp(28px, 3vw, 46px); }
+.works__bar .tsearch { width: 380px; height: 56px; }
+.works__menu { display: none; } /* phones only, see below */
+.works__bar .tsearch__glass { left: 22px; }
+.works__bar .tsearch__clear { right: 11px; width: 34px; height: 34px; }
+.works__bar .tsearch input { padding: 0 58px 0 52px; font-size: 16px; } /* under 16px an iPhone zooms in on the field */
+
+.wtabs { position: relative; display: flex; box-sizing: border-box; min-height: 56px; padding: 5px; border-radius: 28px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.wtabs__tab { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 23px; color: var(--bone-2); font: 600 16px/1.1 var(--f-body); letter-spacing: -.01em; white-space: nowrap; transition: color .3s; }
+.wtabs__count { font-size: 13px; font-weight: 600; opacity: .7; }
+.wtabs__tab:hover, .wtabs__tab[aria-pressed="true"] { color: #ffffff; }
+/* on the picked tab the browser's own cursor shows: the big circle of ours would turn its blue yellow */
+html.has-cursor .wtabs__tab[aria-pressed="true"], html.has-cursor .wtabs__tab[aria-pressed="true"] * { cursor: pointer !important; }
+html:has(.wtabs__tab[aria-pressed="true"]:hover) .cursor { opacity: 0; }
+.wtabs__tab:focus-visible { outline: 2px solid var(--g-ice); outline-offset: 2px; }
+/* the blue of the home page's category menu; it slides to the tab that is picked (--x, --y, --w and --h: lib/site/work-filter.ts) */
+.wtabs__pill, .wtabs:not(.is-ready) .wtabs__tab[aria-pressed="true"] { background: linear-gradient(110deg, var(--g-deep), var(--g-base), var(--g-deep)); background-size: 200% 100%; animation: flow-grad 4s linear infinite; }
+.wtabs__pill { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); border-radius: 23px; transform: translate(var(--x), var(--y)); transition: transform .55s var(--ease), width .55s var(--ease); }
+.wtabs:not(.is-ready) .wtabs__pill { display: none; }
+@media (prefers-reduced-motion: reduce) { .wtabs__pill { animation: none; transition: none; } }
+
+/* two to a row */
+.works__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 84px) clamp(20px, 2.2vw, 36px); }
 .pcard.wk { width: auto; }
+.pcard.wk[hidden] { display: none; }
 .wk .pcard__media { aspect-ratio: 16 / 10; }
 .wk .pcard__cover { transform: none; }
 .wk .pcard__link:hover .pcard__cover { transform: scale(1.03); }
 .wk__name { margin: 0; font-family: var(--f-head); font-weight: 400; font-size: clamp(34px, 2.9vw, 48px); line-height: 1.04; letter-spacing: -.02em; transition: color .3s; }
 .wk .pcard__link:hover .wk__name { color: var(--g-ice); }
 .wk__kind { margin: 6px 0 0; font-size: 16px; font-weight: 600; }
-.wk__desc { margin: 12px 0 0; color: var(--bone-2); line-height: 1.55; text-wrap: pretty; }
+.wk__desc { margin: 12px 0 0; max-width: 38em; color: var(--bone-2); line-height: 1.55; text-wrap: pretty; }
 .wk__stack { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--mute); }
 .wk__text { margin-top: 20px; }
 
-/* products: the cover large, what it does next to it */
-.wgroup--product .wgroup__list { display: grid; gap: clamp(56px, 6.6vw, 110px); }
-.wk--big .pcard__link { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
-.wk--big:nth-child(even) .pcard__link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
-.wk--big:nth-child(even) .pcard__media { order: 2; }
-.wk--big .wk__text { margin-top: 0; }
-.wk--big .wk__name { font-size: clamp(44px, 5vw, 86px); }
-.wk--big .wk__kind { font-size: clamp(17px, 1.3vw, 20px); margin-top: 10px; }
-.wk--big .wk__desc { font-size: clamp(16.5px, 1.2vw, 18.5px); }
-.wk__does { margin: 20px 0 0; padding: 0; list-style: none; }
-.wk__does li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15.5px; font-weight: 600; line-height: 1.4; }
-.wk__does li:last-child { border-bottom: 1px solid var(--line); }
-
-.wgroup--laravel .wgroup__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 44px); }
-/* seven front ends: two to a row, and the last three share one */
-.wgroup--front .wgroup__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(20px, 2.2vw, 36px); }
-@media (min-width: 901px) {
-  .wgroup--front .wgroup__list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wgroup--front .wk { grid-column: span 3; }
-  .wgroup--front .wk:nth-last-child(-n+3) { grid-column: span 2; }
-}
-@media (min-width: 601px) and (max-width: 900px) { .wgroup--front .wk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.works__empty { display: grid; justify-items: start; gap: 22px; padding-block: clamp(28px, 3vw, 48px) clamp(80px, 9vw, 140px); }
+.works__empty[hidden], .works__empty .btn[hidden] { display: none; }
+.works__empty p { margin: 0; max-width: 26em; font-size: clamp(20px, 1.8vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
 
 /* More on GitHub: a flat card with a pixel cat (components/pages/PixelCat.tsx), and a word from Noman next to it */
 .ghub { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: clamp(36px, 5.1vw, 92px); align-items: center; margin-top: clamp(84px, 10vw, 150px); padding-block: clamp(64px, 6.2vw, 104px); }
@@ -365,7 +372,7 @@ html.anim .ghub__card.is-in .ghub__cat { clip-path: inset(0); transition: clip-p
 /* parts of a page reached by a link:
    html already keeps 80px free (scroll-padding-top in base.css); sections with their own room above need none */
 .qa__group, .cv__part { scroll-margin-top: 28px; }
-.sv__item, .wgroup { scroll-margin-top: -80px; }
+.sv__item { scroll-margin-top: -80px; }
 .ct { scroll-margin-top: 8px; }
 
 /* ---------- Tablet & phone ---------- */
@@ -400,8 +407,7 @@ html.anim .ghub__card.is-in .ghub__cat { clip-path: inset(0); transition: clip-p
   .sv__seen ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
   .sv__seen a { width: auto; }
 
-  .wk--big .pcard__link, .wk--big:nth-child(even) .pcard__link { grid-template-columns: minmax(0, 1fr); }
-  .wk--big:nth-child(even) .pcard__media { order: 0; }
+  .works__bar .tsearch { width: 100%; }
 
   .cv__title, .guide__title { position: static; }
   .onetool__how { order: 2; margin-top: 8px; }
@@ -420,7 +426,13 @@ html.anim .ghub__card.is-in .ghub__cat { clip-path: inset(0); transition: clip-p
   .ghub__card { padding-bottom: 156px; }
   .ghub__card p { padding-right: 0; }
   .now__list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .wgroup--laravel .wgroup__list, .wgroup--front .wgroup__list { grid-template-columns: minmax(0, 1fr); }
+  .works__list { grid-template-columns: minmax(0, 1fr); }
+  /* a menu instead of the tabs */
+  .wtabs { display: none; }
+  .works__menu { display: block; width: 100%; min-height: 56px; border-radius: 28px; background: var(--g-base); }
+  .works__menu:has(.tcat) { background: none; }
+  .works__bar .tcat { width: 100% !important; }
+  .works__bar .tcat [data-glass-fill] { height: 56px !important; padding-inline: 24px 22px !important; font-size: 16px !important; }
   .cv__projects a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .cv__ptext, .cv__pstack { grid-column: 1; grid-row: auto; }
   .cv__skills > div, .cv__also > div { grid-template-columns: minmax(0, 1fr); }

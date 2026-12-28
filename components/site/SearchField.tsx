@@ -1,8 +1,8 @@
 "use client";
 
 /* SEARCH FIELD: the light pill with the magnifier and its own round clear button
-   (All work on the home page, and the Tools page). What is found is up to the page:
-   lib/site/main.ts and lib/site/tool-search.ts listen to the "input" event of the field.
+   (All work on the home page, the Work page and the Tools page). What is found is up to the page:
+   lib/site/main.ts, lib/site/work-filter.ts and lib/site/tool-search.ts listen to the "input" event of the field.
    Styles: styles/sections.css, ".tsearch" (the button is only there while there is text). */
 import { useRef, type InputHTMLAttributes } from "react";
 

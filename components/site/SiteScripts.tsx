@@ -22,6 +22,7 @@ import { initInnerPages } from "@/lib/site/inner-pages";
 import { initTextRoll } from "@/lib/site/text-roll";
 import { initToolCards } from "@/lib/site/tool-cards";
 import { initToolSearch } from "@/lib/site/tool-search";
+import { initWorkFilter } from "@/lib/site/work-filter";
 import { onWindowLoad } from "@/lib/site/ready";
 
 declare global {
@@ -69,6 +70,7 @@ export default function SiteScripts() {
     initInnerPages();
     initToolCards();
     initToolSearch();
+    initWorkFilter();
     initTextRoll();
 
     // the gallery is not needed for the first screen: load it after the page

@@ -1,39 +1,41 @@
 /* WORK PAGE · styles/pages.css, "Work"
-   Products first, large and with what they do; then the Laravel builds and the front ends.
+   Every project of lib/projects.ts, two to a row, with tabs and a search field above them (lib/site/work-filter.ts).
+   On phones the category menu of the home page takes the place of the tabs.
    A cover scrolls through the whole page of the project while the pointer is on it
-   (same as Featured projects, lib/site/main.ts). The projects come from lib/projects.ts. */
-import { PROJECTS, type Project, type ProjectGroup } from "@/lib/projects";
-import PageHead, { JumpList } from "./PageHead";
+   (same as Featured projects, lib/site/main.ts). */
+import SearchField from "@/components/site/SearchField";
+import { CATEGORIES } from "@/lib/project-categories";
+import { PROJECTS, type Project } from "@/lib/projects";
+import PageHead from "./PageHead";
 import PageNext from "./PageNext";
 import PixelCat from "./PixelCat";
+import WorkMenu from "./WorkMenu";
 
-const of = (group: ProjectGroup) => PROJECTS.filter((p) => p.group === group);
+const TABS = CATEGORIES.map(({ value, label }) => ({
+  value,
+  label: value === "all" ? "All" : label,
+  count: value === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.cat.split(" ").includes(value)).length,
+}));
 
-const GROUPS: { id: string; group: ProjectGroup; title: [string, string]; jump: string; text: string }[] = [
-  { id: "products", group: "product", title: ["Full ", "products"], jump: "Full products", text: "Complete apps with a database behind them. Two of them have AI inside." },
-  { id: "laravel", group: "laravel", title: ["Laravel ", "builds"], jump: "Laravel builds", text: "Back end and front end in one. The code of both is open on GitHub." },
-  { id: "front-ends", group: "front", title: ["Front ", "ends"], jump: "Front ends", text: "Designs turned into responsive pages, in React or plain HTML and Tailwind CSS." },
-];
-
-function Media({ p, first }: { p: Project; first?: boolean }) {
-  return (
-    <div className="pcard__media">
-      <img className="pcard__cover" src={p.cover} alt={p.alt} width="1920" height="1200" loading={first ? undefined : "lazy"} decoding="async" />
-      <img className="pcard__full" data-src={p.full} alt="" aria-hidden="true" />
-    </div>
-  );
-}
+/** What the search looks through. The second copy lets "ecommerce" and "nextjs" find e-commerce and Next.js. */
+const findIn = (p: Project) => {
+  const text = [p.name, p.kind, p.stack, p.tag, p.desc, ...(p.does ?? [])].join(" ");
+  return `${text} ${text.replace(/[-.](?=\w)/g, "")}`.toLowerCase();
+};
 
 function Card({ p, first }: { p: Project; first?: boolean }) {
   return (
-    <article className={p.does ? "pcard wk wk--big" : "pcard wk"} data-cursor={p.label === "View code" ? "Code" : "Visit"} data-reveal="">
+    <article className="pcard wk" data-cursor={p.label === "View code" ? "Code" : "Visit"} data-reveal="" data-cat={p.cat} data-wfind-in={findIn(p)}>
       <a href={p.href} target="_blank" rel="noopener noreferrer" className="pcard__link">
-        <Media p={p} first={first} />
+        <div className="pcard__media">
+          <img className="pcard__cover" src={p.cover} alt={p.alt} width="1920" height="1200" loading={first ? undefined : "lazy"} decoding="async" />
+          <img className="pcard__full" data-src={p.full} alt="" aria-hidden="true" />
+          <span className="pcard__tag">{p.tag}</span>
+        </div>
         <div className="wk__text">
-          <h3 className="wk__name">{p.name}</h3>
+          <h2 className="wk__name">{p.name}</h2>
           <p className="wk__kind">{p.kind}</p>
           <p className="wk__desc">{p.desc}</p>
-          {p.does ? <ul className="wk__does">{p.does.map((d) => <li key={d}>{d}</li>)}</ul> : null}
           <p className="wk__stack">{p.stack}</p>
           <span className="visually-hidden">{`${p.label} (opens in a new tab)`}</span>
         </div>
@@ -47,26 +49,36 @@ export default function WorkPage() {
     <>
       <PageHead
         path="/work"
+        className="phead--short"
         more="and projects by Abdullah Al Noman"
         lead={`${PROJECTS.length} projects, all built by me. Open the live site or read the code, and click around as much as you like.`}
-      >
-        <JumpList
-          label="Projects on this page"
-          items={GROUPS.map((g) => ({ href: `#${g.id}`, text: g.jump }))}
-        />
-      </PageHead>
+      />
 
-      {GROUPS.map((g, gi) => (
-        <section className={`section wgroup wgroup--${g.group}`} id={g.id} key={g.id} aria-labelledby={`${g.id}-title`}>
-          <div className="wgroup__head">
-            <h2 className="title split" id={`${g.id}-title`}>{g.title[0]}<span className="serif">{g.title[1]}</span></h2>
-            <p className="section__lead">{g.text}</p>
+      <section className="section works" aria-label="All projects">
+        <search className="works__bar" data-wbar="" data-reveal="">
+          <div className="wtabs" role="group" aria-label="Filter projects by category">
+            <span className="wtabs__pill" aria-hidden="true" />
+            {TABS.map((t, i) => (
+              <button type="button" className="wtabs__tab" key={t.value} data-wtab={t.value} data-name={t.label} aria-pressed={i === 0}>
+                {t.label}
+                <span className="wtabs__count">{t.count}<span className="visually-hidden"> projects</span></span>
+              </button>
+            ))}
           </div>
-          <div className="wgroup__list">
-            {of(g.group).map((p, i) => <Card key={p.name} p={p} first={gi === 0 && i === 0} />)}
-          </div>
-        </section>
-      ))}
+          <WorkMenu />
+          <SearchField label="Search projects" spellCheck={false} enterKeyHint="search" data-wfind="" />
+          <p className="visually-hidden" role="status" data-wstatus="" />
+        </search>
+
+        <div className="works__list">
+          {PROJECTS.map((p, i) => <Card key={p.name} p={p} first={i < 2} />)}
+        </div>
+        <div className="works__empty" hidden data-wempty="">
+          <p data-wempty-text="" />
+          <button type="button" className="btn btn--small" hidden data-weverywhere=""><span className="btn__label">Search all projects</span></button>
+          <button type="button" className="btn btn--small" hidden data-wreset=""><span className="btn__label">Show all projects</span></button>
+        </div>
+      </section>
 
       <section className="section ghub" data-theme="light" aria-labelledby="more-title">
         <a className="ghub__card" href="https://github.com/alnoman30?tab=repositories" target="_blank" rel="noopener noreferrer" data-reveal="">

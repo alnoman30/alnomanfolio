@@ -4,13 +4,10 @@
    its full-page screenshot in public/assets/images/projects, and add an entry here.
    Images are cached for 30 days: when a cover changes, raise the number after ?v= (here, FeaturedWork.tsx, AboutPage.tsx). */
 
-/** product: shown large on the Work page, with the list of what it does */
-export type ProjectGroup = "product" | "laravel" | "front";
-
 export type Project = {
   name: string;
   kind: string;
-  /** categories of the home page filter */
+  /** its categories (lib/project-categories.ts), for the filters on the home page and the Work page */
   cat: string;
   stack: string;
   tag: string;
@@ -19,9 +16,8 @@ export type Project = {
   cover: string;
   full: string;
   alt: string;
-  group: ProjectGroup;
   desc: string;
-  /** only for products */
+  /** what it does, for the search on the Work page */
   does?: string[];
 };
 
@@ -33,7 +29,6 @@ export const PROJECTS: Project[] = [
     href: "https://aahari.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/aahari-restaurant-ordering-website-cover.webp?v=2`, full: `${DIR}/aahari-restaurant-ordering-website.webp`,
     alt: "Aahari restaurant ordering website by Abdullah Al Noman, home page and admin dashboard",
-    group: "product",
     desc: "A full restaurant website. Guests order food or book a table, and the restaurant runs everything from its own admin panel.",
     does: [
       "Menu, cart with coupons and checkout",
@@ -47,7 +42,6 @@ export const PROJECTS: Project[] = [
     href: "https://openloop-alnoman.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/openloop-ai-assistant-nextjs-app-cover.webp?v=2`, full: `${DIR}/openloop-ai-assistant-nextjs-app.webp`,
     alt: "OpenLoop AI personal assistant app by Abdullah Al Noman",
-    group: "product",
     desc: "An AI assistant that remembers what you owe, what you promised and what you're waiting for.",
     does: [
       "Tasks, follow-ups, promises and payments in one place",
@@ -60,7 +54,6 @@ export const PROJECTS: Project[] = [
     href: "https://memoryvault-ai-alnoman30s-projects.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/memoryvault-ai-nextjs-app-cover.webp?v=2`, full: `${DIR}/memoryvault-ai-nextjs-app.webp`,
     alt: "MemoryVault AI document vault app by Abdullah Al Noman",
-    group: "product",
     desc: "A private vault for your documents, with a chat that has read all of them.",
     does: [
       "Upload any file and organise it in folders",
@@ -73,7 +66,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman30.github.io/varnox/", label: "Visit site",
     cover: `${DIR}/grid/varnox-car-detailing-website-cover.webp?v=1`, full: `${DIR}/varnox-car-detailing-website.webp`,
     alt: "Varnox car detailing website homepage",
-    group: "front",
     desc: "A five-page car detailing website with a filterable portfolio, a before and after slider and a quote form, with GSAP animation on scroll.",
   },
   {
@@ -81,7 +73,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman30.github.io/Lintel-Real-estate/", label: "Visit site",
     cover: `${DIR}/grid/lintel-real-estate-website-cover.webp?v=1`, full: `${DIR}/lintel-real-estate-website.webp`,
     alt: "Lintel real estate website homepage",
-    group: "front",
     desc: "A six-page real estate website where you can filter homes, save the ones you like and open each one, with GSAP animation on scroll.",
   },
   {
@@ -89,7 +80,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman30.github.io/Tormuz/", label: "Visit site",
     cover: `${DIR}/grid/tormuz-cover.webp?v=2`, full: `${DIR}/tormuz.webp`,
     alt: "Tormuz startup agency website homepage",
-    group: "front",
     desc: "A responsive, multi-page website for startups and digital agencies, with case studies, services, testimonials, an FAQ and a blog.",
   },
   {
@@ -97,7 +87,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman-panto-design.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/reactjs-panto-furniture-cover.webp?v=2`, full: `${DIR}/reactjs-panto-furniture.webp`,
     alt: "Panto React furniture store homepage",
-    group: "front",
     desc: "A furniture store front end in React.js that presents collections and products in a clean, modern layout.",
   },
   {
@@ -105,7 +94,6 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/alnoman30/Ultras-Ecommerce-Fullstack-Laravel", label: "View code",
     cover: `${DIR}/grid/laravel-ecommerce-ultras-cover.webp?v=2`, full: `${DIR}/laravel-ecommerce-ultras.webp`,
     alt: "Ultras Laravel e-commerce storefront",
-    group: "laravel",
     desc: "A full-stack online store built with Laravel: product browsing, a shopping cart and checkout.",
   },
   {
@@ -113,7 +101,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman-canvix-agency.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/canvix-agency-reactjs-frontend-cover.webp?v=2`, full: `${DIR}/canvix-agency-reactjs-frontend.webp`,
     alt: "Canvix React agency website homepage",
-    group: "front",
     desc: "A responsive agency website in React.js that puts services and work in a polished, dark layout.",
   },
   {
@@ -121,7 +108,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman30.github.io/Syrah_frontend_design/", label: "Visit site",
     cover: `${DIR}/grid/syrah-wine-frontend-design-cover.webp?v=2`, full: `${DIR}/syrah-wine-frontend-design.webp`,
     alt: "Syrah wine shop website homepage",
-    group: "front",
     desc: "A multi-page wine shop with a brand story, product grid, events, a deal-of-the-week countdown and a news slider.",
   },
   {
@@ -129,7 +115,6 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/alnoman30/clickverse-fullstack-laravel", label: "View code",
     cover: `${DIR}/grid/clickverse-cover.webp?v=2`, full: `${DIR}/clickverse.webp`,
     alt: "Clickverse Laravel blog homepage",
-    group: "laravel",
     desc: "A blog platform with its own admin dashboard for posts, categories, tags and users.",
   },
   {
@@ -137,7 +122,6 @@ export const PROJECTS: Project[] = [
     href: "https://alnoman-task-assistant.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/react-js-task-manager-cover.webp?v=2`, full: `${DIR}/react-js-task-manager.webp`,
     alt: "Task Assistant React task manager app",
-    group: "front",
     desc: "A React.js site for a task manager, made for planning, tracking and finishing the day's work.",
   },
 ];

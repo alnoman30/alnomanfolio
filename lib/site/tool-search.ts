@@ -7,7 +7,14 @@
    word counts.
    ========================================================================== */
 
-const wordsOf = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export const wordsOf = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** The cards that have every word of the query. Also used by the Work page (work-filter.ts). */
+export function findByWords<T extends { words: string[] }>(cards: T[], query: string[]): T[] {
+  const by = (test: (word: string, q: string) => boolean) => cards.filter((c) => query.every((q) => c.words.some((w) => test(w, q))));
+  const fromStart = by((w, q) => w.startsWith(q));
+  return fromStart.length ? fromStart : by((w, q) => w.includes(q));
+}
 
 export function initToolSearch(): void {
   const input = document.querySelector<HTMLInputElement>("[data-toolfind]");
@@ -17,15 +24,9 @@ export function initToolSearch(): void {
   const status = document.querySelector<HTMLElement>("[data-toolfind-status]");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const search = (query: string[]) => {
-    const by = (test: (word: string, q: string) => boolean) => cards.filter((c) => query.every((q) => c.words.some((w) => test(w, q))));
-    const fromStart = by((w, q) => w.startsWith(q));
-    return fromStart.length ? fromStart : by((w, q) => w.includes(q));
-  };
-
   const update = () => {
     const query = wordsOf(input.value);
-    const found = new Set(search(query));
+    const found = new Set(findByWords(cards, query));
 
     cards.forEach((c) => {
       const back = c.el.hidden && found.has(c);

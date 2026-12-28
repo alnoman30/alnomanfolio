@@ -2,10 +2,12 @@
 // Ported 1:1 from the original vanilla script (assets/js/chat-popup.js) so every animation and
 // interaction behaves exactly as before. Type-checking is off for this file only; the
 // behaviour is unchanged apart from the small Next.js notes marked "Next.js:".
+import { TOOLS } from "@/lib/tools";
+
 /* ==========================================================================
    CHAT ASSISTANT with a WhatsApp hand-off  (assets/css/chat-popup.css)
    A small chat window that answers common questions on the spot
-   (services, stack, past work, hiring) and walks a visitor through a
+   (services, stack, past work, the free tools, hiring) and walks a visitor through a
    short project brief. Everything they say is then handed to WhatsApp
    (or email) as a ready-to-send message, so the real conversation
    continues with Noman directly.
@@ -223,6 +225,7 @@ export function initChatPopup(): void {
       { label: "🚀 Start a project", go: project },
       { label: "🛠 What do you build?", go: services },
       { label: "🗂 See my work", go: work },
+      { label: "🧰 Free tools", go: tools },
       { label: "💼 Hiring for a role?", go: hiring },
       { label: "💬 Talk to Noman", go: talk },
       { label: "📄 View Resume", go: cv }
@@ -284,6 +287,42 @@ export function initChatPopup(): void {
     say('There are 12 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
     chips([{ label: "Start a project", go: project, primary: true }, back()]);
   }
+  /* ---------- the free tools (lib/tools.ts) ---------- */
+  function toolLinks(list, cls) {
+    return el("div", cls, list.map(function (t) {
+      return '<a href="/tools/' + t.slug + '"><b>' + esc(t.name).replace("/", "/<wbr>") + "</b>" + (cls === "wchat__work" ? "<span>" + esc(t.does) + "</span>" + ICON.arrow : "") + "</a>";
+    }).join(""));
+  }
+  function tools() {
+    say("I made " + TOOLS.length + " free tools for web work. They run in your browser, with no sign-up:", toolLinks(TOOLS, "wchat__tools"));
+    say('Pick one, or tell me what you need, like “compress an image”. They are all on the <a href="/tools">Tools page</a> too.');
+    chips([{ label: "Start a project", go: project, primary: true }, back()]);
+  }
+  function foundTools(list) {
+    say(list.length === 1 ? "Yes, I have a free tool for that. It runs in your browser:" : "Yes, these free tools can help. They run in your browser:", toolLinks(list, "wchat__work"));
+    chips([{ label: "See all tools", go: tools, primary: true }, { label: "Start a project", go: project }, back()]);
+  }
+  // Which tools a typed message asks for. A word that belongs to one tool only ("json", "webp") is enough.
+  // Otherwise there has to be something to do ("compress", "convert") and two words that fit the tool.
+  var PLAIN = /^(to|css|code|page|color|box|generator|checker|tester|formatter|converter|optimizer|encoder|decoder|reorder)$/;
+  var TASK = /\b(convert|compress|minify|optimi[sz]e|shrink|resize|encode|decode|format|beautify|validate|rearrange|rotate|merge|check)/;
+  function wordsOf(s) { return (s.toLowerCase().match(/[a-z0-9]+/g) || []).map(function (w) { return w.length > 3 ? w.replace(/s$/, "") : w; }); }
+  function matchTools(t) {
+    // about a project or the resume, not about a tool
+    if (/laravel|php|mysql|back[- ]?end|react|next\.?js|shopify|figma|web ?site|web ?app|resume|résumé|\bcv\b/.test(t)) return [];
+    var said = wordsOf(t);
+    var has = function (w) { return said.indexOf(w) !== -1; };
+    var named = TOOLS.filter(function (x) { return wordsOf(x.name).some(function (w) { return !PLAIN.test(w) && has(w); }); });
+    if (named.length) return named;
+    if (!TASK.test(t)) return [];
+    var best = 2, found = [];
+    TOOLS.forEach(function (x) {
+      var hits = wordsOf(x.name + " " + x.find).filter(function (w, i, all) { return all.indexOf(w) === i && has(w); }).length;
+      if (hits > best) { best = hits; found = [x]; } else if (hits === best) found.push(x);
+    });
+    return found;
+  }
+
   function hiring() {
     say("Yes, I'm looking for a full-time on-site role as a Website Developer or Sales Development Representative (SDR) in Dhaka, and I'm open to hybrid work too.");
     say('Right now I work at Getweb Inc. as a Junior Web Developer &amp; SDR. My resume and <a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a> have the details.');
@@ -310,6 +349,10 @@ export function initChatPopup(): void {
     var t = v.toLowerCase();
     if (/\b(hi|hello|hey|salam|assalam|hola)\b/.test(t) && t.length < 25) { say("Hello! 👋 How can I help?"); menu(true); return; }
     if (/\b(job|hire you|hiring|vacancy|recruit|on-?site|full[- ]?time|role|position|join|interview|sdr)\b/.test(t)) return hiring();
+    var fits = matchTools(t);
+    if (fits.length) return foundTools(fits.slice(0, 3));
+    // "your tools" are the free ones; "what tools do you use" is about the stack
+    if (/\btools?\b/.test(t) && !/\bai\b|\byou (use|know|work)|tech|stack|language|framework/.test(t)) return tools();
     if (/shopify|e-?commerce|store|shop\b/.test(t)) return topic("shopify");
     if (/\bai\b|chat ?bot|gpt|openai|gemini|automation|prompt/.test(t)) return topic("ai");
     if (/laravel|php|mysql|backend|back[- ]end|database|admin panel|api/.test(t)) return topic("laravel");

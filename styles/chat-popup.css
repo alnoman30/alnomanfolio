@@ -117,6 +117,11 @@
 .wchat__work b { font-size: 13.5px; font-weight: 700; }
 .wchat__work span { grid-column: 1; font-size: 12.5px; color: var(--w-mute); }
 .wchat__work svg { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--w-mute); }
+.wchat__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; width: 100%; min-width: 252px; }
+.wchat__tools a { display: flex; align-items: center; min-height: 46px; padding: 7px 12px; border-radius: 12px; background: var(--w-bg-2); border: 1px solid var(--w-line); color: var(--w-text); font-size: 13px; line-height: 1.25; text-decoration: none; transition: border-color .25s, background .25s; }
+.wchat__tools a:hover { border-color: rgba(244, 245, 243, .35); background: rgba(244, 245, 243, .06); }
+.wchat__tools b { min-width: 0; font-weight: 700; }
+.wchat__work a:focus-visible, .wchat__tools a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .wchat__card { padding: 12px; border-radius: 14px; background: var(--w-bg-2); border: 1px solid var(--w-line); display: grid; gap: 8px; }
 .wchat__preview {
   margin: 0; max-height: 150px; overflow: auto; padding: 10px 11px; border-radius: 10px; background: #171717;

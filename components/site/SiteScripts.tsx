@@ -19,6 +19,7 @@ import { initContactGradient } from "@/lib/site/contact-gradient";
 import { initChatPopup } from "@/lib/site/chat-popup";
 import { initServiceStack } from "@/lib/site/service-stack";
 import { initInnerPages } from "@/lib/site/inner-pages";
+import { initAboutPage } from "@/lib/site/about-page";
 import { initTextRoll } from "@/lib/site/text-roll";
 import { initToolCards } from "@/lib/site/tool-cards";
 import { initToolSearch } from "@/lib/site/tool-search";
@@ -68,6 +69,7 @@ export default function SiteScripts() {
     initChatPopup();
     initServiceStack();
     initInnerPages();
+    initAboutPage();
     initToolCards();
     initToolSearch();
     initWorkFilter();

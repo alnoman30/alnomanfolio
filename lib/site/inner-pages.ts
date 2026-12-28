@@ -4,7 +4,7 @@
    when its page is not open):
    1. Services: the clip on the left follows the service you are reading
    2. FAQ: the big face changes with the question you are on
-   3. Contact: how far Dhaka is from the visitor's own clock
+   3. Contact and About: how far Dhaka is from the visitor's own clock
    4. any [data-talk-open] button opens the Cal.com calendar
    5. Services: the cards and the line of "How a project goes" appear when you reach them
    ========================================================================== */
@@ -70,15 +70,17 @@ function initListeningFace() {
   });
 }
 
-/* ---------- 3. Contact ---------- */
+/* ---------- 3. Contact, About ---------- */
 function initTimeGap() {
   const el = document.querySelector<HTMLElement>("[data-time-gap]");
   if (!el) return;
   const minutes = 360 + new Date().getTimezoneOffset(); // Dhaka is GMT+6 all year
-  if (minutes === 0) { el.textContent = "We are on the same clock, so any time that suits you suits me."; return; }
+  const short = el.dataset.timeGap === "short"; // the clock on the About page
+  if (minutes === 0) { el.textContent = short ? "Same time as you" : "We are on the same clock, so any time that suits you suits me."; return; }
   const h = Math.abs(minutes) / 60;
   const hours = `${Number.isInteger(h) ? h : h.toFixed(h * 2 % 1 ? 2 : 1)} ${h === 1 ? "hour" : "hours"}`;
-  el.textContent = `Dhaka is ${hours} ${minutes > 0 ? "ahead of" : "behind"} you, so I may answer while you are asleep.`;
+  const gap = `${hours} ${minutes > 0 ? "ahead of" : "behind"} you`;
+  el.textContent = short ? gap : `Dhaka is ${gap}, so I may answer while you are asleep.`;
 }
 
 /* ---------- 4. Book a call ---------- */

@@ -38,6 +38,19 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    name: "Image Resizer", kind: "Free social media image tool", cat: "react", stack: "React · TypeScript · ONNX Runtime", tag: "Live tool",
+    href: "https://social-media-image-resizer.vercel.app/", label: "Visit site",
+    cover: `${DIR}/grid/social-media-image-resizer-cover.webp?v=1`, full: `${DIR}/social-media-image-resizer.webp`,
+    alt: "Social Media Image Resizer by Abdullah Al Noman, one picture resized for Instagram, Facebook, LinkedIn, X and YouTube",
+    desc: "Open one picture and get it in the right size for every social platform, with faces and text kept in the frame.",
+    does: [
+      "35 sizes for seven platforms, or your own width and height",
+      "Finds faces and text, and keeps them in every size",
+      "Up to 20 pictures at once, saved as one ZIP",
+      "Runs in the browser, so no picture is uploaded",
+    ],
+  },
+  {
     name: "OpenLoop", kind: "AI personal assistant app", cat: "react", stack: "Next.js · Supabase · Gemini AI", tag: "Live app",
     href: "https://openloop-alnoman.vercel.app/", label: "Visit site",
     cover: `${DIR}/grid/openloop-ai-assistant-nextjs-app-cover.webp?v=2`, full: `${DIR}/openloop-ai-assistant-nextjs-app.webp`,

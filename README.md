@@ -21,6 +21,7 @@ The tools also use SVGO, pdf.js, pdf-lib, highlight.js, jSquash (WebP) and fflat
 | Project | Stack | Link |
 | --- | --- | --- |
 | Aahari, restaurant ordering website with admin panel | React, Laravel 12, Tailwind CSS | [Live site](https://aahari.vercel.app/) |
+| Social Media Image Resizer, free online image tool | React, TypeScript, ONNX Runtime | [Live tool](https://social-media-image-resizer.vercel.app/) |
 | OpenLoop, AI personal assistant for unfinished tasks | Next.js, Supabase, Gemini AI | [Live app](https://openloop-alnoman.vercel.app/) |
 | MemoryVault AI, document vault with AI chat | Next.js, Supabase, Gemini AI | [Live app](https://memoryvault-ai-alnoman30s-projects.vercel.app/) |
 | Varnox, car detailing website | HTML, Tailwind CSS v4, GSAP | [Live site](https://alnoman30.github.io/varnox/) |

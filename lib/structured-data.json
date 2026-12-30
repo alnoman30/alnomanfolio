@@ -169,6 +169,13 @@
           "item": {
             "@id": "https://alnoman.vercel.app/#project-varnox"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@id": "https://alnoman.vercel.app/#project-social-media-image-resizer"
+          }
         }
       ]
     },
@@ -330,6 +337,18 @@
       "description": "A five-page car detailing website front end built with HTML, Tailwind CSS v4, GSAP, Splide.js and Lenis, with a filterable portfolio, a before and after slider, service packages and a quote form, hosted on GitHub Pages.",
       "url": "https://alnoman30.github.io/varnox/",
       "image": "https://alnoman.vercel.app/assets/images/projects/varnox-car-detailing-website.webp",
+      "author": {
+        "@id": "https://alnoman.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://alnoman.vercel.app/#project-social-media-image-resizer",
+      "name": "Social Media Image Resizer",
+      "alternateName": "Image Resizer",
+      "description": "A free online tool built with React and TypeScript that resizes one picture for Instagram, Facebook, LinkedIn, X, YouTube, Pinterest and TikTok. It keeps faces and text in the frame, and it runs in the browser, so no picture is uploaded.",
+      "url": "https://social-media-image-resizer.vercel.app/",
+      "image": "https://alnoman.vercel.app/assets/images/projects/social-media-image-resizer.webp",
       "author": {
         "@id": "https://alnoman.vercel.app/#person"
       }

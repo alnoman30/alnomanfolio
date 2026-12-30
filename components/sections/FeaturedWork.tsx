@@ -10,17 +10,47 @@ export default function FeaturedWork() {
           <p className="work__hint">{"Scroll to explore "}<svg aria-hidden="true"><use href="#i-arrow" /></svg></p>
         </div>
         <div className="work__track">
-          <article className="pcard" data-cursor="Visit">
-            <a href="https://aahari.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
+          <article className="pcard" data-cursor="Try it">
+            <a href="https://social-media-image-resizer.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
               <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/aahari-restaurant-ordering-website-cover.webp?v=2" alt="Aahari restaurant ordering website by Abdullah Al Noman, home page and admin dashboard" width="1200" height="900" loading="lazy" decoding="async" />
-                <img className="pcard__full" data-src="/assets/images/projects/aahari-restaurant-ordering-website.webp" alt="" aria-hidden="true" />
+                <img className="pcard__cover" src="/assets/images/projects/covers/social-media-image-resizer-cover.webp?v=1" alt="Social Media Image Resizer by Abdullah Al Noman, one picture resized for Instagram, Facebook, LinkedIn, X and YouTube" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__full" data-src="/assets/images/projects/social-media-image-resizer.webp" alt="" aria-hidden="true" />
+                <span className="pcard__tag">Live tool</span>
+              </div>
+              <div className="pcard__meta"><span>Free online image tool</span><span>React · TypeScript · ONNX Runtime</span></div>
+              <h3 className="pcard__title">Social Media Image Resizer</h3>
+              <p className="pcard__desc">
+                Open one picture and get it in the right size for Instagram, Facebook, LinkedIn, X, YouTube, Pinterest and TikTok. Faces and text stay in the frame, and nothing is uploaded.
+              </p>
+              <span className="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </article>
+          <article className="pcard" data-cursor="Visit">
+            <a href="https://alnoman30.github.io/varnox/" target="_blank" rel="noopener noreferrer" className="pcard__link">
+              <div className="pcard__media">
+                <img className="pcard__cover" src="/assets/images/projects/covers/varnox-car-detailing-website-cover.webp?v=1" alt="Varnox car detailing website homepage" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__full" data-src="/assets/images/projects/varnox-car-detailing-website.webp" alt="" aria-hidden="true" />
                 <span className="pcard__tag">Live site</span>
               </div>
-              <div className="pcard__meta"><span>Restaurant ordering website</span><span>React · Laravel 12 · Tailwind CSS</span></div>
-              <h3 className="pcard__title">Aahari – Restaurant Ordering Website</h3>
+              <div className="pcard__meta"><span>Car detailing website</span><span>HTML · Tailwind CSS v4 · GSAP</span></div>
+              <h3 className="pcard__title">Varnox</h3>
               <p className="pcard__desc">
-                A full restaurant website: menu, cart with coupons, checkout, table booking and live order tracking, plus an admin panel for orders, dishes, riders and reservations.
+                A five-page car detailing website with a filterable portfolio, a before and after slider and a quote form, with GSAP animation on scroll.
+              </p>
+              <span className="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </article>
+          <article className="pcard" data-cursor="Visit">
+            <a href="https://alnoman30.github.io/Lintel-Real-estate/" target="_blank" rel="noopener noreferrer" className="pcard__link">
+              <div className="pcard__media">
+                <img className="pcard__cover" src="/assets/images/projects/covers/lintel-real-estate-website-cover.webp?v=1" alt="Lintel real estate website homepage" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className="pcard__full" data-src="/assets/images/projects/lintel-real-estate-website.webp" alt="" aria-hidden="true" />
+                <span className="pcard__tag">Live site</span>
+              </div>
+              <div className="pcard__meta"><span>Real estate website</span><span>HTML · Tailwind CSS v4 · GSAP</span></div>
+              <h3 className="pcard__title">Lintel</h3>
+              <p className="pcard__desc">
+                A six-page real estate website where you can filter homes, save the ones you like and open each one, with GSAP animation on scroll.
               </p>
               <span className="visually-hidden">(opens in a new tab)</span>
             </a>
@@ -36,21 +66,6 @@ export default function FeaturedWork() {
               <h3 className="pcard__title">OpenLoop</h3>
               <p className="pcard__desc">
                 An AI assistant that remembers what you owe, what you promised and what you’re waiting for. Write in Bangla or English; it previews everything and saves only when you confirm.
-              </p>
-              <span className="visually-hidden">(opens in a new tab)</span>
-            </a>
-          </article>
-          <article className="pcard" data-cursor="Visit">
-            <a href="https://memoryvault-ai-alnoman30s-projects.vercel.app/" target="_blank" rel="noopener noreferrer" className="pcard__link">
-              <div className="pcard__media">
-                <img className="pcard__cover" src="/assets/images/projects/covers/memoryvault-ai-nextjs-app-cover.webp?v=2" alt="MemoryVault AI document vault app by Abdullah Al Noman" width="1200" height="900" loading="lazy" decoding="async" />
-                <img className="pcard__full" data-src="/assets/images/projects/memoryvault-ai-nextjs-app.webp" alt="" aria-hidden="true" />
-                <span className="pcard__tag">Live app</span>
-              </div>
-              <div className="pcard__meta"><span>AI document vault app</span><span>Next.js · Supabase · Gemini AI</span></div>
-              <h3 className="pcard__title">MemoryVault AI</h3>
-              <p className="pcard__desc">
-                A private document vault with a bilingual AI chat. Upload files, ask in Bangla or English, and get answers that point to the exact document and page.
               </p>
               <span className="visually-hidden">(opens in a new tab)</span>
             </a>

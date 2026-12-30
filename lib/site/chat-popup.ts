@@ -67,6 +67,7 @@ export function initChatPopup(): void {
   };
   var WORK = [
     { name: "Aahari", type: "Restaurant ordering website · React, Laravel 12", url: "https://aahari.vercel.app/" },
+    { name: "Social Media Image Resizer", type: "Free image tool · React, TypeScript", url: "https://social-media-image-resizer.vercel.app/" },
     { name: "OpenLoop", type: "AI personal assistant · Next.js, Gemini", url: "https://openloop-alnoman.vercel.app/" },
     { name: "MemoryVault AI", type: "AI document vault · Next.js, Supabase", url: "https://memoryvault-ai-alnoman30s-projects.vercel.app/" },
     { name: "Tormuz", type: "Startup agency website · Tailwind CSS", url: "https://alnoman30.github.io/Tormuz/" }
@@ -284,7 +285,7 @@ export function initChatPopup(): void {
       return '<a href="' + w.url + '" target="_blank" rel="noopener"><b>' + esc(w.name) + "</b><span>" + esc(w.type) + "</span>" + ICON.arrow + "</a>";
     }).join(""));
     say("A few things I built, all live:", list);
-    say('There are 12 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
+    say('There are 13 projects on the <a href="/work">Work page</a>, and more code on <a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>.');
     chips([{ label: "Start a project", go: project, primary: true }, back()]);
   }
   /* ---------- the free tools (lib/tools.ts) ---------- */

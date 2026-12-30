@@ -7,7 +7,7 @@ const SEO = {
   path: "/work",
   title: "Work and Projects | Abdullah Al Noman, Web Developer",
   description:
-    "Twelve projects by Abdullah Al Noman: a restaurant ordering website, two AI apps, Laravel builds and front ends in React and Tailwind CSS. With live sites and source code.",
+    "Thirteen projects by Abdullah Al Noman: a restaurant ordering website, an image tool, two AI apps, Laravel builds and front ends in React and Tailwind. With live sites and source code.",
 } as const;
 
 export const metadata = pageMeta(SEO);

@@ -27,7 +27,7 @@
       }
       .e404__card.is-failed .e404__fallback { display: grid; }
 
-      .e404__title { font-size: clamp(40px, 5.4vw, 84px); }
+      .e404__title { font-size: calc(clamp(40px, 5.4vw, 84px) * var(--title-scale)); }
       .e404__lead { max-width: 560px; margin: 18px auto 0; color: var(--bone-2); font-size: clamp(15.5px, 1.25vw, 18px); }
       .e404__path {
         display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: middle;

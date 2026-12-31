@@ -11,7 +11,7 @@
       too, so a new tool is in its answers by itself
    3. build the tool in components/tools and add it to components/tools/ToolApp.tsx
    4. write the texts of its page in lib/tool-content.ts
-   5. add one <url> to public/sitemap.xml
+   The tools are left out of public/sitemap.xml on purpose.
 
    The order follows the colours of the clips, from sky blue round the colour wheel to mint,
    so neighbours always go together. */

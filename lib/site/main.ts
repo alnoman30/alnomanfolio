@@ -549,7 +549,7 @@ export function initMain(): void {
     return;
   }
   gsap.set(heroWords, { yPercent: 70, opacity: 0 });
-  gsap.set(".hero__portrait img", { yPercent: 28 });
+  gsap.set(".hero__memoji", { yPercent: 28 });
   gsap.set(".tile", { opacity: 0, scale: 0.6 });
   gsap.set([".hero__intro > *", ".hero__actions > *", ".hero__note", ".nav"], { opacity: 0, y: 24 });
 
@@ -586,7 +586,7 @@ export function initMain(): void {
       .to(".loader__stack", { yPercent: -100 * steps / (steps + 1), duration: 1.5, ease: "power3.inOut" }, 0.5)
       .to({}, { duration: 0.4 });
   });
-  // the grid covers the page until the text has played and the hero photo and fonts are ready
+  // the grid covers the page until the text has played and the hero memoji and fonts are ready
   Promise.all([textDone, imgReady, fontsReady]).then(intro);
 
   function intro() {
@@ -621,7 +621,7 @@ export function initMain(): void {
       .to(gridAt, { t: 0, duration: time, ease: "none", onUpdate: drawGrid }, OPEN)
       .call(unlock, null, OPEN + time)
       // the hero comes in behind the grid, so every cell that empties already shows a piece of it
-      .to(".hero__portrait img", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, OPEN + 0.1)
+      .to(".hero__memoji", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, OPEN + 0.1)
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, OPEN + 0.25)
       .fromTo(".hero__face", { rotate: -200, scale: 0.7 }, { rotate: 0, scale: 1, duration: 1.7, ease: "expo.out", clearProps: "transform" }, "<")
       .to([".hero__intro > *", ".hero__actions > *", ".nav"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, OPEN + 0.12)
@@ -643,7 +643,7 @@ export function initMain(): void {
       defaults: { ease: "none" },
       scrollTrigger: { trigger: ".hero", start: "top top", end: "+=110%", pin: stage, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
     });
-    tl.fromTo(".hero__portrait", { yPercent: 12, scale: 0.95 }, { yPercent: -4, scale: 1.04, duration: 1 }, 0)
+    tl.fromTo(".hero__portrait", { yPercent: 2, scale: 0.95 }, { yPercent: -10, scale: 1.04, duration: 1 }, 0)
       .fromTo(".hero__name", { yPercent: 0, scale: 1 }, { yPercent: -28, scale: 0.94, duration: 1 }, 0)
       .to(".hero__glow", { scale: 1.3, opacity: 0.5, duration: 1 }, 0)
       .to(".hero__grid", { yPercent: -12, opacity: 0, duration: 1 }, 0)

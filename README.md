@@ -66,7 +66,8 @@ public/assets/       images, fonts, sounds, résumé
 2. Add one line to the `TOOLS` list in `lib/tools.ts`; `find` holds extra words for the search box on `/tools`. The order there is the order of the cards; the first four are on the home page.
 3. Build the tool in `components/tools/<Name>.tsx` from the parts in `ui.tsx`, and add it to `components/tools/ToolApp.tsx`.
 4. Write the texts of its page in `lib/tool-content.ts` (how it works, how to, features, questions, SEO title and description).
-5. Add one `<url>` to `public/sitemap.xml`.
+
+The tools are left out of `public/sitemap.xml` on purpose.
 
 The card on `/tools`, the page `/tools/<slug>` and its structured data are made from these files. TypeScript tells you if one of them is missing.
 

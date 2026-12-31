@@ -58,6 +58,7 @@
   --f-serif: "Marcellus", Georgia, serif;
   --f-hand: "Syne", ui-sans-serif, system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* tools only */
+  --title-scale: .8;        /* size of every page, section and card title; the hero and footer names are not part of it */
   --note: #f4f5f3;          /* sticker labels: the off-white of the reference badges */
 
   --gutter: clamp(16px, 4vw, 56px);
@@ -125,7 +126,7 @@ img::selection, video::selection, svg::selection, canvas::selection { background
 .serif { font-family: var(--f-serif); font-style: normal; font-weight: 400; letter-spacing: -.01em; text-transform: none; }
 .title {
   font-family: var(--f-head); font-weight: 400; text-transform: none;
-  font-size: clamp(44px, 6.4vw, 108px); line-height: 1.02; letter-spacing: -.02em; margin: 0;
+  font-size: calc(clamp(44px, 6.4vw, 108px) * var(--title-scale)); line-height: 1.02; letter-spacing: -.02em; margin: 0;
 }
 .title .serif { font-size: 1em; letter-spacing: -.02em; }
 

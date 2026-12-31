@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { parentPage, type SitePath } from "./pages";
 
 export const SITE = "https://alnoman.vercel.app";
-export const OG_IMAGE = `${SITE}/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=8`;
+export const OG_IMAGE = `${SITE}/assets/images/abdullah-al-noman-web-developer-thumbnail.jpg?v=10`;
 
 type PageSeo = { path: SitePath; title: string; description: string };
 

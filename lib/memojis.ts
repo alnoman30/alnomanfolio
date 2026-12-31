@@ -13,6 +13,14 @@ const DIR = "/assets/images/memoji";
 
 export const MEMOJI_AVATAR = `${DIR}/noman-memoji-avatar.webp`; // small, for the header circle
 
+/* The big memoji in the hero (components/sections/HeroMemoji.tsx). Made from noman-memoji-smile.webp:
+   the irises are taken out (they are drawn on top and move), and the lids file is a strip of the same
+   face with its eyes shut. All three have to be made again together when the face changes. */
+export const HERO_MEMOJI = `${DIR}/noman-memoji-hero.webp`;
+export const HERO_MEMOJI_SRCSET = `${DIR}/noman-memoji-hero-900.webp 900w, ${DIR}/noman-memoji-hero.webp 1800w`;
+export const HERO_MEMOJI_SIZES = "(max-width: 900px) min(88vw, 460px), min(77vh, 54vw)";
+export const HERO_MEMOJI_LIDS = `${DIR}/noman-memoji-hero-lids.webp`;
+
 export const MEMOJIS: Memoji[] = [
   {
     name: "smile",

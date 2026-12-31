@@ -1,4 +1,5 @@
 import SiteShell from "@/components/site/SiteShell";
+import { HERO_MEMOJI, HERO_MEMOJI_SIZES, HERO_MEMOJI_SRCSET } from "@/lib/memojis";
 import structuredData from "@/lib/structured-data.json";
 
 import Hero from "@/components/sections/Hero";
@@ -19,14 +20,14 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
-      {/* hero photo: the LCP image, fetched before anything else */}
+      {/* hero memoji: the LCP image, fetched before anything else */}
       <link
         rel="preload"
-        href="/assets/images/noman-main-hero.webp?v=3"
+        href={HERO_MEMOJI}
         as="image"
         fetchPriority="high"
-        imageSrcSet="/assets/images/noman-main-hero-800.webp?v=3 800w, /assets/images/noman-main-hero.webp?v=3 1127w"
-        imageSizes="(max-width: 900px) min(100vw, 520px), min(96vh, 64vw)"
+        imageSrcSet={HERO_MEMOJI_SRCSET}
+        imageSizes={HERO_MEMOJI_SIZES}
       />
       <SiteShell path="/" jsonLd={structuredData}>
         <Hero />

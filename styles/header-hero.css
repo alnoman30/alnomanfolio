@@ -239,11 +239,11 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* ---------- Hero (desktop: pinned parallax stage) ---------- */
 .hero { position: relative; }
 .hero__stage { --cell: 88px; position: relative; height: 100svh; min-height: 660px; overflow: hidden; }
-/* The stage clips its content (overflow: hidden), so the glow and the bottom of
-   the portrait used to end in a hard horizontal line once the stage scrolled
-   up after the pin. This fade blends that edge into the page background. */
+/* The stage clips its content (overflow: hidden), so the glow would end in a hard
+   horizontal line once the stage scrolls up after the pin. This fade blends that
+   edge into the page background. It sits under the memoji, which has its own fade. */
 @media (min-width: 901px) {
-  .hero__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 5; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ink) 92%); }
+  .hero__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ink) 92%); }
 }
 
 .hero__glow {
@@ -304,17 +304,20 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .hero__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hero__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(185, 208, 255, .5); opacity: 0; }
 
-/* Portrait in front of the name */
-.hero__portrait { position: absolute; left: 50%; bottom: 0; z-index: 4; width: min(96vh, 64vw); aspect-ratio: 1127 / 976; margin: 0; translate: -50% 0; }
-.hero__portrait img {
-  width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
-  /* two fades, intersected: bottom fade + side fades, so both jacket sleeves melt into the dark
-     background instead of ending on a hard white edge (the photo's right sleeve is cropped) */
-  -webkit-mask-image: linear-gradient(#000 60%, transparent 97%), linear-gradient(90deg, transparent 3%, #000 24%, #000 76%, transparent 95%);
-  mask-image: linear-gradient(#000 60%, transparent 97%), linear-gradient(90deg, transparent 3%, #000 24%, #000 76%, transparent 95%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+/* Memoji in front of the name (HeroMemoji.tsx, lib/site/hero-memoji.ts).
+   .hero__portrait  scroll parallax    .hero__memoji  entrance after the preloader
+   .hero__head      leans a little towards the pointer (--lx, --ly: -1 to 1) */
+.hero__portrait { position: absolute; left: 50%; bottom: 0; z-index: 4; width: min(77vh, 54vw); aspect-ratio: 1; margin: 0; translate: -50% 0; }
+.hero__memoji, .hero__head { position: absolute; inset: 0; }
+.hero__head {
+  transform-origin: 50% 96%; transform: translate(calc(var(--lx, 0) * .9%), calc(var(--ly, 0) * .5%)) rotate(calc(var(--lx, 0) * 1.6deg));
+  /* the jacket melts into the page instead of ending on a straight edge */
+  -webkit-mask-image: linear-gradient(#000 80%, transparent 98%); mask-image: linear-gradient(#000 80%, transparent 98%);
 }
-/* (no halo behind the portrait: the photo sits cleanly on the background) */
+.hero__head img, .hero__eyes { position: absolute; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.hero__plate, .hero__eyes { inset: 0; width: 100%; height: 100%; }
+/* the shut eyes: a strip over the glasses, uncovered from the top for a blink */
+.hero__lids { left: 31.111%; top: 44%; width: 40%; height: auto; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 
 /* Handwritten note */
 .hero__note {
@@ -394,11 +397,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
     -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 72%, transparent);
     mask-image: linear-gradient(transparent, #000 14%, #000 72%, transparent);
   }
-  .hero__portrait { position: relative; left: auto; bottom: auto; translate: none; order: 2; width: min(100vw, 520px); margin: -15vw auto 0; }
-  .hero__portrait img {
-    -webkit-mask-image: linear-gradient(#000 68%, transparent 100%), linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 96%);
-    mask-image: linear-gradient(#000 68%, transparent 100%), linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 96%);
-  }
+  .hero__portrait { position: relative; left: auto; bottom: auto; translate: none; order: 2; width: min(88vw, 460px); margin: -12vw auto 0; }
   .hero__note { position: relative; left: auto; top: auto; translate: none; rotate: -3deg; order: 3; margin: -6px auto 0; font-size: 17px; text-align: center; }
   .hero__note svg { display: none; }
   .tiles { order: 4; display: grid; grid-template-columns: repeat(5, 54px); justify-content: center; gap: 12px; margin: 24px auto 0; --sz: 54px; }

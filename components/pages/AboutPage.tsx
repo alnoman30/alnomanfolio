@@ -145,7 +145,7 @@ export default function AboutPage() {
           </div>
 
           <div className="bcard bcard--photo" data-reveal="">
-            <img src={`${IMG}/about-me.webp`} alt="Abdullah Al Noman in a yellow hoodie" width="649" height="855" loading="lazy" decoding="async" />
+            <img src={`${IMG}/noman-main-hero.webp?v=3`} alt="Abdullah Al Noman, web developer in Dhaka, in a white jacket" width="1127" height="976" loading="lazy" decoding="async" />
           </div>
 
           <div className="bcard bcard--clock" data-reveal="">

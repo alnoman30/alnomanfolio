@@ -1,5 +1,6 @@
 /* HERO */
 import DoodleFace from "@/components/site/DoodleFace";
+import HeroMemoji from "./HeroMemoji";
 import HeroMeteors from "./HeroMeteors";
 
 export default function Hero() {
@@ -72,9 +73,7 @@ export default function Hero() {
           {"actually building your site "}
           <svg viewBox="0 0 90 40" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 30c18-14 44-20 76-10" /><path d="M70 12l11 8-12 6" /></svg>
         </p>
-        <figure className="hero__portrait">
-          <img src="/assets/images/noman-main-hero.webp?v=3" srcSet="/assets/images/noman-main-hero-800.webp?v=3 800w, /assets/images/noman-main-hero.webp?v=3 1127w" sizes="(max-width: 900px) min(100vw, 520px), min(96vh, 64vw)" alt="Abdullah Al Noman, web developer in Dhaka, in a white jacket" width="1127" height="976" fetchPriority="high" />
-        </figure>
+        <HeroMemoji />
         <div className="hero__bar">
           <div className="hero__intro">
             <p className="eyebrow eyebrow--dot">Web developer · Dhaka, Bangladesh · Available worldwide</p>

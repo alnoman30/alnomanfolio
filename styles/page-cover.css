@@ -33,7 +33,7 @@ html.cover-on body.is-loading { overflow: visible; }
 
 /* ---------- The big page name (title of the inner pages, components/pages/PageHead.tsx) ---------- */
 .bigword {
-  --bw: clamp(76px, 15.5vw, 262px);
+  --bw: calc(clamp(76px, 15.5vw, 262px) * var(--title-scale));
   position: absolute; left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); top: clamp(112px, 17svh, 176px);
   display: flex; align-items: center; gap: .2em; margin: 0;
   font-family: var(--f-head); font-weight: 400; font-size: var(--bw); line-height: 1; letter-spacing: -.035em; white-space: nowrap;
@@ -45,4 +45,4 @@ html.cover-on body.is-loading { overflow: visible; }
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .bigword__face { font-size: .5em; margin-top: .22em; }
-@media (max-width: 900px) { .bigword { --bw: clamp(64px, 21.5vw, 150px); top: 108px; } }
+@media (max-width: 900px) { .bigword { --bw: calc(clamp(64px, 21.5vw, 150px) * var(--title-scale)); top: 108px; } }

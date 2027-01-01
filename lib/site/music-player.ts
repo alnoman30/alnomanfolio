@@ -7,12 +7,14 @@
    The song goes on when you move to another page: its position is kept for this
    browser tab. A browser that does not allow that carries on with the first click.
 
-   To change the song, replace the file and the title / artist below.
+   To change the song, put the file in public/assets/sounds/playlist/ and change SONG below.
+   Use a new file name: browsers keep the old file for a while.
    ========================================================================= */
 const SONG = {
-  title: "Lumina",
-  artist: "Shuta Yasukochi",
-  src: "/assets/sounds/playlist/lumina-calm-ambient.mp3", // soft, calm ambient (Epidemic Sound)
+  title: "Background music", // shown on the phone's lock screen while it plays
+  artist: "",
+  src: "/assets/sounds/playlist/background-music.mp3",
+  volume: 0.43, // this file is mastered about 3 dB louder than the last one (that played at 0.6): same loudness
 };
 
 export function initMusicPlayer(): void {
@@ -23,7 +25,7 @@ export function initMusicPlayer(): void {
   const audio = new Audio();
   audio.preload = "none";
   audio.loop = true;
-  audio.volume = 0.6;
+  audio.volume = SONG.volume;
 
   // the icon stands still until someone reaches for it (it would replay on every page otherwise)
   ["pointerenter", "focus", "click"].forEach((ev) => button.addEventListener(ev, () => button.classList.remove("is-fresh"), { once: true }));

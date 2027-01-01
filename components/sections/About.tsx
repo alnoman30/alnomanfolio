@@ -10,10 +10,14 @@ export default function About() {
       </div>
       <p className="about__statement" data-split-color="">
         {"I'm Abdullah Al Noman "}
-        <span className="about__face">
-          <img src="/assets/images/noman-about-pill.webp" alt="" width="648" height="240" loading="lazy" />
+        {/* the comma stays with the photo: on a narrow phone it must not start a line */}
+        <span className="about__nobr">
+          <span className="about__face">
+            <img src="/assets/images/noman-about-pill.webp" alt="" width="648" height="240" loading="lazy" />
+          </span>
+          ,
         </span>
-        , a web developer from Dhaka who builds fast websites and web apps, and uses AI tools to ship them quicker.
+        {" a web developer from Dhaka who builds fast websites and web apps, and uses AI tools to ship them quicker."}
       </p>
       <div className="about__grid">
         <div className="facts">

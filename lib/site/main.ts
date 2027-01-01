@@ -18,6 +18,7 @@ import { onWindowLoad } from "./ready";
 import { setFace, startTitleFaces } from "./doodle-faces";
 import { createMenuGrid } from "./menu-grid";
 import { initPageCover, uncover } from "./page-cover";
+import { createPhotoPill } from "./photo-pill";
 import { labelText, setLabelText } from "./text-roll";
 
 export function initMain(): void {
@@ -705,35 +706,51 @@ export function initMain(): void {
      - opacity, not colour: no colour maths and repaint on every frame
      - each letter fades over 10 letters' worth of scroll (duration 1,
        stagger .1), so the edge of the fill is a soft gradient
-     - the photo pill is filled by the same sweep: the photo is uncovered from left
-       to right while the fill passes the pill
+     - when the fill reaches the photo pill, the pill opens by itself and pushes the
+       words after it aside (photo-pill.ts); scrolling back up closes it again
      - split only after the web fonts have loaded, so the line breaks don't move
        afterwards */
   var FAINT = 0.16;
-  var PILL_EMPTY = { clipPath: "inset(0% 100% 0% 0%)", scale: 1.25 };
-  var PILL_FULL = { clipPath: "inset(0% 0% 0% 0%)", scale: 1 };
   var canSplit = typeof window.SplitText !== "undefined";
   if (canSplit) {
     gsap.registerPlugin(SplitText);
-    gsap.set("[data-split-color] .about__face img", PILL_EMPTY);
+    var statements = $$("[data-split-color]").map(function (el) {
+      return { el: el, faces: $$(".about__face", el).map(function (face) { return { el: face, pill: createPhotoPill(face) }; }) };
+    });
     var initStatementFill = function () {
-      $$("[data-split-color]").forEach(function (el) {
+      statements.forEach(function (st) {
+        var el = st.el;
         var split = SplitText.create(el, { type: "words,chars", wordsClass: "word", charsClass: "char" });
         var STEP = 0.1;
-        var PILL = 1.2; // the sweep takes as long over the pill as over 12 letters
+        var PILL = 1.4; // the sweep waits at the pill for as long as 14 letters take, so the photo is open first
         var tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 36%", scrub: 1 }
+          scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 36%", scrub: 1 },
+          onUpdate: syncPills
         });
+        function syncPills() {
+          var now = tl.time();
+          st.faces.forEach(function (f) {
+            if (!f.open && now >= f.at) { f.open = true; f.pill.open(); }
+            else if (f.open && now < f.at - 0.3) { f.open = false; f.pill.close(); }
+          });
+        }
         var at = 0;
-        var faces = $$(".about__face", el);
+        var next = 0;
         split.chars.forEach(function (c) {
-          // a pill between the last letter and this one: fill it first, then go on
-          while (faces.length && faces[0].compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) {
-            tl.fromTo(faces.shift().querySelector("img"), PILL_EMPTY, Object.assign({ duration: PILL, ease: "none" }, PILL_FULL), at);
+          // a pill between the last letter and this one: its turn first, then go on
+          while (st.faces[next] && st.faces[next].el.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            st.faces[next++].at = at - 0.4; // a touch early: the letters before it are still filling
             at += PILL;
           }
           tl.fromTo(c, { opacity: FAINT }, { opacity: 1, duration: 1, ease: "none" }, at);
           at += STEP;
+        });
+        while (st.faces[next]) st.faces[next++].at = at; // a pill at the very end
+        st.faces.forEach(function (f) { f.pill.attach(split.words); });
+        // new window size: the line may break elsewhere, and the fill may have jumped
+        ScrollTrigger.addEventListener("refresh", function () {
+          st.faces.forEach(function (f) { f.pill.measure(); });
+          syncPills();
         });
       });
       ScrollTrigger.refresh();

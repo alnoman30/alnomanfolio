@@ -21,9 +21,10 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 
 /* ---------- About ---------- */
 .about__statement { margin: 0; max-width: 1240px; font-size: calc(clamp(30px, 4.2vw, 66px) * var(--card-scale)); line-height: 1.12; letter-spacing: -.02em; font-weight: 600; }
-/* photo pill inside the sentence: an empty pill until the fill reaches it */
+/* photo pill inside the sentence: opens when the fill reaches it (lib/site/photo-pill.ts) */
 .about__face { display: inline-block; width: 2.7em; height: 1em; margin: 0 .06em; vertical-align: -.14em; border-radius: 999px; overflow: hidden; background: var(--ink-3); }
 .about__face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about__nobr { white-space: nowrap; }
 /* SplitText words + chars: letters fade from faint to solid on scroll (main.js) */
 .about__statement .word { display: inline-block; }
 

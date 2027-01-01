@@ -104,6 +104,17 @@
 .menu-open .nav .nav__bar::before, .menu-open .nav .nav__bar > .icy { opacity: 0; }
 .menu-open .nav .nav__here { opacity: 0; visibility: hidden; }
 
+/* On the sheet (the open menu, the page transition), which is white to mint: dark text and lines.
+   The classes follow the drawing, so each end of the header changes when the sheet reaches it
+   (markHeader in menu-grid.ts). The second part is the page transition before the scripts run. */
+:is(.menu-l, .cover-l, .cover-on:not(.cover-live)) .nav .nav__logo { --nav-fg: var(--charcoal); --nav-dot: var(--accent-deep); }
+:is(.menu-r, .cover-r, .cover-on:not(.cover-live)) .nav .nav__right { --nav-fg: var(--charcoal); --nav-line: rgba(23, 23, 23, .22); }
+/* quick, so the colour arrives together with the sheet */
+:is(.menu-l, .cover-on) .nav :is(.nav__logo, .nav__logo-text span) { transition-duration: .16s; }
+:is(.menu-r, .cover-on) .nav .nav__burger span { transition-duration: .16s, .5s, .5s, .4s; }
+:is(.menu-r, .cover-r) .nav .nav__burger:hover { background: var(--charcoal); border-color: var(--charcoal); }
+:is(.menu-r, .cover-r) .nav .nav__burger:hover span { background: #fffffc; }
+
 .nav__right { display: flex; align-items: center; gap: 10px; }
 
 /* Music button: a small black tile (music-player.ts, MusicIcon.tsx).
@@ -157,7 +168,7 @@ body.menu-open .nav__burger span:first-child { top: 22px; transform: rotate(45de
 body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform: rotate(-45deg); }
 
 /* ---------- Menu panel ----------
-   The page goes soft and out of focus, and a grid panel in the page's own dark colour
+   The page goes soft and out of focus, and a white to mint grid panel (--sheet, base.css)
    is drawn on the right: half of the screen (--panel), the whole screen on phones.
    Ten rows: header, seven links, two for the social icons and the face. The canvas paints the
    panel and its grid (menu-grid.ts), which also sets --cw, the width of one column. */
@@ -179,7 +190,8 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .menu__panel::-webkit-scrollbar { display: none; }
 .menu__sheet {
   --ch: calc(max(100vh, 580px) / 10); --ch: calc(max(100dvh, 580px) / 10); --cw: calc(var(--panel) / 9);
-  position: relative; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); height: max(100%, 580px); overflow: hidden;
+  --bone: var(--charcoal); --line-2: rgba(23, 23, 23, .22); /* dark text and lines on the sheet */
+  position: relative; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); height: max(100%, 580px); overflow: hidden; color: var(--bone);
 }
 .menu__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the same meteors as on the page keep running once the panel is there */
@@ -203,7 +215,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .menu__links a::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent 85%); transition: opacity .4s var(--ease); }
 .menu__links a::after {
   content: ""; position: absolute; left: 0; bottom: -1px; width: 150px; height: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, transparent, var(--accent-soft) 70%, #fffffc); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-soft) 90%, transparent));
+  background: linear-gradient(90deg, transparent, var(--accent) 60%, var(--accent-deep)); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 90%, transparent));
 }
 @keyframes menu-row { 0% { translate: -150px 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { translate: var(--panel) 0; opacity: 0; } }
 @media (hover: hover) {
@@ -215,7 +227,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .menu__links a:focus-visible { outline-offset: -6px; border-radius: 0; }
 /* the page you are on */
-.menu__links a[aria-current] .menu__t { color: var(--accent); }
+.menu__links a[aria-current] .menu__t { color: var(--sheet-accent); }
 
 /* bottom row: the same icons as in the contact section (.icon-link in base.css), in line with the links */
 .menu__social { position: relative; z-index: 1; grid-row: 10; display: flex; align-items: center; gap: 10px; padding-left: calc(var(--cw) * .36); }
@@ -225,7 +237,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* the big face sits in the 2 × 2 cells in the corner */
 .menu__face {
   position: absolute; right: calc(var(--cw) - min(var(--cw), var(--ch)) * .8); bottom: calc(var(--ch) - min(var(--cw), var(--ch)) * .8);
-  width: calc(min(var(--cw), var(--ch)) * 1.6); height: calc(min(var(--cw), var(--ch)) * 1.6); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .5));
+  width: calc(min(var(--cw), var(--ch)) * 1.6); height: calc(min(var(--cw), var(--ch)) * 1.6); filter: drop-shadow(0 20px 26px rgba(58, 48, 110, .38));
 }
 /* fewer than six columns (phones, tablets): the icons need that room, so the face peeks in from the side */
 .menu__sheet.is-narrow .menu__face { right: calc(var(--cw) * -.92); }
@@ -384,12 +396,12 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
    The hero is the one light stage on top of a dark page: its meteors and tiles, and the
    header while it still lies on the hero, wear the light look. Once scrolled, the header is the
    same glass island as on every page. */
-.hero .hero__meteor { --tail: color-mix(in srgb, var(--accent-soft) 80%, transparent); --near: var(--accent-deep); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent)); }
-.hero .hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 90%, transparent); --near: #f08fd8; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
-.hero .hero__meteor--v { background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near)); }
-.hero .hero__meteor--h { background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near)); }
-.hero .hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near)); }
-.hero .hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near)); }
+:is(.hero, .menu) .hero__meteor { --tail: color-mix(in srgb, var(--accent-soft) 80%, transparent); --near: var(--accent-deep); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent)); }
+:is(.hero, .menu) .hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 90%, transparent); --near: #f08fd8; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
+:is(.hero, .menu) .hero__meteor--v { background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near)); }
+:is(.hero, .menu) .hero__meteor--h { background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near)); }
+:is(.hero, .menu) .hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near)); }
+:is(.hero, .menu) .hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near)); }
 .hero .tile:not(.tile--ai) .tile__face {
   background: linear-gradient(155deg, var(--porcelain) 0%, #f3f0ff 100%);
   box-shadow:
@@ -399,7 +411,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .hero .tile--ai .tile__face { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(23, 23, 23, .1), 0 3px 0 #7a72a8, 0 28px 46px -18px rgba(58, 48, 110, .38); }
 .hero .tile__face img { filter: drop-shadow(0 2px 4px rgba(58, 48, 110, .18)); }
 .hero .hero__link:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
-/* dark text in the header on the hero; white again over the open menu and the page transition, which are dark */
+/* dark text in the header on the hero; white again over the blurred page behind the open menu, which is dark */
 html:not(.is-covered) body:not(.menu-open):has(.hero) .nav:not(.is-scrolled) .nav__bar { --nav-fg: var(--charcoal); --nav-line: rgba(23, 23, 23, .22); --nav-dot: var(--accent-deep); }
 
 /* ---------- Hero: phones and tablets (calm, static, centred) ---------- */

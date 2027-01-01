@@ -23,6 +23,10 @@
 .dface--grumpy { --face: var(--electric-aqua); }
 .dface--laugh { --face: var(--tea-green); }
 [data-theme="light"] .dface--smile { --face: var(--apricot-cream); } /* cream is too pale on porcelain */
+/* the menu panel is white to mint: cream, tea green and aqua would sink into it */
+.menu .dface--smile { --face: var(--apricot-cream); }
+.menu .dface--laugh { --face: var(--mauve); }
+.menu .dface--grumpy { --face: var(--baby-blue-ice); }
 
 /* the big face in the menu keeps the accent colour, only its expression changes */
 .menu__face.dface { --face: url(#accent-ball); }

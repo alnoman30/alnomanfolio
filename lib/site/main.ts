@@ -60,12 +60,14 @@ export function initMain(): void {
   var menuOpen = false;
   var menuGrid = menu ? createMenuGrid($(".menu__sheet", menu), $(".menu__grid", menu)) : null;
   var menuTl = null;
+  // the panel is light: the part of the header that stands on it turns dark (.menu-l, .menu-r)
+  function drawMenu(t) { menuGrid.draw(t); menuGrid.markHeader("menu"); }
   function buildMenu() {
     var at = { t: 0 };
     var hide = function () { gsap.set(menu, { visibility: "hidden" }); menu.classList.remove("is-live"); };
     menuTl = gsap.timeline({ paused: true, onReverseComplete: hide, onComplete: function () { menu.classList.add("is-live"); } })
       .fromTo($(".menu__scrim", menu), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0)
-      .to(at, { t: menuGrid.duration, duration: menuGrid.duration, ease: "none", onUpdate: function () { menuGrid.draw(at.t); } }, 0)
+      .to(at, { t: menuGrid.duration, duration: menuGrid.duration, ease: "none", onUpdate: function () { drawMenu(at.t); } }, 0)
       .fromTo($$(".menu__t", menu), { yPercent: 115 }, { yPercent: 0, stagger: 0.055, duration: 0.85, ease: "expo.out" }, 0.7)
       .fromTo($$(".menu__links .dface", menu), { scale: 0, rotate: -140 }, { scale: 1, rotate: 0, stagger: 0.055, duration: 0.7, ease: "back.out(1.8)" }, 0.88)
       .fromTo($$(".menu__cell", menu), { opacity: 0, y: 22 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" }, 0.98)
@@ -89,7 +91,8 @@ export function initMain(): void {
         menuTl.timeScale(1.9).reverse();
       }
     } else {
-      if (open) { menuGrid.measure(); menuGrid.draw(menuGrid.duration); }
+      if (open) menuGrid.measure();
+      drawMenu(open ? menuGrid.duration : 0);
       menu.style.visibility = open ? "visible" : "hidden";
     }
     if (lenis) open ? lenis.stop() : lenis.start();
@@ -132,6 +135,7 @@ export function initMain(): void {
     setMenu(false);
     if (e.detail !== "now" || !menuTl) return;
     menuTl.progress(0).pause();
+    drawMenu(0);
     gsap.set(menu, { visibility: "hidden" });
   });
 
@@ -548,7 +552,11 @@ export function initMain(): void {
     for (var j = 1; j < l.ys.length - 1; j++) if (off(j) < off(row)) row = j;
     var left = Math.max.apply(null, l.xs.filter(function (x) { return x <= w / 2 - half; }).concat(0));
     var right = Math.min.apply(null, l.xs.filter(function (x) { return x >= w / 2 + half; }).concat(w));
-    gsap.set(loaderBox, { left: left + 1, right: w - right, top: l.ys[row] + 1, height: l.ys[row + 1] - l.ys[row] - 1 });
+    // its background is the piece of the loader's gradient right behind it
+    gsap.set(loaderBox, {
+      left: left + 1, right: w - right, top: l.ys[row] + 1, height: l.ys[row + 1] - l.ys[row] - 1,
+      backgroundSize: w + "px " + h + "px", backgroundPosition: -(left + 1) + "px " + -(l.ys[row] + 1) + "px"
+    });
   }
   function measureLoader() { grid.measure(); placeWord(); }
   measureLoader();

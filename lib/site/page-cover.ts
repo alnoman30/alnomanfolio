@@ -25,7 +25,10 @@ const at = { t: 0 };
 let running: gsap.core.Timeline | null = null;
 let leaving = false;
 
-const draw = () => grid?.draw(at.t);
+const draw = () => {
+  grid?.draw(at.t);
+  grid?.markHeader("cover"); // the sheet is light: the header on it turns dark, piece by piece
+};
 
 /** Takes the grid away and uncovers the page with it. Call it when the page behind is ready to be seen. */
 export function uncover(): void {

@@ -6,8 +6,8 @@ import { GlassActionButton } from "@/components/liquid-glass/glass-action-button
 /** Web3Forms access key: public by design, it can only send email to alnomaan30@gmail.com. */
 const WEB3FORMS_KEY = "ff36100f-3599-4b16-996c-17ce6296a804";
 
-/** The sweep's ring in the site's blues: deep, vivid, light, pale. */
-const SITE_BLUES = ["#2f2ba8", "#5661ff", "#86a2ff", "#dbe3ff"] as const;
+/** The sweep's ring in the site's palette: blush, cream, aqua, periwinkle. */
+const SWEEP_COLORS = ["#ffadad", "#fdffb6", "#9bf6ff", "#bdb2ff"] as const;
 
 type Web3FormsReply = { success?: boolean; message?: string };
 
@@ -93,12 +93,12 @@ export default function ContactBrief() {
           <GlassActionButton
             size="lg"
             material="tinted"
-            className="bg-[#5661ff] text-white"
+            className="bg-[#bdb2ff] text-[#171717]"
             pendingLabel="Sending"
             successLabel="Brief sent"
             errorLabel="Try again"
             onAction={send}
-            sweep={{ from: "center", colors: SITE_BLUES }}
+            sweep={{ from: "center", colors: SWEEP_COLORS }}
           >
             Email me your brief
           </GlassActionButton>

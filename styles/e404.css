@@ -5,7 +5,7 @@
       .e404__stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
       .e404__stars i {
         position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%;
-        background: #f4f5f3; opacity: var(--o, .5); animation: twinkle var(--d, 4s) ease-in-out infinite var(--dl, 0s);
+        background: #fffffc; opacity: var(--o, .5); animation: twinkle var(--d, 4s) ease-in-out infinite var(--dl, 0s);
       }
       @keyframes twinkle { 50% { opacity: .08; } }
 
@@ -23,7 +23,7 @@
       .e404__lottie svg { display: block; }
       .e404__fallback {
         position: absolute; inset: 0; display: none; place-items: center;
-        font-family: var(--f-head); font-weight: 900; font-size: clamp(110px, 20vw, 220px); line-height: 1; color: var(--bone);
+        font-family: var(--f-head); font-weight: var(--w-head); font-size: clamp(110px, 20vw, 220px); line-height: 1; color: var(--bone);
       }
       .e404__card.is-failed .e404__fallback { display: grid; }
 
@@ -34,11 +34,9 @@
         padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--ink-2);
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: var(--accent-text);
       }
-      .e404__path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; text-decoration: line-through; text-decoration-color: rgba(163, 175, 255, .8); }
+      .e404__path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--accent-soft) 80%, transparent); }
       .e404__caret { width: 2px; height: 1em; background: var(--accent-text); animation: blink 1s steps(1) infinite; }
       @keyframes blink { 50% { opacity: 0; } }
-
-      .e404__hand { margin-top: 22px; }
 
       .e404__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
 
@@ -49,7 +47,7 @@
         border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--ink-2);
         font: 600 12px/1 var(--f-body); color: var(--bone);
       }
-      .e404__key kbd.is-down { transform: translateY(1px); border-bottom-width: 1px; background: var(--accent); color: #fff; }
+      .e404__key kbd.is-down { transform: translateY(1px); border-bottom-width: 1px; background: var(--accent); color: var(--on-accent); }
 
       .e404__foot {
         position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;

@@ -22,8 +22,8 @@ export default function ProjectSteps() {
       <svg className="steps__lines" viewBox="0 0 1545 580" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="step-out" gradientUnits="userSpaceOnUse" x1="1369" y1="0" x2="1545" y2="0">
-            <stop offset=".25" stopColor="#8b97ff" />
-            <stop offset="1" stopColor="#8b97ff" stopOpacity="0" />
+            <stop offset=".25" stopColor="#bdb2ff" />
+            <stop offset="1" stopColor="#bdb2ff" stopOpacity="0" />
           </linearGradient>
         </defs>
         {LINES.map((d, i) => (

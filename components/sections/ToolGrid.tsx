@@ -12,8 +12,8 @@ export default function ToolGrid({ tools, heading: Name = "h3", className = "" }
         <li className="tool" key={t.slug} data-find={`${t.name} ${t.find}`.toLowerCase()} data-reveal="">
           <a className="tool__link" href={`/tools/${t.slug}`} data-tool="">
             <div className="tool__media">
-              <img src={`/assets/tools/${t.slug}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" />
-              <video className="tool__clip" data-src={`/assets/tools/${t.slug}.mp4`} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />
+              <img src={`/assets/tools/${t.slug}.webp?v=2`} alt="" width="800" height="800" loading="lazy" decoding="async" />
+              <video className="tool__clip" data-src={`/assets/tools/${t.slug}.mp4?v=2`} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" />
             </div>
             <Name className="tool__name">{t.name}</Name>
           </a>

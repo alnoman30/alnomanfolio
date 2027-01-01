@@ -1,8 +1,7 @@
 /* FOOTER */
-import { PAGES } from "@/lib/pages";
 import RowMeteor from "../sections/RowMeteor";
 
-export default function Footer({ path }: { path: string }) {
+export default function Footer() {
   return (
     <>
     {/* meteors on the footer's top border; outside the footer because it clips its content */}
@@ -11,27 +10,13 @@ export default function Footer({ path }: { path: string }) {
       <RowMeteor />
     </div>
     <footer className="footer">
-      <div className="footer__haze" aria-hidden="true" />
-      <div className="footer__top">
-        <button className="footer__up" type="button" data-scrolltop="" aria-label="Back to top" data-magnetic=""><svg aria-hidden="true"><use href="#i-arrow-up" /></svg></button>
-      </div>
-      {/* Big name lit by a moving light beam (lib/site/footer-glow.ts) */}
+      {/* Big name filled with a moving wave of the palette (styles/footer.css) */}
       <div className="footer__stage" aria-hidden="true">
-        <div className="footer__big"><span>Noman</span></div>
-        <div className="footer__beam">
-          <i className="footer__bloom" />
-          <i className="footer__band" />
-          <i className="footer__line" />
-        </div>
-        <div className="footer__floor" />
+        <div className="footer__wave footer__wave--sea" />
+        <div className="footer__wave footer__wave--sun" />
       </div>
       <div className="footer__bottom">
         <p>{"© "}<span data-year="">2026</span>{" Abdullah Al Noman. All rights reserved."}</p>
-        <nav className="footer__nav" aria-label="Footer navigation">
-          {PAGES.map((p) => (
-            <a href={p.href} key={p.href} aria-current={p.href === path ? "page" : undefined}>{p.label}</a>
-          ))}
-        </nav>
         <div className="footer__social">
           <a className="icon-link" href="https://www.linkedin.com/in/abdullah-al-noman30/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
           {" "}

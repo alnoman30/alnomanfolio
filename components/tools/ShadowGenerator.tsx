@@ -14,9 +14,9 @@ const PRESETS: { name: string; layers: Look[]; box?: string; page?: string }[] =
   { name: "Soft lift", layers: [layer(0, 1, 2, 0, "#121428", 8), layer(0, 8, 16, -4, "#121428", 12), layer(0, 24, 48, -12, "#121428", 22)] },
   { name: "Card", layers: [layer(0, 2, 6, 0, "#121428", 12), layer(0, 0, 0, 1, "#121428", 6)] },
   { name: "Floating", layers: [layer(0, 40, 60, -24, "#121428", 40)] },
-  { name: "Blue glow", layers: [layer(0, 14, 40, -6, "#5661ff", 60)], box: "#5661ff" },
+  { name: "Violet glow", layers: [layer(0, 14, 40, -6, "#bdb2ff", 60)], box: "#bdb2ff" },
   { name: "Pressed in", layers: [layer(0, 3, 8, 0, "#121428", 22, true), layer(0, -1, 0, 0, "#ffffff", 80, true)], box: "#eef0f6" },
-  { name: "Hard edge", layers: [layer(8, 8, 0, 0, "#1e1e1e", 100)], box: "#b9d0ff" },
+  { name: "Hard edge", layers: [layer(8, 8, 0, 0, "#171717", 100)], box: "#ffd6a5" },
   { name: "Two lights", layers: [layer(-10, -10, 24, 0, "#ffffff", 90), layer(10, 10, 24, 0, "#8d9ac0", 55)], box: "#e6eaf5", page: "#e6eaf5" },
 ];
 

@@ -11,8 +11,6 @@
 .roll__c { display: inline-block; position: relative; }
 .roll__c::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
 
-/* dark buttons: the incoming letters turn icy, like the site's other hovers */
-.btn:hover .roll, .btn:focus-visible .roll { color: var(--g-ice); }
 /* here the label itself sets the height: give back the rest of the page's 1.68 line */
 .hero__link .roll, .chip .roll { margin-block: .19em; }
 /* the big menu keeps its own tight line height, so its layout does not move */

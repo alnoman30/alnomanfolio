@@ -5,8 +5,7 @@ export default function Resume() {
       <div className="section__head section__head--row">
         <div>
           <p className="eyebrow">Resume</p>
-          <h2 className="title split" id="resume-title">{"Experience "}<span className="serif">{"& education"}</span></h2>
-          <p className="hand-note"><span className="hand" style={{ "--r": "-2deg" }}>I learn by building</span></p>
+          <h2 className="title split" id="resume-title">{"Experience & education"}</h2>
         </div>
         <a href="/assets/resume/Abdullah-Al-Noman-Resume.pdf" className="btn btn--accent btn--view" target="_blank" rel="noopener" data-magnetic=""><span className="btn__label">View Resume</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
       </div>

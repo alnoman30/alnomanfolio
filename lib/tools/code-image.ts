@@ -15,7 +15,7 @@ export const THEMES: Theme[] = [
 
 export type Backdrop = { id: string; name: string; stops: string[] | null }; // null: see-through
 export const BACKDROPS: Backdrop[] = [
-  { id: "blue", name: "Blue", stops: ["#b9d0ff", "#6f86ff", "#4340ea"] },
+  { id: "pastel", name: "Pastel", stops: ["#ffc6ff", "#bdb2ff", "#9bf6ff"] },
   { id: "mango", name: "Mango", stops: ["#ffe29a", "#ff9a3d", "#f0523a"] },
   { id: "tea", name: "Tea", stops: ["#dff3b4", "#7fc97a", "#136f5b"] },
   { id: "lotus", name: "Lotus", stops: ["#ffe3ec", "#f7a8c4", "#a3437f"] },

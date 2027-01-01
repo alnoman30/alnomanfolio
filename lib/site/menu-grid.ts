@@ -49,7 +49,7 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
   let ys: number[] = []; // cell borders, 0 … h
   let vWait: number[] = [];
   let hWait: number[] = [];
-  let ink = "#1e1e1e";
+  let ink = "#171717";
   let last = 0;
 
   const glow = document.createElement("canvas"); // the light around a meteor's head
@@ -58,9 +58,9 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
   if (g) {
     const light = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     light.addColorStop(0, "rgba(255, 255, 255, .95)");
-    light.addColorStop(0.12, "rgba(214, 227, 255, .6)");
-    light.addColorStop(0.4, "rgba(134, 162, 255, .22)");
-    light.addColorStop(1, "rgba(134, 162, 255, 0)");
+    light.addColorStop(0.12, "rgba(155, 246, 255, .6)");
+    light.addColorStop(0.4, "rgba(160, 196, 255, .22)");
+    light.addColorStop(1, "rgba(160, 196, 255, 0)");
     g.fillStyle = light;
     g.fillRect(0, 0, 64, 64);
   }
@@ -115,9 +115,9 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
 
   function meteor(c: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
     const tail = c.createLinearGradient(x0, y0, x1, y1);
-    tail.addColorStop(0, "rgba(134, 162, 255, 0)");
-    tail.addColorStop(0.55, "rgba(160, 186, 255, .55)");
-    tail.addColorStop(0.88, "rgba(214, 227, 255, .95)");
+    tail.addColorStop(0, "rgba(160, 196, 255, 0)");
+    tail.addColorStop(0.55, "rgba(160, 196, 255, .55)");
+    tail.addColorStop(0.88, "rgba(155, 246, 255, .95)");
     tail.addColorStop(1, "#ffffff");
     c.fillStyle = tail;
     if (x0 === x1) c.fillRect(x0 - 0.25, y0, 1.5, y1 - y0);
@@ -150,7 +150,7 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
           c.fillRect(...cell);
           if (a === 1) continue;
           c.globalAlpha = Math.sin(a * Math.PI) * 0.3; // a short blue light while it fills
-          c.fillStyle = "#5661ff";
+          c.fillStyle = "#bdb2ff";
           c.fillRect(...cell);
         }
       }
@@ -159,10 +159,10 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
 
     /* 2. the lines left behind: bright while they are drawn, then as quiet as on the page */
     const settle = smooth((t - duration * 0.55) / (duration * 0.45));
-    c.fillStyle = `rgba(214, 227, 255, ${(0.075 + 0.36 * (1 - settle)).toFixed(3)})`;
+    c.fillStyle = `rgba(255, 255, 255, ${(0.075 + 0.36 * (1 - settle)).toFixed(3)})`;
     for (let i = 1; i < cols; i++) c.fillRect(xs[i], 0, 1, Math.min(h, headV(i, t)));
     for (let j = 1; j < rows; j++) { const to = Math.min(w, headH(j, t)); c.fillRect(w - to, ys[j], to, 1); }
-    c.fillStyle = "rgba(214, 227, 255, .26)"; // the left edge of the panel
+    c.fillStyle = "rgba(255, 255, 255, .26)"; // the left edge of the panel
     c.fillRect(0, 0, 1, Math.min(h, headV(0, t)));
 
     /* 3. the meteors themselves */

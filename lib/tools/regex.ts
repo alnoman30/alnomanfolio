@@ -38,7 +38,7 @@ export const EXAMPLES: { name: string; source: string; flags: string; text: stri
     name: "Hex colors",
     source: "#(?:[0-9a-f]{3}){1,2}\\b",
     flags: "gi",
-    text: "color: #5661ff;\nbackground: #FFF;\nborder-color: #12345;",
+    text: "color: #bdb2ff;\nbackground: #FFF;\nborder-color: #12345;",
     replacement: "var(--brand)",
   },
   {

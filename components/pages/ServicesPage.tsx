@@ -12,8 +12,8 @@ function Clip({ id, name, className }: { id: string; name: string; className: st
   return (
     <video
       className={className}
-      src={`/assets/services/${id}.mp4`}
-      poster={`/assets/services/${id}.webp`}
+      src={`/assets/services/${id}.mp4?v=2`}
+      poster={`/assets/services/${id}.webp?v=2`}
       width={720}
       height={720}
       muted
@@ -76,7 +76,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="section steps" data-theme="light" aria-labelledby="steps-title">
-        <h2 className="title split" id="steps-title">{"How a project "}<span className="serif">goes</span></h2>
+        <h2 className="title split" id="steps-title">How a project goes</h2>
         <ProjectSteps />
         <div className="steps__foot" data-reveal="">
           <p>Not sure which service you need? Tell me about the project and I'll suggest the right one.</p>

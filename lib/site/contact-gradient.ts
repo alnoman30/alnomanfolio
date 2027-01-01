@@ -5,7 +5,7 @@
 /* =========================================================================
    Contact card · animated shader gradient with film grain
    A light, dependency-free take on the ShaderGradient "water plane" look:
-   the icy palette of the hero name (white, frost, ice, soft blue) flows through
+   the cool side of the palette (porcelain, aqua, blue) and a little mauve flow through
    soft simplex-noise waves, with a moving grain on top. Plain WebGL, one full-card quad.
    Pauses when the card is off screen and while the page scrolls, and draws at most
    30 frames a second (film grain needs no more); one still frame for reduced motion.
@@ -56,15 +56,15 @@ export function initContactGradient(): void {
     "  vec2 q = vec2(snoise(p * 0.45 + vec2(t, -t * 0.6)), snoise(p * 0.45 + vec2(-t * 0.8, t * 0.5) + 4.2));" +
     "  float n1 = snoise(p * 0.55 + q * 0.7 + vec2(0.0, t));" +
     "  float n2 = snoise(p * 0.4 - q * 0.6 + vec2(t * 0.7, 2.0));" +
-    "  vec3 cW = vec3(0.980, 0.990, 1.0);" +    // white with a breath of blue
-    "  vec3 cF = vec3(0.894, 0.929, 1.0);" +    // #e4edff frost
-    "  vec3 cI = vec3(0.725, 0.816, 1.0);" +    // #b9d0ff ice
-    "  vec3 cS = vec3(0.561, 0.706, 1.0);" +    // #8fb4ff soft blue
-    "  vec3 cD = vec3(0.435, 0.553, 1.0);" +    // #6f8dff the deepest step
+    "  vec3 cW = vec3(1.0, 1.0, 1.0);" +        // white
+    "  vec3 cF = vec3(0.855, 0.976, 1.0);" +    // #daf9ff aqua, half white
+    "  vec3 cI = vec3(0.800, 0.875, 1.0);" +    // #ccdfff baby blue, half white
+    "  vec3 cS = vec3(0.627, 0.769, 1.0);" +    // #a0c4ff baby blue
+    "  vec3 cD = vec3(1.0, 0.776, 1.0);" +      // #ffc6ff mauve
     "  vec3 col = mix(cS, cI, smoothstep(-0.7, 0.15, n1));" +
     "  col = mix(col, cF, smoothstep(0.0, 0.75, n1));" +
     "  col = mix(col, cW, smoothstep(0.1, 0.85, n2) * 0.9);" +
-    // blue depth in the troughs and toward the bottom-left, so the ice keeps its shape
+    // mauve in the troughs, blue toward the bottom-left
     "  col = mix(col, cD, smoothstep(0.25, 0.95, -n2 * 0.8 - n1 * 0.35) * 0.7);" +
     "  col = mix(col, cS, smoothstep(0.6, 1.2, (1.0 - uv.y) * 0.8 + (1.0 - uv.x) * 0.3 + q.y * 0.2) * 0.65);" +
     // moving film grain

@@ -63,12 +63,11 @@ export default function NotFound() {
               <span className="e404__fallback" aria-hidden="true">404</span>
             </div>
           </div>
-          <h2 className="title e404__title e404__rise">{"This page "}<span className="serif">wandered off.</span></h2>
+          <h2 className="title e404__title e404__rise">This page wandered off.</h2>
           <p className="e404__lead e404__rise">
             <span className="e404__path"><span id="bad-path">/this-page</span><i className="e404__caret" aria-hidden="true" /></span>
             {" doesn't exist, or it moved. Let's get you back home. "}
           </p>
-          <span className="hand e404__hand e404__rise" style={{ "--r": "-4deg" }}>happens to the best of us</span>
           <div className="e404__actions e404__rise">
             <a href="/" className="btn btn--accent" data-magnetic=""><span className="btn__label">Back to home</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
             {" "}

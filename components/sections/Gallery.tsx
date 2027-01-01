@@ -8,8 +8,7 @@ export default function Gallery() {
       <HeroMeteors className="zg__meteors" />
       <div className="zg__head">
         <p className="eyebrow">Off screen</p>
-        <h2 className="title split" id="gallery-title">{"Beyond "}<span className="serif">the code</span></h2>
-        <p className="hand-note"><span className="hand" style={{ "--r": "3deg" }}>the human behind the code</span></p>
+        <h2 className="title split" id="gallery-title">Beyond the code</h2>
         <p className="zg__note" data-reveal="">Abdullah Al Noman away from the keyboard: bikes, cafés, friends and the occasional cat.</p>
         <div className="zg__cta" data-reveal="">
           <a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer" className="btn btn--accent" data-magnetic=""><span className="btn__label">Follow on Instagram</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
@@ -125,7 +124,7 @@ export default function Gallery() {
           <div className="zg-open__info">
             <p className="zg-open__num"><span>01 / 11</span></p>
             <h3 className="zg-open__title">
-              <a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer">{"Follow on "}<span className="serif">Instagram</span></a>
+              <a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
             </h3>
             <p className="zg-open__meta"><a href="https://www.instagram.com/noman.hehe/" target="_blank" rel="noopener noreferrer">@noman.hehe</a></p>
           </div>

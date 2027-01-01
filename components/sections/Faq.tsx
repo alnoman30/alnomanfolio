@@ -5,8 +5,7 @@ export default function Faq() {
       <div className="faq__grid">
         <div className="section__head">
           <p className="eyebrow">FAQ</p>
-          <h2 className="title split" id="faq-title">{"Good "}<span className="serif">questions</span></h2>
-          <p className="hand-note"><span className="hand" style={{ "--r": "-3deg" }}>no question is too small</span></p>
+          <h2 className="title split" id="faq-title">Good questions</h2>
           <p className="section__lead">
             {"Common questions about Abdullah Al Noman and what it's like to work with me, from the first message to launch. Don't see your question? "}
             <a className="link" href="#contact">Get in touch</a>

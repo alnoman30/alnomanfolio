@@ -1,30 +1,18 @@
 /* HERO */
-import DoodleFace from "@/components/site/DoodleFace";
 import HeroMemoji from "./HeroMemoji";
 import HeroMeteors from "./HeroMeteors";
 
 export default function Hero() {
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
+    <section className="hero" id="home" data-theme="light" aria-labelledby="hero-title">
       <div className="hero__stage">
         <div className="hero__grid" aria-hidden="true" />
         <HeroMeteors />
         <div className="hero__glow" aria-hidden="true" />
-        <svg className="visually-hidden" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="ice-ball" cx="36%" cy="26%" r="84%">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset=".38" stopColor="#e4edff" />
-              <stop offset=".74" stopColor="#b9d0ff" />
-              <stop offset="1" stopColor="#8fb0ff" />
-            </radialGradient>
-          </defs>
-        </svg>
         <h1 className="hero__name" id="hero-title" aria-label="Abdullah Al Noman, web developer building with code and AI tools">
           <span className="visually-hidden">{"Abdullah Al "}</span>
           {" "}
-          {/* the O keeps its letter in the markup (search engines, copy and paste) and shows a face on top */}
-          <span className="hero__word">N<span className="hero__o"><span className="hero__o-letter">o</span><DoodleFace name="star" className="hero__face" /></span>man</span>
+          <span className="hero__word">Noman</span>
           {" "}
           <span className="visually-hidden">, web developer building with code and AI tools</span>
         </h1>
@@ -82,7 +70,7 @@ export default function Hero() {
               {" "}
               <span className="line">built with code</span>
               {" "}
-              <span className="line serif">and smart AI tools.</span>
+              <span className="line">and smart AI tools.</span>
             </p>
           </div>
           <div className="hero__actions">

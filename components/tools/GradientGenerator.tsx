@@ -10,12 +10,12 @@ type Mix = "srgb" | "oklab" | "oklch";
 type Stop = { id: number; color: string; alpha: number; at: number };
 
 const PRESETS: { name: string; kind: Kind; angle: number; stops: [string, number][] }[] = [
-  { name: "Blue hour", kind: "linear", angle: 135, stops: [["#b9d0ff", 0], ["#6f86ff", 45], ["#2f2ba8", 100]] },
+  { name: "Pastel", kind: "linear", angle: 135, stops: [["#ffc6ff", 0], ["#bdb2ff", 50], ["#9bf6ff", 100]] },
   { name: "Mango", kind: "linear", angle: 120, stops: [["#ffe29a", 0], ["#ff9a3d", 55], ["#f0523a", 100]] },
   { name: "Tea garden", kind: "linear", angle: 160, stops: [["#e9f7c8", 0], ["#7fc97a", 50], ["#136f5b", 100]] },
   { name: "Lotus", kind: "radial", angle: 0, stops: [["#fff1f5", 0], ["#f7a8c4", 55], ["#a3437f", 100]] },
   { name: "Monsoon", kind: "linear", angle: 180, stops: [["#d7e3ea", 0], ["#7f9bb0", 50], ["#2b3f55", 100]] },
-  { name: "Night ride", kind: "conic", angle: 210, stops: [["#121428", 0], ["#5661ff", 35], ["#ff7ab8", 65], ["#121428", 100]] },
+  { name: "Night ride", kind: "conic", angle: 210, stops: [["#171717", 0], ["#bdb2ff", 35], ["#ffc6ff", 65], ["#171717", 100]] },
 ];
 
 const SPOTS = [["left", "top"], ["center", "top"], ["right", "top"], ["left", "center"], ["center", "center"], ["right", "center"], ["left", "bottom"], ["center", "bottom"], ["right", "bottom"]] as const;

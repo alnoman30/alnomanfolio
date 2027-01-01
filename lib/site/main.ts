@@ -379,16 +379,12 @@ export function initMain(): void {
 
   function refresh() { if (hasGSAP) ScrollTrigger.refresh(); }
 
-  /* ---------- footer light beam: load its script only near the footer ---------- */
+  /* ---------- footer name: its wave (styles/footer.css) only runs while it is on the screen ---------- */
   (function () {
     var stage = $(".footer__stage");
-    if (!stage || !("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
-      io.disconnect();
-      import("./footer-glow").then(function (m) { m.initFooterGlow(); });
-    }, { rootMargin: "600px 0px" });
-    io.observe(stage);
+    if (!stage) return;
+    if (!("IntersectionObserver" in window)) { stage.classList.add("is-seen"); return; }
+    new IntersectionObserver(function (en) { stage.classList.toggle("is-seen", en[0].isIntersecting); }).observe(stage);
   })();
 
   /* ---------- links to other pages: the page transition ---------- */
@@ -415,7 +411,7 @@ export function initMain(): void {
   var small = !isDesk;
 
   /* ---------- split titles into masked characters ----------
-     Keeps nested elements (like the italic serif word) intact and gives the
+     Keeps nested elements intact and gives the
      heading an aria-label so screen readers still hear whole words. */
   function splitChars(root) {
     if (root.dataset.split) return;
@@ -448,20 +444,6 @@ export function initMain(): void {
   var ct = $(".contact__title");
   if (ct) ct.setAttribute("aria-label", "Have a project? Let's build it.");
   $$(".split").forEach(splitChars);
-
-  /* gradient accent words: give every letter its slice of one shared gradient */
-  function gradChars() {
-    $$(".split .serif").forEach(function (el) {
-      var box = el.getBoundingClientRect();
-      el.style.setProperty("--gw", box.width + "px");
-      $$(".c", el).forEach(function (c) {
-        c.style.setProperty("--gx", (c.getBoundingClientRect().left - box.left) + "px");
-      });
-    });
-  }
-  gradChars();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(gradChars);
-  window.addEventListener("resize", gradChars);
 
   /* ---------- reveal engine ----------
      Checks real positions every scroll frame, so nothing can stay hidden
@@ -529,11 +511,6 @@ export function initMain(): void {
   function heroIntro() {
   /* ---------- hero start state ---------- */
   var heroWords = $$(".hero__word");
-  /* one continuous name gradient: each word shifts its background by its own left offset */
-  function setWordOffsets() { heroWords.forEach(function (w) { w.style.setProperty("--wx", w.offsetLeft + "px"); }); }
-  setWordOffsets();
-  window.addEventListener("resize", setWordOffsets);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setWordOffsets);
   var loader = $(".loader");
   var imgReady = new Promise(function (res) {
     var im = $(".hero__portrait img");
@@ -623,7 +600,6 @@ export function initMain(): void {
       // the hero comes in behind the grid, so every cell that empties already shows a piece of it
       .to(".hero__memoji", { yPercent: 0, duration: 1.5, ease: "expo.out", clearProps: "transform" }, OPEN + 0.1)
       .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, OPEN + 0.25)
-      .fromTo(".hero__face", { rotate: -200, scale: 0.7 }, { rotate: 0, scale: 1, duration: 1.7, ease: "expo.out", clearProps: "transform" }, "<")
       .to([".hero__intro > *", ".hero__actions > *", ".nav"], { opacity: 1, y: 0, stagger: 0.07, duration: 1.1, ease: "expo.out", clearProps: "transform" }, OPEN + 0.12)
       .to(".tile", { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "random" }, ease: "back.out(1.7)", clearProps: "scale" }, OPEN + 0.45)
       .add(noteIn, OPEN + 0.8);
@@ -709,14 +685,7 @@ export function initMain(): void {
     }, small ? 1.05 : 0.9);
   });
 
-  /* handwritten notes pop in, eyebrows slide in */
-  $$(".hand").forEach(function (n) {
-    if (n.closest(".hero")) return;
-    gsap.set(n, small ? { opacity: 0 } : { opacity: 0, scale: 0.6 });
-    whenVisible(n, function () {
-      return gsap.to(n, small ? { opacity: 1, duration: 0.9, delay: 0.2 } : { opacity: 1, scale: 1, duration: 1, delay: 0.25, ease: "back.out(1.6)", clearProps: "scale" });
-    }, 0.92);
-  });
+  /* eyebrows slide in */
   $$(".eyebrow").forEach(function (e) {
     if (e.closest(".hero")) return;
     gsap.set(e, { opacity: 0, x: -16 });
@@ -877,16 +846,6 @@ export function initMain(): void {
     gsap.set(".contact__card", { clipPath: "inset(100% 0 0 0 round 28px)" });
     whenVisible($(".contact__card"), function () { return gsap.to(".contact__card", { clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.2, ease: "expo.inOut" }); }, 0.95);
     gsap.fromTo(cardImg, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".contact__card", start: "top bottom", end: "bottom top", scrub: true } });
-  }
-
-  /* ---------- footer: the navy haze fades in as the footer scrolls into view ---------- */
-  var footer = $(".footer");
-  if (footer) {
-    // opacity and scale only: the GPU can do both without repainting the footer
-    gsap.fromTo($(".footer__haze", footer), { opacity: 0, scaleX: 0.7, scaleY: 0.25 }, {
-      opacity: 1, scaleX: 1, scaleY: 1, ease: "none",
-      scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
-    });
   }
 
   /* ---------- magnetic buttons ---------- */

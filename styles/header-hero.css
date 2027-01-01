@@ -4,29 +4,29 @@
 
 /* ---------- Header ----------
    Whitish frosted glass with dark text, so it reads on the dark and on the white
-   sections. --frost is shared by the links pill (top of the page) and the island.
+   sections. --glass is shared by the links pill (top of the page) and the island.
    .nav__bar is full width at the top and shrinks to a glass island once the
    page is scrolled (.is-scrolled, main.ts). */
 .nav { position: fixed; left: 0; right: 0; top: 0; z-index: 100; padding: 14px var(--gutter); pointer-events: none; transition: transform .6s var(--ease), padding .7s var(--ease); }
 .nav.is-hidden { transform: translateY(-110%); }
 .nav {
-  --frost: linear-gradient(180deg, rgba(250, 252, 255, .84), rgba(220, 230, 252, .72));
-  --frost-shadow: 0 18px 44px -20px rgba(6, 10, 30, .6), inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(120, 150, 230, .22);
-  --frost-ink: #14161f;
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(232, 230, 250, .78));
+  --glass-shadow: 0 18px 44px -20px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .85), 0 0 0 1px rgba(23, 23, 23, .07);
+  --glass-ink: var(--charcoal);
 }
 .nav__bar {
-  --nav-fg: #f4f5f3; --nav-line: rgba(244, 245, 243, .24); --nav-dot: var(--g-ice);
+  --nav-fg: #fffffc; --nav-line: rgba(255, 255, 255, .24); --nav-dot: var(--accent);
   position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 20px;
   width: 100%; height: 60px; margin: 0 auto; border-radius: 999px; pointer-events: auto;
   transition: width .8s var(--ease), padding .8s var(--ease);
 }
 .nav__bar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: var(--frost); box-shadow: var(--frost-shadow);
+  background: var(--glass); box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
   opacity: 0; transition: opacity .45s var(--ease);
 }
-.nav.is-scrolled .nav__bar { width: 640px; padding: 0 7px; --nav-fg: var(--frost-ink); --nav-line: rgba(20, 22, 31, .22); --nav-dot: var(--g-base); }
+.nav.is-scrolled .nav__bar { width: 640px; padding: 0 7px; --nav-fg: var(--glass-ink); --nav-line: rgba(23, 23, 23, .22); }
 .nav.is-scrolled .nav__bar::before { opacity: 1; }
 
 /* ---------- Meteor around the menu (IcyRing.tsx) ----------
@@ -34,8 +34,8 @@
    long as the page is open. No halo and no fixed coloured edge. One ring sits on the
    links pill, one on the island; the one you cannot see is paused.
    The line runs just outside the edge, so the white head never sinks into the glass. */
-.icy { --m-tail: var(--g-sky); --m-mid: var(--g-ice); --m-head: #ffffff; }
-.nav.is-over-light .icy { --m-tail: var(--g-soft); --m-mid: var(--g-base); --m-head: var(--g-deep); } /* white on white would vanish */
+.icy { --m-tail: var(--accent-soft); --m-mid: var(--spark); --m-head: #fffffc; }
+.nav.is-over-light .icy { --m-tail: var(--accent-soft); --m-mid: var(--accent); --m-head: var(--accent-deep); } /* white on white would vanish */
 .icy { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; container-type: size; }
 .icy__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .icy rect {
@@ -54,28 +54,28 @@
 /* no motion wanted: no meteor, a still dash would look like a mistake */
 @media (prefers-reduced-motion: reduce) { .icy { display: none; } }
 
-.nav__logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--nav-fg); transition: color .45s var(--ease); }
-/* the memoji: same icy circle that grows into the memoji dialog */
+.nav__logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--nav-fg); transition: color .45s var(--ease); }
+/* the memoji: same periwinkle circle that grows into the memoji dialog */
 .nav__mark {
   position: relative; display: block; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
-  background: var(--memo-ice); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 6px 16px -6px rgba(20, 40, 120, .55);
+  background: var(--memo-ice); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 6px 16px -6px rgba(0, 0, 0, .5);
   transition: transform .5s var(--ease), box-shadow .4s var(--ease);
 }
 .nav__mark img { width: 100%; height: 100%; }
-.nav__logo:hover .nav__mark { transform: rotate(-8deg) scale(1.07); box-shadow: 0 0 0 1.5px #ffffff, 0 8px 22px -6px rgba(86, 130, 255, .8); }
+.nav__logo:hover .nav__mark { transform: rotate(-8deg) scale(1.07); box-shadow: 0 0 0 1.5px #fffffc, 0 8px 22px -6px color-mix(in srgb, var(--accent-soft) 80%, transparent); }
 .nav__mark:focus-visible { outline-offset: 4px; border-radius: 50%; }
 .nav__logo-text span { color: var(--nav-dot); transition: color .45s var(--ease); }
 
 /* links in the middle, only while the header is full width */
 .nav__links {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; gap: 4px; padding: 6px; border-radius: 999px;
-  background: var(--frost); box-shadow: var(--frost-shadow);
+  background: var(--glass); box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
   transition: opacity .35s var(--ease), scale .6s var(--ease), visibility 0s;
 }
 .nav.is-scrolled .nav__links, .menu-open .nav__links { opacity: 0; scale: .8; visibility: hidden; pointer-events: none; transition: opacity .25s, scale .6s var(--ease), visibility 0s .3s; }
 .nav__links a {
-  position: relative; isolation: isolate; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--frost-ink);
+  position: relative; isolation: isolate; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--glass-ink);
   transition: color .3s, box-shadow .4s var(--ease);
 }
 .nav__links a::before {
@@ -84,7 +84,7 @@
   transition: opacity .35s var(--ease);
 }
 .nav__links a:hover::before, .nav__links a.is-active::before { opacity: 1; }
-.nav__links a:hover, .nav__links a.is-active { color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px rgba(86, 97, 255, .85); }
+.nav__links a:hover, .nav__links a.is-active { color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
 
 /* six links: a tighter pill on small laptops; below that there is only room for the menu button */
 @media (max-width: 1180px) { .nav__links { gap: 2px; } .nav__links a { padding: 8px 10px; font-size: 14px; } }
@@ -96,10 +96,11 @@
   font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--nav-fg); opacity: 0; visibility: hidden; transition: opacity .25s;
 }
 .nav__here .dface { font-size: 24px; }
+.nav__here .dface--smile { --face: var(--apricot-cream); } /* cream is too pale on the glass */
 .nav.is-scrolled .nav__here { opacity: 1; visibility: visible; transition: opacity .5s var(--ease) .25s; }
 
 /* menu open: back to the full-width bar, without glass */
-.menu-open .nav.is-scrolled .nav__bar { width: 100%; padding: 0; --nav-fg: #f4f5f3; --nav-line: rgba(244, 245, 243, .24); --nav-dot: var(--g-ice); }
+.menu-open .nav.is-scrolled .nav__bar { width: 100%; padding: 0; --nav-fg: #fffffc; --nav-line: rgba(255, 255, 255, .24); }
 .menu-open .nav .nav__bar::before, .menu-open .nav .nav__bar > .icy { opacity: 0; }
 .menu-open .nav .nav__here { opacity: 0; visibility: hidden; }
 
@@ -110,11 +111,11 @@
    blurs the bars, draws the slash corner to corner, and the bars come back sharp.
    Playing: the slash is wiped away and the bars bounce. */
 .music {
-  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #ffffff;
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #fffffc;
   background: #0a0a0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 22px -10px rgba(0, 0, 0, .7);
   transition: scale .45s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s var(--ease);
 }
-.music:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 12px 26px -10px rgba(40, 70, 190, .7); }
+.music:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 12px 26px -10px color-mix(in srgb, var(--accent-soft) 60%, transparent); }
 .music:active { scale: .92; transition-duration: .12s; }
 .music:focus-visible { border-radius: 12px; }
 .music__icon { position: relative; display: block; width: 29px; height: 29px; }
@@ -146,11 +147,11 @@
 @keyframes music-slash-again { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 
 .nav__burger { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--nav-line); position: relative; transition: background .35s, border-color .35s; }
-.nav__burger:hover { background: var(--g-base); border-color: var(--g-base); }
+.nav__burger:hover { background: #fffffc; border-color: #fffffc; }
 .nav__burger span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: var(--nav-fg); transition: background .35s, transform .5s var(--ease), top .5s var(--ease), right .4s var(--ease); }
 .nav__burger span:first-child { top: 18px; }
 .nav__burger span:last-child { top: 26px; right: 19px; }
-.nav__burger:hover span { background: #ffffff; }
+.nav__burger:hover span { background: var(--on-accent); }
 .nav__burger:hover span:last-child { right: 13px; }
 body.menu-open .nav__burger span:first-child { top: 22px; transform: rotate(45deg); }
 body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform: rotate(-45deg); }
@@ -166,11 +167,11 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .menu__scrim {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(14, 16, 26, .55), rgba(14, 16, 26, 0) 170px), rgba(18, 20, 32, .36);
+  background: linear-gradient(180deg, rgba(23, 23, 23, .55), rgba(23, 23, 23, 0) 170px), rgba(23, 23, 23, .36);
   -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%);
 }
 /* over a white section the blur is bright, and the logo on it is white */
-.nav.is-over-light + .menu .menu__scrim { background: linear-gradient(180deg, rgba(14, 16, 26, .45), rgba(14, 16, 26, 0) 170px), rgba(18, 20, 32, .58); }
+.nav.is-over-light + .menu .menu__scrim { background: linear-gradient(180deg, rgba(23, 23, 23, .45), rgba(23, 23, 23, 0) 170px), rgba(23, 23, 23, .58); }
 .menu-open .cursor.is-view { mix-blend-mode: normal !important; } /* "Close" on the blur: plain white, readable on any section */
 .menu__panel {
   position: absolute; top: 0; right: 0; bottom: 0; width: var(--panel); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none;
@@ -192,17 +193,17 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* one link per grid row, starting on a grid column */
 .menu__links a {
   position: relative; display: flex; align-items: center; gap: .26em; padding-left: calc(var(--cw) * (var(--in) + .36));
-  font-family: var(--f-head); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; transition: color .35s;
+  font-family: var(--f-head); font-weight: var(--w-head); line-height: 1.08; letter-spacing: -.02em; transition: color .35s;
 }
 .menu__links a > * { transition: translate .6s var(--ease), opacity .35s; }
 .menu__mask { display: block; overflow: hidden; padding: 0 .06em .06em 0; margin-bottom: -.06em; }
 .menu__t { display: block; }
 .menu__links .dface { font-size: .56em; transition: scale .5s var(--ease), rotate .5s var(--ease), translate .6s var(--ease), opacity .35s; }
 /* hover: the row lights up and a meteor runs along its line */
-.menu__links a::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(86, 97, 255, .3), rgba(86, 97, 255, 0) 85%); transition: opacity .4s var(--ease); }
+.menu__links a::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent 85%); transition: opacity .4s var(--ease); }
 .menu__links a::after {
   content: ""; position: absolute; left: 0; bottom: -1px; width: 150px; height: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, transparent, var(--g-ice) 70%, #ffffff); filter: drop-shadow(0 0 5px rgba(214, 227, 255, .95));
+  background: linear-gradient(90deg, transparent, var(--accent-soft) 70%, #fffffc); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-soft) 90%, transparent));
 }
 @keyframes menu-row { 0% { translate: -150px 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { translate: var(--panel) 0; opacity: 0; } }
 @media (hover: hover) {
@@ -214,7 +215,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .menu__links a:focus-visible { outline-offset: -6px; border-radius: 0; }
 /* the page you are on */
-.menu__links a[aria-current] .menu__t { color: var(--g-ice); }
+.menu__links a[aria-current] .menu__t { color: var(--accent); }
 
 /* bottom row: the same icons as in the contact section (.icon-link in base.css), in line with the links */
 .menu__social { position: relative; z-index: 1; grid-row: 10; display: flex; align-items: center; gap: 10px; padding-left: calc(var(--cw) * .36); }
@@ -224,7 +225,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* the big face sits in the 2 × 2 cells in the corner */
 .menu__face {
   position: absolute; right: calc(var(--cw) - min(var(--cw), var(--ch)) * .8); bottom: calc(var(--ch) - min(var(--cw), var(--ch)) * .8);
-  width: calc(min(var(--cw), var(--ch)) * 1.6); height: calc(min(var(--cw), var(--ch)) * 1.6); filter: drop-shadow(0 24px 30px rgba(8, 8, 40, .55));
+  width: calc(min(var(--cw), var(--ch)) * 1.6); height: calc(min(var(--cw), var(--ch)) * 1.6); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .5));
 }
 /* fewer than six columns (phones, tablets): the icons need that room, so the face peeks in from the side */
 .menu__sheet.is-narrow .menu__face { right: calc(var(--cw) * -.92); }
@@ -237,7 +238,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 @media (hover: hover) and (pointer: fine) { html.lenis-stopped:has(> body.menu-open) { overflow: clip visible; } }
 
 /* ---------- Hero (desktop: pinned parallax stage) ---------- */
-.hero { position: relative; }
+.hero { position: relative; background: var(--ink); border-image: none; }
 .hero__stage { --cell: 88px; position: relative; height: 100svh; min-height: 660px; overflow: hidden; }
 /* The stage clips its content (overflow: hidden), so the glow would end in a hard
    horizontal line once the stage scrolls up after the pin. This fade blends that
@@ -249,12 +250,12 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .hero__glow {
   position: absolute; left: 50%; top: 52%; width: 70vw; height: 70vw; max-width: 1000px; max-height: 1000px;
   translate: -50% -50%; border-radius: 50%; pointer-events: none;
-  /* soft blue cloud behind the portrait, same family as the --g steps */
+  /* soft cloud of the palette behind the portrait */
   background:
-    radial-gradient(closest-side at 42% 34%, rgba(134, 162, 255, .34), transparent 70%),
-    radial-gradient(closest-side at 62% 36%, rgba(86, 97, 255, .5), transparent 70%),
-    radial-gradient(closest-side at 66% 62%, rgba(185, 208, 255, .26), transparent 70%),
-    radial-gradient(closest-side at 38% 66%, rgba(86, 97, 255, .42), transparent 70%);
+    radial-gradient(closest-side at 42% 34%, color-mix(in srgb, var(--baby-blue-ice) 85%, transparent), transparent 70%),
+    radial-gradient(closest-side at 62% 36%, color-mix(in srgb, var(--mauve) 85%, transparent), transparent 70%),
+    radial-gradient(closest-side at 66% 62%, color-mix(in srgb, var(--powder-blush) 65%, transparent), transparent 70%),
+    radial-gradient(closest-side at 38% 66%, color-mix(in srgb, var(--periwinkle) 85%, transparent), transparent 70%);
   filter: blur(40px);
 }
 .hero__grid {
@@ -273,36 +274,35 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   mask-image: radial-gradient(ellipse 90% 85% at 50% 42%, #000 45%, transparent 92%);
 }
 .hero__meteor {
-  --tail: rgba(134, 162, 255, .7);
+  --tail: color-mix(in srgb, var(--baby-blue-ice) 70%, transparent); --near: var(--electric-aqua);
   position: absolute; left: 0; top: 0; opacity: 0; border-radius: 1px; will-change: transform, opacity;
-  filter: drop-shadow(0 0 5px rgba(134, 162, 255, .95)) drop-shadow(0 0 1px rgba(185, 208, 255, .9));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-soft) 95%, transparent)) drop-shadow(0 0 1px color-mix(in srgb, var(--spark) 90%, transparent));
 }
-.hero__meteor--v { width: 1px; height: var(--len, 96px); background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--g-ice) 88%, #ffffff); }
-.hero__meteor--h { width: var(--len, 96px); height: 1px; background: linear-gradient(to right, transparent, var(--tail) 55%, var(--g-ice) 88%, #ffffff); }
-.hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--g-ice) 88%, #ffffff); }
-.hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--g-ice) 88%, #ffffff); }
+/* every third one is warm */
+.hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 70%, transparent); --near: var(--powder-blush); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
+.hero__meteor--v { width: 1px; height: var(--len, 96px); background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
+.hero__meteor--h { width: var(--len, 96px); height: 1px; background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
+.hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
+.hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
 
 /* Giant name behind the portrait */
 .hero__name, .hero__echo {
   position: absolute; left: 0; right: 0; top: 11%; margin: 0; text-align: center; white-space: nowrap;
-  font-family: var(--f-head); font-weight: 400; text-transform: uppercase;
+  font-family: var(--f-name); font-weight: 400; text-transform: uppercase;
   font-size: clamp(110px, 18.5vw, 345px); line-height: .9; letter-spacing: -.03em;
 }
 .hero__name { z-index: 2; }
 .hero__word {
   display: inline-block; padding: .08em .02em .1em; margin: -.08em -.02em -.1em; /* room so the clipped gradient never cuts the glyph edges */
-  /* icy: white to the lightest blue step and back, with a soft frost from the top.
-     One wide tile runs across the whole name: main.js sets --wx (each word's left
-     offset) so "Al" and "Noman" read as one continuous sweep, sliding left to right. */
-  --tile: 6.5em;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 48%, rgba(122, 158, 255, .5)), var(--grad-ice);
-  background-size: 100% 100%, var(--tile) 100%; background-repeat: no-repeat, repeat-x; background-position: 0 0, calc(0px - var(--wx, 0px)) 0;
+  /* the whole palette in one wide tile that slides left to right */
+  --tile: 7.5em;
+  background: var(--grad-name) 0 0 / var(--tile) 100% repeat-x;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   animation: name-flow 12s linear infinite;
 }
-@keyframes name-flow { from { background-position: 0 0, calc(0px - var(--wx, 0px)) 0; } to { background-position: 0 0, calc(var(--tile) - var(--wx, 0px)) 0; } }
+@keyframes name-flow { to { background-position: var(--tile) 0; } }
 .hero__echoes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero__echo { color: transparent; -webkit-text-stroke: 1.5px rgba(185, 208, 255, .5); opacity: 0; }
+.hero__echo { color: transparent; -webkit-text-stroke: 1.5px var(--accent); opacity: 0; }
 
 /* Memoji in front of the name (HeroMemoji.tsx, lib/site/hero-memoji.ts).
    .hero__portrait  scroll parallax    .hero__memoji  entrance after the preloader
@@ -322,9 +322,9 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 /* Handwritten note */
 .hero__note {
   position: absolute; left: 34%; top: 56%; z-index: 6; margin: 0; translate: -100% 0; rotate: -5deg;
-  font-family: var(--f-hand); font-weight: 600; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.25; color: var(--note); text-align: right;
+  font-weight: 500; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.25; color: var(--charcoal); text-align: right;
 }
-.hero__note svg { display: block; width: 86px; margin: 8px -16px 0 auto; rotate: 12deg; color: var(--note); }
+.hero__note svg { display: block; width: 86px; margin: 8px -16px 0 auto; rotate: 12deg; color: var(--accent-deep); }
 
 /* Stack tiles: dark glass tiles with the real tool logos */
 .tiles { list-style: none; margin: 0; padding: 0; }
@@ -339,8 +339,8 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 }
 .tile__face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, .16), transparent 55%); }
 .tile__face img { position: relative; z-index: 1; width: 50%; height: 50%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
-.tile--ai .tile__face { background: linear-gradient(155deg, var(--g-sky) 0%, var(--g-base) 45%, var(--g-deep) 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(14, 12, 84, .3), 0 3px 0 var(--g-navy), 0 28px 46px -18px rgba(0, 0, 0, .85); }
-.tile--ai b { position: relative; z-index: 1; font-family: var(--f-head); font-weight: 400; font-size: clamp(20px, 2vw, 34px); color: var(--on-accent); line-height: 1; }
+.tile--ai .tile__face { background: linear-gradient(155deg, var(--accent-soft) 0%, var(--accent) 55%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(23, 23, 23, .18), 0 3px 0 #7a72a8, 0 28px 46px -18px rgba(0, 0, 0, .85); }
+.tile--ai b { position: relative; z-index: 1; font-family: var(--f-head); font-weight: var(--w-head); font-size: clamp(20px, 2vw, 34px); color: var(--on-accent); line-height: 1; }
 @keyframes bob { 50% { transform: translate3d(0, -9px, 0); } }
 
 @media (min-width: 901px) {
@@ -370,16 +370,39 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .hero__bar > * { pointer-events: auto; }
 .hero__intro { max-width: 600px; }
 .hero__intro .eyebrow { margin-bottom: 12px; color: var(--bone-2); }
-.hero__tagline { margin: 0; font-size: clamp(28px, 2.5vw, 44px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; }
+.hero__tagline { margin: 0; font-size: clamp(28px, 2.5vw, 44px); line-height: 1.06; letter-spacing: -.02em; font-weight: 600; }
 .hero__tagline .line { display: block; white-space: nowrap; }
-.hero__tagline .serif { font-size: 1em; letter-spacing: -.02em; }
 .hero__actions { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
 .hero__cta { display: flex; align-items: center; gap: 22px; }
 .hero__link { display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--bone-2); border-bottom: 1px solid var(--line-2); padding-bottom: 3px; transition: color .3s, border-color .3s; }
-.hero__link:hover { color: var(--accent-2); border-color: var(--accent-2); }
+.hero__link:hover { color: var(--accent-soft); border-color: var(--accent-soft); }
 .hero__link svg { width: 14px; height: 14px; }
 .hero__socials { display: flex; gap: 10px; }
 @media (min-width: 901px) { .hero__socials { margin-right: var(--chat-gap); } }
+
+/* ---------- Hero: light surfaces ----------
+   The hero is the one light stage on top of a dark page: its meteors and tiles, and the
+   header while it still lies on the hero, wear the light look. Once scrolled, the header is the
+   same glass island as on every page. */
+.hero .hero__meteor { --tail: color-mix(in srgb, var(--accent-soft) 80%, transparent); --near: var(--accent-deep); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent)); }
+.hero .hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 90%, transparent); --near: #f08fd8; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
+.hero .hero__meteor--v { background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near)); }
+.hero .hero__meteor--h { background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near)); }
+.hero .hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near)); }
+.hero .hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near)); }
+.hero .tile:not(.tile--ai) .tile__face {
+  background: linear-gradient(155deg, var(--porcelain) 0%, #f3f0ff 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, .9), inset 0 -5px 0 rgba(189, 178, 255, .35), inset 0 0 0 1px rgba(23, 23, 23, .07),
+    0 3px 0 #cdc5f5, 0 28px 46px -18px rgba(58, 48, 110, .38);
+}
+.hero .tile--ai .tile__face { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), inset 0 -6px 0 rgba(23, 23, 23, .1), 0 3px 0 #7a72a8, 0 28px 46px -18px rgba(58, 48, 110, .38); }
+.hero .tile__face img { filter: drop-shadow(0 2px 4px rgba(58, 48, 110, .18)); }
+.hero .hero__link:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+body:has(.hero) .nav:not(.is-scrolled) .music { color: var(--charcoal); background: var(--cream); box-shadow: 0 0 0 1px rgba(23, 23, 23, .1), 0 10px 22px -10px rgba(58, 48, 110, .35); }
+body:has(.hero) .nav:not(.is-scrolled) .music__gap { stroke: var(--cream); }
+/* dark text in the header on the hero; white again over the open menu and the page transition, which are dark */
+html:not(.is-covered) body:not(.menu-open):has(.hero) .nav:not(.is-scrolled) .nav__bar { --nav-fg: var(--charcoal); --nav-line: rgba(23, 23, 23, .22); --nav-dot: var(--accent-deep); }
 
 /* ---------- Hero: phones and tablets (calm, static, centred) ---------- */
 @media (max-width: 900px) {

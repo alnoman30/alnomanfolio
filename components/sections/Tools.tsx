@@ -8,7 +8,7 @@ export default function Tools() {
       <div className="section__head tools__head">
         <div>
           <p className="eyebrow">Small web tools</p>
-          <h2 className="title split" id="tools-title">{"Tools "}<span className="serif">showcase</span></h2>
+          <h2 className="title split" id="tools-title">Tools showcase</h2>
         </div>
         <a href="/tools" className="btn tools__all" data-magnetic=""><span className="btn__label">Show all</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
       </div>

@@ -4,7 +4,7 @@
    Let's talk, menu). The links come from lib/pages.ts. The menu opens the full-width bar again, blurs the page and
    draws a dark grid panel on the right (meteors run along the grid lines and the
    cells fill in behind them, menu-grid.ts).
-   An icy light keeps travelling around the menu (IcyRing). The memoji opens the
+   A light keeps travelling around the menu (IcyRing). The memoji opens the
    memoji dialog; the name next to it goes home. Let's talk opens the Cal.com calendar.
    Behaviour: lib/site/main.ts (island, menu), lib/site/menu-grid.ts, lib/site/doodle-faces.ts,
    lib/site/memoji-dialog.ts, lib/site/talk-modal.ts and lib/site/music-player.ts. */
@@ -66,11 +66,11 @@ export default function Header({ path }: { path: string }) {
           <HeroMeteors className="menu__meteors" />
           <svg className="visually-hidden" aria-hidden="true" focusable="false">
             <defs>
-              <radialGradient id="blue-ball" cx="36%" cy="24%" r="88%">
-                <stop offset="0" stopColor="#a9bdff" />
-                <stop offset=".34" stopColor="#6f86ff" />
-                <stop offset=".72" stopColor="#5661ff" />
-                <stop offset="1" stopColor="#4340ea" />
+              <radialGradient id="accent-ball" cx="36%" cy="24%" r="88%">
+                <stop offset="0" stopColor="#e9e4ff" />
+                <stop offset=".34" stopColor="#cfc6ff" />
+                <stop offset=".72" stopColor="#bdb2ff" />
+                <stop offset="1" stopColor="#a294fa" />
               </radialGradient>
             </defs>
           </svg>

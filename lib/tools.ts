@@ -13,19 +13,18 @@
    4. write the texts of its page in lib/tool-content.ts
    The tools are left out of public/sitemap.xml on purpose.
 
-   The order follows the colours of the clips, from sky blue round the colour wheel to mint,
-   so neighbours always go together. */
+   The clips use the palette of the site (styles/base.css); neighbours never share a colour. */
 const LIST = [
-  { slug: "svg-optimizer", name: "SVG Optimizer", does: "Makes SVG files smaller", find: "compress minify smaller optimise clean icon logo vector image img" }, // sky blue
-  { slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder", does: "Text and files to Base64, and back", find: "base 64 encode decode data url text file image" }, // blue
-  { slug: "code-to-screenshot", name: "Code to Screenshot", does: "Turns code into a clean picture", find: "snippet picture image png syntax highlight share" }, // purple
-  { slug: "css-gradient-generator", name: "CSS Gradient Generator", does: "Linear, radial and conic gradients", find: "color colour background linear radial conic tailwind" }, // peach
-  { slug: "json-formatter", name: "JSON Formatter", does: "Formats JSON and finds the mistake in it", find: "beautify pretty validate validator minify error tree data api" }, // orange
-  { slug: "pdf-page-reorder", name: "PDF Page Reorder", does: "Reorders, rotates and removes PDF pages", find: "rearrange organize sort rotate remove delete merge pages document" }, // red
-  { slug: "box-shadow-generator", name: "Box Shadow Generator", does: "CSS shadows with a live preview", find: "css drop shadows layers tailwind" }, // sand
-  { slug: "color-contrast-checker", name: "Color Contrast Checker", does: "Checks text and background against WCAG", find: "colour accessibility a11y wcag aa aaa ratio text background" }, // lime
-  { slug: "webp-converter", name: "WebP Converter", does: "Images to WebP, and back to JPG or PNG", find: "image img photo picture png jpg jpeg gif avif convert compress resize smaller" }, // green
-  { slug: "regex-tester", name: "Regex Tester", does: "Tests JavaScript patterns live", find: "regexp regular expression pattern match replace javascript js" }, // mint
+  { slug: "svg-optimizer", name: "SVG Optimizer", does: "Makes SVG files smaller", find: "compress minify smaller optimise clean icon logo vector image img" }, // electric aqua
+  { slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder", does: "Text and files to Base64, and back", find: "base 64 encode decode data url text file image" }, // baby blue ice
+  { slug: "code-to-screenshot", name: "Code to Screenshot", does: "Turns code into a clean picture", find: "snippet picture image png syntax highlight share" }, // periwinkle
+  { slug: "css-gradient-generator", name: "CSS Gradient Generator", does: "Linear, radial and conic gradients", find: "color colour background linear radial conic tailwind" }, // mauve
+  { slug: "json-formatter", name: "JSON Formatter", does: "Formats JSON and finds the mistake in it", find: "beautify pretty validate validator minify error tree data api" }, // apricot cream
+  { slug: "pdf-page-reorder", name: "PDF Page Reorder", does: "Reorders, rotates and removes PDF pages", find: "rearrange organize sort rotate remove delete merge pages document" }, // powder blush
+  { slug: "box-shadow-generator", name: "Box Shadow Generator", does: "CSS shadows with a live preview", find: "css drop shadows layers tailwind" }, // cream
+  { slug: "color-contrast-checker", name: "Color Contrast Checker", does: "Checks text and background against WCAG", find: "colour accessibility a11y wcag aa aaa ratio text background" }, // tea green
+  { slug: "webp-converter", name: "WebP Converter", does: "Images to WebP, and back to JPG or PNG", find: "image img photo picture png jpg jpeg gif avif convert compress resize smaller" }, // electric aqua
+  { slug: "regex-tester", name: "Regex Tester", does: "Tests JavaScript patterns live", find: "regexp regular expression pattern match replace javascript js" }, // periwinkle
 ] as const;
 
 export type ToolSlug = (typeof LIST)[number]["slug"];

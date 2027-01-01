@@ -12,8 +12,7 @@ export default function Services() {
       <div className="section__head section__head--row">
         <div>
           <p className="eyebrow">What I do</p>
-          <h2 className="title split" id="services-title">{"Things I "}<span className="serif">build</span></h2>
-          <p className="hand-note"><span className="hand" style={{ "--r": "2deg" }}>not sure which one? just ask me</span></p>
+          <h2 className="title split" id="services-title">Things I build</h2>
         </div>
         <p className="section__lead" data-reveal="">
           The web development services I offer, from a single landing page to a full-stack web app. Pick one, or hand me the whole build, from design file to launch.
@@ -37,8 +36,8 @@ export default function Services() {
                 <p className="scard__desc">{s.desc}</p>
                 <div className="scard__media">
                   <video
-                    src={`/assets/services/${s.id}.mp4`}
-                    poster={`/assets/services/${s.id}.webp`}
+                    src={`/assets/services/${s.id}.mp4?v=2`}
+                    poster={`/assets/services/${s.id}.webp?v=2`}
                     muted
                     loop
                     playsInline

@@ -1,17 +1,17 @@
 /* ==========================================================================
    CHAT ASSISTANT  (assets/js/chat-popup.js)
    Always dark, whatever the section theme, so it reads the same over the
-   light and dark sections. Charcoal, Syne type, off-white buttons and a
+   light and dark sections. Charcoal, Inter Tight, white buttons and a
    soft white spinning border, no pink (--spin and spin-grad live in
    src/base.css).
    ========================================================================== */
 .wchat {
-  --w-bg: #1e1e1e; --w-bg-2: #262626; --w-bg-3: #2e2e2e; --w-line: rgba(244, 245, 243, .09);
-  --w-text: #f4f5f3; --w-mute: #8d8e8a; --w-accent: #f4f5f3; --w-accent-ink: #1e1e1e; --w-accent-hover: #ffffff;
+  --w-bg: #171717; --w-bg-2: #212121; --w-bg-3: #2b2b2b; --w-line: rgba(255, 255, 255, .09);
+  --w-text: #fffffc; --w-mute: #949494; --w-accent: #fffffc; --w-accent-ink: #171717; --w-accent-hover: #fffffc;
   --w-wa: #25d366; --w-wa-ink: #062b16;
   --w-ease: cubic-bezier(.22, 1, .36, 1);
   position: fixed; right: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-right)); bottom: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-bottom)); z-index: 140;
-  font-family: var(--f-body, "Syne", system-ui, sans-serif); color: var(--w-text);
+  font-family: var(--f-body, "Inter Tight", system-ui, sans-serif); color: var(--w-text);
   -webkit-font-smoothing: antialiased;
 }
 .wchat * { box-sizing: border-box; }
@@ -19,21 +19,21 @@
 /* ---------- launcher: Noman's photo, turns into a close button when open ---------- */
 .wchat__launch {
   position: relative; display: block; width: 62px; height: 62px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 2px solid rgba(244, 245, 243, .35); background: var(--w-bg); color: var(--w-accent-ink);
+  border: 2px solid rgba(255, 255, 255, .35); background: var(--w-bg); color: var(--w-accent-ink);
   box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .6);
   opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
   transition: opacity .5s var(--w-ease), transform .6s var(--w-ease), box-shadow .3s, background .3s;
 }
 .wchat.is-ready .wchat__launch { opacity: 1; transform: none; pointer-events: auto; }
-.wchat.is-ready .wchat__launch:hover { transform: scale(1.06); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6), 0 0 0 4px rgba(244, 245, 243, .12); }
+.wchat.is-ready .wchat__launch:hover { transform: scale(1.06); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6), 0 0 0 4px rgba(255, 255, 255, .12); }
 .wchat__launch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .wchat__launch img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: opacity .3s, transform .4s var(--w-ease); }
 .wchat__icon { position: absolute; display: grid; place-items: center; border-radius: 50%; transition: opacity .3s, transform .4s var(--w-ease); }
 .wchat__icon svg { width: 100%; height: 100%; }
 .wchat__icon--chat { right: -5px; bottom: -5px; width: 24px; height: 24px; padding: 4px; background: var(--w-accent); color: var(--w-accent-ink); box-shadow: 0 0 0 3px var(--w-bg); }
 .wchat__icon--close { inset: 0; padding: 19px; opacity: 0; transform: rotate(-90deg) scale(.6); }
-.wchat__dot { position: absolute; top: 1px; right: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px var(--w-bg); }
-.wchat__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: wchat-ping 2.4s ease-out infinite; }
+.wchat__dot { position: absolute; top: 1px; right: 1px; width: 13px; height: 13px; border-radius: 50%; background: var(--tea-green); box-shadow: 0 0 0 2px var(--w-bg); }
+.wchat__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tea-green); animation: wchat-ping 2.4s ease-out infinite; }
 @keyframes wchat-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
 .wchat[data-open="true"] .wchat__launch { background: var(--w-accent); border-color: var(--w-accent); color: var(--w-accent-ink); }
 .wchat[data-open="true"] .wchat__launch img, .wchat[data-open="true"] .wchat__icon--chat, .wchat[data-open="true"] .wchat__dot { opacity: 0; transform: scale(.6); }
@@ -43,7 +43,7 @@
 .wchat__panel {
   position: absolute; right: 0; bottom: 78px; width: 392px; height: min(610px, calc(100vh - 124px));
   display: flex; flex-direction: column; border-radius: 24px;
-  background: rgba(30, 30, 30, .95); border: 1px solid transparent; /* the moving border is drawn by ::before */
+  background: rgba(23, 23, 23, .95); border: 1px solid transparent; /* the moving border is drawn by ::before */
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 30px 80px -18px rgba(0, 0, 0, .7);
   opacity: 0; transform: translateY(14px) scale(.97); transform-origin: 100% 100%; pointer-events: none; visibility: hidden;
@@ -53,7 +53,7 @@
 .wchat__panel::before {
   content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
   padding: 1px; border-radius: inherit;
-  background: conic-gradient(from var(--spin, 0deg), rgba(255, 255, 255, .1) 0deg, rgba(255, 255, 255, .45) 60deg, #ffffff 90deg, rgba(255, 255, 255, .45) 120deg, rgba(255, 255, 255, .1) 180deg,
+  background: conic-gradient(from var(--spin, 0deg), rgba(255, 255, 255, .1) 0deg, rgba(255, 255, 255, .45) 60deg, #fffffc 90deg, rgba(255, 255, 255, .45) 120deg, rgba(255, 255, 255, .1) 180deg,
     rgba(255, 255, 255, .1) 240deg, rgba(255, 255, 255, .5) 290deg, rgba(255, 255, 255, .1) 340deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -65,14 +65,14 @@
 .wchat__head {
   display: flex; align-items: center; gap: 11px; padding: 15px 14px 14px 16px; border-bottom: 1px solid var(--w-line);
   border-radius: 24px 24px 0 0;
-  background: linear-gradient(135deg, rgba(244, 245, 243, .07), rgba(244, 245, 243, 0) 75%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 75%);
 }
 .wchat__avatar { position: relative; flex: none; width: 42px; height: 42px; }
-.wchat__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(244, 245, 243, .3); }
-.wchat__avatar i { position: absolute; right: -1px; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: #f5b83d; border: 2px solid var(--w-bg); }
-.wchat__avatar i.is-on { background: #22c55e; }
+.wchat__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(255, 255, 255, .3); }
+.wchat__avatar i { position: absolute; right: -1px; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--apricot-cream); border: 2px solid var(--w-bg); }
+.wchat__avatar i.is-on { background: var(--tea-green); }
 .wchat__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.wchat__who strong { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.wchat__who strong { font-size: 16px; font-weight: 700; letter-spacing: -.005em; line-height: 1.2; }
 .wchat__status { font-size: 12px; line-height: 1.35; color: var(--w-mute); }
 .wchat__wa {
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px;
@@ -81,8 +81,8 @@
 }
 .wchat__wa:hover { background: rgba(37, 211, 102, .24); }
 .wchat__wa svg { width: 15px; height: 15px; }
-.wchat__x { flex: none; width: 32px; height: 32px; padding: 8px; border: 0; border-radius: 50%; background: transparent; color: #c4c5c1; cursor: pointer; transition: background .25s, color .25s; }
-.wchat__x:hover { background: rgba(244, 245, 243, .1); color: #fff; }
+.wchat__x { flex: none; width: 32px; height: 32px; padding: 8px; border: 0; border-radius: 50%; background: transparent; color: #c6c6c6; cursor: pointer; transition: background .25s, color .25s; }
+.wchat__x:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 .wchat__x svg { width: 100%; height: 100%; }
 
 /* ---------- messages ---------- */
@@ -92,12 +92,12 @@
 .wchat__msg--me { align-self: flex-end; align-items: flex-end; }
 @keyframes wchat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .wchat__bubble { padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
-.wchat__msg--bot .wchat__bubble { background: var(--w-bg-3); border: 1px solid rgba(244, 245, 243, .08); border-top-left-radius: 6px; color: #e9eae6; }
+.wchat__msg--bot .wchat__bubble { background: var(--w-bg-3); border: 1px solid rgba(255, 255, 255, .08); border-top-left-radius: 6px; color: #f0f0f0; }
 .wchat__msg--me .wchat__bubble { background: var(--w-accent); color: var(--w-accent-ink); border-top-right-radius: 6px; }
-.wchat__bubble a { color: var(--w-text); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(244, 245, 243, .45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.wchat__bubble a { color: var(--w-text); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
 .wchat__bubble a:hover { text-decoration-color: var(--w-text); }
 .wchat__msg--typing .wchat__bubble { display: inline-flex; gap: 4px; padding: 14px 16px; }
-.wchat__msg--typing i { width: 6px; height: 6px; border-radius: 50%; background: #c4c5c1; animation: wchat-dots 1s infinite ease-in-out; }
+.wchat__msg--typing i { width: 6px; height: 6px; border-radius: 50%; background: #c6c6c6; animation: wchat-dots 1s infinite ease-in-out; }
 .wchat__msg--typing i:nth-child(2) { animation-delay: .15s; }
 .wchat__msg--typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes wchat-dots { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: 1; } }
@@ -113,19 +113,19 @@
   display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 10px 12px; border-radius: 12px;
   background: var(--w-bg-2); border: 1px solid var(--w-line); color: var(--w-text); text-decoration: none; transition: border-color .25s, background .25s;
 }
-.wchat__work a:hover { border-color: rgba(244, 245, 243, .35); background: rgba(244, 245, 243, .06); }
+.wchat__work a:hover { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
 .wchat__work b { font-size: 13.5px; font-weight: 700; }
 .wchat__work span { grid-column: 1; font-size: 12.5px; color: var(--w-mute); }
 .wchat__work svg { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--w-mute); }
 .wchat__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; width: 100%; min-width: 252px; }
 .wchat__tools a { display: flex; align-items: center; min-height: 46px; padding: 7px 12px; border-radius: 12px; background: var(--w-bg-2); border: 1px solid var(--w-line); color: var(--w-text); font-size: 13px; line-height: 1.25; text-decoration: none; transition: border-color .25s, background .25s; }
-.wchat__tools a:hover { border-color: rgba(244, 245, 243, .35); background: rgba(244, 245, 243, .06); }
+.wchat__tools a:hover { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
 .wchat__tools b { min-width: 0; font-weight: 700; }
 .wchat__work a:focus-visible, .wchat__tools a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .wchat__card { padding: 12px; border-radius: 14px; background: var(--w-bg-2); border: 1px solid var(--w-line); display: grid; gap: 8px; }
 .wchat__preview {
   margin: 0; max-height: 150px; overflow: auto; padding: 10px 11px; border-radius: 10px; background: #171717;
-  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c4c5c1; white-space: pre-wrap;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c6c6c6; white-space: pre-wrap;
 }
 .wchat__go, .wchat__alt {
   display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 999px;
@@ -142,24 +142,24 @@
 .wchat__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 4px 16px 10px; }
 .wchat__chips:empty { display: none; }
 .wchat__chip {
-  padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(244, 245, 243, .14); background: rgba(244, 245, 243, .06);
-  color: var(--w-text); font: 600 13px/1.2 var(--f-body, "Syne", system-ui, sans-serif); cursor: pointer;
+  padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06);
+  color: var(--w-text); font: 600 13px/1.2 var(--f-body, "Inter Tight", system-ui, sans-serif); cursor: pointer;
   animation: wchat-in .4s var(--w-ease) both; animation-delay: calc(var(--i, 0) * 45ms);
   transition: background .25s, border-color .25s, transform .25s;
 }
-.wchat__chip:hover { background: rgba(244, 245, 243, .14); border-color: rgba(244, 245, 243, .4); transform: translateY(-1px); }
+.wchat__chip:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); transform: translateY(-1px); }
 .wchat__chip--primary { background: var(--w-accent); border-color: var(--w-accent); color: var(--w-accent-ink); }
 .wchat__chip--primary:hover { background: var(--w-accent-hover); border-color: var(--w-accent-hover); }
 .wchat__chip:focus-visible, .wchat__x:focus-visible, .wchat__wa:focus-visible, .wchat__go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 .wchat__form { display: flex; align-items: center; gap: 8px; margin: 0 12px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--w-bg-2); border: 1px solid var(--w-line); transition: border-color .25s; }
-.wchat__form:focus-within { border-color: rgba(244, 245, 243, .4); }
-.wchat__form input { flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: transparent; color: var(--w-text); font: 500 14px/1.4 var(--f-body, "Syne", system-ui, sans-serif); }
-.wchat__form input::placeholder { color: #6f706c; }
+.wchat__form:focus-within { border-color: rgba(255, 255, 255, .4); }
+.wchat__form input { flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: transparent; color: var(--w-text); font: 500 14px/1.4 var(--f-body, "Inter Tight", system-ui, sans-serif); }
+.wchat__form input::placeholder { color: #8a8a8a; }
 .wchat__form button { flex: none; width: 36px; height: 36px; padding: 9px; border: 0; border-radius: 50%; background: var(--w-accent); color: var(--w-accent-ink); cursor: pointer; transition: background .2s, transform .2s; }
 .wchat__form button:hover { background: var(--w-accent-hover); transform: scale(1.05); }
 .wchat__form button svg { width: 100%; height: 100%; }
-.wchat__foot { margin: 0; padding: 9px 16px 12px; font-size: 11px; color: #6f706c; text-align: center; }
+.wchat__foot { margin: 0; padding: 9px 16px 12px; font-size: 11px; color: #8a8a8a; text-align: center; }
 .wchat__foot a { color: var(--w-mute); }
 
 /* ---------- phones: the window fills the screen ---------- */

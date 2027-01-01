@@ -27,8 +27,8 @@ const plain = (code: string): Token[][] => code.split("\n").map((text) => (text 
 export default function CodeShot() {
   const [code, setCode] = useState(EXAMPLE);
   const [language, setLanguage] = useState("javascript");
-  const [themeId, setThemeId] = useState("blue");
-  const [backdropId, setBackdropId] = useState("blue");
+  const [themeId, setThemeId] = useState("charcoal");
+  const [backdropId, setBackdropId] = useState("pastel");
   const [ownColor, setOwnColor] = useState("#e9edf9");
   const [title, setTitle] = useState("greet.js");
   const [padding, setPadding] = useState(56);

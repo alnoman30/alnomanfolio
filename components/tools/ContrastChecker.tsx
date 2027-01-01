@@ -14,11 +14,11 @@ const CHECKS: { what: string; hint: string; levels: [name: string, needs: number
   { what: "Icons and borders", hint: "Buttons, form fields, charts", levels: [["AA", 3]] },
 ];
 
-const PAIRS: [text: string, back: string][] = [["#ffffff", "#5661ff"], ["#1e1e1e", "#b9d0ff"], ["#767676", "#ffffff"], ["#ffffff", "#f59e0b"], ["#f4f5f3", "#1e1e1e"]];
+const PAIRS: [text: string, back: string][] = [["#171717", "#bdb2ff"], ["#171717", "#caffbf"], ["#767676", "#ffffff"], ["#ffffff", "#f59e0b"], ["#ffffff", "#171717"]];
 
 export default function ContrastChecker() {
-  const [text, setText] = useState("#ffffff");
-  const [back, setBack] = useState("#5661ff");
+  const [text, setText] = useState("#171717");
+  const [back, setBack] = useState("#bdb2ff");
   const [canPick, setCanPick] = useState(false);
   useEffect(() => setCanPick("EyeDropper" in window), []);
 

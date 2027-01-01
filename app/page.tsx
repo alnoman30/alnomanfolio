@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import SiteShell from "@/components/site/SiteShell";
 import { HERO_MEMOJI, HERO_MEMOJI_SIZES, HERO_MEMOJI_SRCSET } from "@/lib/memojis";
 import structuredData from "@/lib/structured-data.json";
@@ -14,6 +15,9 @@ import Resume from "@/components/sections/Resume";
 import Gallery from "@/components/sections/Gallery";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
+
+/* the hero is light, so the browser bar on phones is too; the other pages start dark (app/layout.tsx) */
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fffffc" };
 
 /* Home page ("/"). Title, description and share card come from app/layout.tsx.
    The Work page is app/work/page.tsx: every page.tsx has the same file name, so check the folder before replacing one. */

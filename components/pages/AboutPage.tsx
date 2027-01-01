@@ -36,14 +36,14 @@ const STORY: Chapter[] = [
     text: "After the front end I learned React, Next.js, Laravel and MySQL. With Aahari I built a complete restaurant website: customers order food, book a table and track their delivery, and the restaurant manages everything from an admin panel.",
     prints: [
       { src: `${IMG}/gallery/abdullah-al-noman-blue-suit-balcony.webp`, alt: "Abdullah Al Noman in a blue suit on a balcony", ratio: "4 / 5", x: 50, y: 12, w: 44, r: 4 },
-      { src: `${IMG}/projects/grid/aahari-restaurant-ordering-website-cover.webp?v=2`, alt: "Menu page of Aahari, the restaurant ordering website Noman built", ratio: "16 / 10", x: 3, y: 50, w: 68, r: -3, note: "Aahari, restaurant website" },
+      { src: `${IMG}/projects/grid/aahari-restaurant-ordering-website-cover.webp?v=3`, alt: "Menu page of Aahari, the restaurant ordering website Noman built", ratio: "16 / 10", x: 3, y: 50, w: 68, r: -3, note: "Aahari, restaurant website" },
     ],
   },
   {
     title: "Apps with AI",
     text: "I now build apps that use AI. OpenLoop keeps track of tasks, promises and payments. MemoryVault AI answers questions from your documents and shows the page each answer comes from. Both work in Bangla and English.",
     prints: [
-      { src: `${IMG}/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp?v=2`, alt: "OpenLoop, the AI personal assistant Noman built", ratio: "16 / 10", x: 26, y: 18, w: 70, r: 3, note: "OpenLoop, AI assistant" },
+      { src: `${IMG}/projects/grid/openloop-ai-assistant-nextjs-app-cover.webp?v=3`, alt: "OpenLoop, the AI personal assistant Noman built", ratio: "16 / 10", x: 26, y: 18, w: 70, r: 3, note: "OpenLoop, AI assistant" },
       { src: `${IMG}/gallery/noman-hehe-black-jacket-glasses.webp`, alt: "Noman in a black jacket and glasses", ratio: "4 / 5", x: 5, y: 36, w: 43, r: -4 },
     ],
   },
@@ -113,12 +113,11 @@ export default function AboutPage() {
       >
         <figure className="portrait">
           <img src="/assets/images/noman-about.webp" alt="Abdullah Al Noman in a white T-shirt and glasses, standing on a courtyard painted with folk art in front of a modern building" width="960" height="1200" fetchPriority="high" />
-          <figcaption className="hand" style={{ "--r": "-4deg" }}>Hi, I'm Noman</figcaption>
         </figure>
       </PageHead>
 
       <section className="section story" data-theme="light" data-story="" aria-labelledby="story-title">
-        <h2 className="title split" id="story-title">{"My "}<span className="serif">background</span></h2>
+        <h2 className="title split" id="story-title">My background</h2>
         {STORY.map((c) => (
           <article className="chapter" key={c.title}>
             <div className="chapter__prints">
@@ -133,7 +132,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section short" aria-labelledby="short-title">
-        <h2 className="title split" id="short-title">{"At a "}<span className="serif">glance</span></h2>
+        <h2 className="title split" id="short-title">At a glance</h2>
         <div className="bento">
           <div className="bcard bcard--job" data-reveal="">
             <h3 className="bcard__label">Current job</h3>
@@ -197,7 +196,7 @@ export default function AboutPage() {
 
       <section className="away" data-away="" aria-labelledby="away-title">
         <div className="away__head">
-          <h2 className="title split" id="away-title">{"Outside "}<span className="serif">work</span></h2>
+          <h2 className="title split" id="away-title">Outside work</h2>
           <div>
             <p className="section__lead">Bike rides, travel and time with friends.</p>
             <a href="/#gallery" className="hero__link">{"See all photos "}<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>

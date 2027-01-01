@@ -77,7 +77,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
 
       <section className="section moretools" aria-labelledby="more-title">
         <div className="section__head tools__head">
-          <h2 className="title split" id="more-title">{"More "}<span className="serif">tools</span></h2>
+          <h2 className="title split" id="more-title">More tools</h2>
           <a href="/tools" className="btn tools__all" data-magnetic=""><span className="btn__label">Show all</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
         <ToolGrid tools={moreTools(tool.slug, 4)} />

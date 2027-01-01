@@ -1,12 +1,12 @@
 /* ==========================================================================
    DOODLE FACES
-   Used for the O in the hero name, the o's in section titles, the header
+   Used for the o's in section titles, the page names, the header
    island and the menu panel. Markup: lib/doodles.ts.
    --ex / --ey (-1 to 1) = where the face is looking, set by doodle-faces.ts.
    ========================================================================== */
 .dface {
-  --face: #5661ff; --ex: 0; --ey: 0;
-  display: inline-block; flex: none; width: 1em; height: 1em; color: #0f0c1c; line-height: 0;
+  --face: var(--accent); --ex: 0; --ey: 0;
+  display: inline-block; flex: none; width: 1em; height: 1em; color: var(--charcoal); line-height: 0;
 }
 .dface svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .df-ball { fill: var(--face); transition: fill .45s var(--ease); }
@@ -17,27 +17,21 @@
 .df-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: df-blink 5.4s linear infinite; animation-delay: var(--blink, 0s); }
 @keyframes df-blink { 0%, 93%, 100% { transform: scaleY(1); } 96%, 97% { transform: scaleY(.06); } }
 
-/* one blue family for every face; the default above is the brand blue (star) */
-.dface--smile { --face: var(--g-sky); }
-.dface--shy { --face: var(--g-ice); }
-.dface--grumpy { --face: var(--g-soft); }
-.dface--laugh { --face: #a3baff; }
+/* the faces share the palette; the default above is periwinkle (star) */
+.dface--smile { --face: var(--cream); }
+.dface--shy { --face: var(--powder-blush); }
+.dface--grumpy { --face: var(--electric-aqua); }
+.dface--laugh { --face: var(--tea-green); }
+[data-theme="light"] .dface--smile { --face: var(--apricot-cream); } /* cream is too pale on porcelain */
 
-/* the big face in the menu keeps the brand blue, only its expression changes */
-.menu__face.dface { --face: url(#blue-ball); }
-
-/* ---------- Hero name: the O is a face made of ice ---------- */
-/* Marcellus "O": 0.727em circle, centred 0.403em across and 0.348em above the baseline */
-.hero__o { position: relative; display: inline-block; }
-.hero__o-letter { visibility: hidden; }
-.hero__face { position: absolute; left: .0395em; bottom: .088em; width: .727em; height: .727em; color: #1b2350; }
-.hero__face .df-ball { fill: url(#ice-ball); }
+/* the big face in the menu keeps the accent colour, only its expression changes */
+.menu__face.dface { --face: url(#accent-ball); }
 
 /* ---------- Section titles: an o turns into a face for a moment ---------- */
-/* Marcellus "o": 0.525em circle, centred 0.3em across and 0.25em above the baseline.
-   .5lh - .36em is that spot measured from the bottom of the letter's own line box. */
+/* Inter Tight "o" (weight 600): 0.555em circle, centred 0.285em across and 0.271em above the baseline.
+   .5lh - .37em is that spot measured from the bottom of the letter's own line box. */
 .c--o { position: relative; }
-.c__face { position: absolute; left: .0375em; bottom: calc(.5lh - .36em); width: .525em; height: .525em; line-height: inherit; transform: scale(0); }
+.c__face { position: absolute; left: .008em; bottom: calc(.5lh - .37em); width: .555em; height: .555em; line-height: inherit; transform: scale(0); }
 .c--o.is-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
 
 @media (prefers-reduced-motion: reduce) {

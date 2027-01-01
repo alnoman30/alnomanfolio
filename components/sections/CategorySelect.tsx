@@ -9,8 +9,8 @@ import { CATEGORY_EVENT, currentCategory, pickCategory } from "@/lib/site/catego
  * Category filter of "All work" on the home page, and of the Work page on phones (there it
  * stands in for the tabs, components/pages/WorkMenu.tsx). The control is Liquid Glass UI's GlassSelect: the list swells
  * out of the button as one body of glass, holds on by a neck that snaps, and closes by the
- * same motion backwards. `fill`: the trigger keeps the site's blue gradient pill and the
- * glass list takes its blue.
+ * same motion backwards. `fill`: the trigger is the site's accent pill and the
+ * glass list takes its colour.
  */
 export default function CategorySelect() {
   const [category, setCategory] = useState(currentCategory);

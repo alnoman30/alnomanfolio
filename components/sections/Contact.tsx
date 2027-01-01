@@ -8,9 +8,8 @@ export default function Contact() {
       <h2 className="contact__title" id="contact-title">
         <span className="row split">Have a project?</span>
         {" "}
-        <span className="row split"><span className="serif">Let's build it.</span></span>
+        <span className="row split">Let's build it.</span>
       </h2>
-      <p className="hand-note"><span className="hand" style={{ "--r": "-2deg" }}>tell me about your idea</span></p>
       <div className="contact__grid">
         <div className="contact__info" data-reveal="">
           <p className="contact__intro">

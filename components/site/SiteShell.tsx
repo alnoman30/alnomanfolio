@@ -53,7 +53,7 @@ export default function SiteShell({ path, jsonLd, children }: { path: SitePath; 
       <PageEffects />
       <Header path={path} />
       <main id="main">{children}</main>
-      <Footer path={path} />
+      <Footer />
       <TalkModal />
       <MemojiDialog />
       <SiteScripts />

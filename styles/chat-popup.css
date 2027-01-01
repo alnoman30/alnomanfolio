@@ -9,7 +9,7 @@
   --w-bg: #171717; --w-bg-2: #212121; --w-bg-3: #2b2b2b; --w-line: rgba(255, 255, 255, .09);
   --w-text: #fffffc; --w-mute: #949494; --w-accent: #fffffc; --w-accent-ink: #171717; --w-accent-hover: #fffffc;
   --w-wa: #25d366; --w-wa-ink: #062b16;
-  --w-photo: #a3c4f3; /* behind the cut-out photo, in the launcher and the window header */
+  --w-photo: var(--apricot-cream); /* behind the cut-out photo, in the launcher and the window header */
   --w-ease: cubic-bezier(.22, 1, .36, 1);
   position: fixed; right: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-right)); bottom: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-bottom)); z-index: 140;
   font-family: var(--f-body, "Inter Tight", system-ui, sans-serif); color: var(--w-text);
@@ -28,7 +28,8 @@
 .wchat.is-ready .wchat__launch { opacity: 1; transform: none; pointer-events: auto; }
 .wchat.is-ready .wchat__launch:hover { transform: scale(1.06); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6), 0 0 0 4px rgba(255, 255, 255, .12); }
 .wchat__launch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.wchat__launch img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: opacity .3s, transform .4s var(--w-ease); }
+/* the padding leaves a thin rim of the photo colour, so the dark jacket never melts into a dark section */
+.wchat__launch img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 2.5px; border-radius: 50%; object-fit: cover; transition: opacity .3s, transform .4s var(--w-ease); }
 .wchat__icon { position: absolute; display: grid; place-items: center; border-radius: 50%; transition: opacity .3s, transform .4s var(--w-ease); }
 .wchat__icon svg { width: 100%; height: 100%; }
 .wchat__icon--chat { right: -5px; bottom: -5px; width: 24px; height: 24px; padding: 4px; background: var(--w-accent); color: var(--w-accent-ink); box-shadow: 0 3px 10px -2px rgba(0, 0, 0, .35); }
@@ -69,7 +70,7 @@
   background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 75%);
 }
 .wchat__avatar { position: relative; flex: none; width: 42px; height: 42px; }
-.wchat__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--w-photo); }
+.wchat__avatar img { width: 100%; height: 100%; padding: 1.5px; border-radius: 50%; object-fit: cover; display: block; background: var(--w-photo); }
 .wchat__avatar i { position: absolute; right: -1px; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--apricot-cream); border: 2px solid var(--w-bg); }
 .wchat__avatar i.is-on { background: var(--tea-green); }
 .wchat__who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }

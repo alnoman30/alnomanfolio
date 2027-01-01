@@ -20,7 +20,7 @@ export function initChatPopup(): void {
 
   var WA_NUMBER = "8801741619995";              // the phone number in the contact section
   var EMAIL = "alnomaan30@gmail.com";
-  var AVATAR = "/assets/images/noman-main-hero-chat.webp?v=2";
+  var AVATAR = "/assets/images/noman-chat-head.webp?v=2";
   var SITE = "alnoman.vercel.app";
   var CV = "/assets/resume/Abdullah-Al-Noman-Resume.pdf";
   var GITHUB = "https://github.com/alnoman30";

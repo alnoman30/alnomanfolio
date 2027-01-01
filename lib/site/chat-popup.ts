@@ -20,7 +20,7 @@ export function initChatPopup(): void {
 
   var WA_NUMBER = "8801741619995";              // the phone number in the contact section
   var EMAIL = "alnomaan30@gmail.com";
-  var AVATAR = "/assets/images/chat-avatar.webp";
+  var AVATAR = "/assets/images/noman-main-hero-chat.webp?v=2";
   var SITE = "alnoman.vercel.app";
   var CV = "/assets/resume/Abdullah-Al-Noman-Resume.pdf";
   var GITHUB = "https://github.com/alnoman30";
@@ -85,7 +85,7 @@ export function initChatPopup(): void {
   var root = el("div", "wchat");
   root.setAttribute("data-open", "false");
   var launch = el("button", "wchat__launch",
-    '<img src="' + AVATAR + '" alt="" width="58" height="58" decoding="async">' +
+    '<img src="' + AVATAR + '" alt="" width="62" height="62" decoding="async">' +
     '<span class="wchat__icon wchat__icon--chat">' + ICON.chat + "</span>" +
     '<span class="wchat__icon wchat__icon--close">' + ICON.close + "</span>" +
     '<span class="wchat__dot" aria-hidden="true"></span>');

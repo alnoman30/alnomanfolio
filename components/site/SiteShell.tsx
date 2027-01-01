@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { HOME, type SitePath } from "@/lib/pages";
 import Footer from "./Footer";
 import Header from "./Header";
+import HowdyPopup from "./HowdyPopup";
 import IconSprite from "./IconSprite";
 import MemojiDialog from "./MemojiDialog";
 import PageCover from "./PageCover";
@@ -56,6 +57,7 @@ export default function SiteShell({ path, jsonLd, children }: { path: SitePath; 
       <Footer />
       <TalkModal />
       <MemojiDialog />
+      <HowdyPopup />
       <SiteScripts />
     </>
   );

@@ -27,6 +27,7 @@
 @import "../styles/page-cover.css" layer(site);
 @import "../styles/memoji-dialog.css" layer(site);
 @import "../styles/talk-modal.css" layer(site);
+@import "../styles/howdy-popup.css" layer(site);
 @import "../styles/sections.css" layer(site);
 @import "../styles/pages.css" layer(site); /* About, Services, Work, Tools, Resume, FAQ and Contact pages */
 @import "../styles/tool-ui.css" layer(site); /* the tools themselves (components/tools); every rule starts with .tw */

@@ -14,6 +14,7 @@ import { initHeroMemoji } from "@/lib/site/hero-memoji";
 import { initMusicPlayer } from "@/lib/site/music-player";
 import { initMemojiDialog } from "@/lib/site/memoji-dialog";
 import { initTalkModal } from "@/lib/site/talk-modal";
+import { initHowdyPopup } from "@/lib/site/howdy-popup";
 import { initClickSound } from "@/lib/site/click-sound";
 import { initToss } from "@/lib/site/toss";
 import { initContactGradient } from "@/lib/site/contact-gradient";
@@ -65,6 +66,7 @@ export default function SiteScripts() {
     initMusicPlayer();
     initTalkModal();
     initMemojiDialog();
+    initHowdyPopup();
     initClickSound();
     initToss();
     initContactGradient();

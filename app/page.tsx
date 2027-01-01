@@ -33,6 +33,8 @@ export default function Home() {
         imageSrcSet={HERO_MEMOJI_SRCSET}
         imageSizes={HERO_MEMOJI_SIZES}
       />
+      {/* the font of the preloader and the hero name, so the word never changes its letters while it shows */}
+      <link rel="preload" href="/assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossOrigin="" />
       <SiteShell path="/" jsonLd={structuredData}>
         <Hero />
         <Marquee />

@@ -5,7 +5,7 @@
 
 /* ---------- Fonts (self-hosted from Google Fonts) ---------- */
 @font-face { font-family: "Inter Tight"; src: url("/assets/fonts/inter-tight-var.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
-/* the big name in the hero and the footer, and the marquee */
+/* the big name in the hero and the footer, the marquee and the preloader */
 @font-face { font-family: "Marcellus"; src: url("/assets/fonts/marcellus-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 /* code inside the tools (/tools/…); only downloaded on those pages */
 @font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-var.woff2") format("woff2-variations"); font-weight: 100 800; font-display: swap; }
@@ -45,6 +45,14 @@
   --accent: var(--periwinkle);         /* fills, active states */
   --accent-soft: var(--baby-blue-ice); /* second stop of accent gradients, hovers */
   --spark: var(--electric-aqua);       /* meteors, glows, small details */
+  /* THE METEORS: one set of colours for every meteor on the site, the ones that draw the preloader,
+     the menu and the page transition included. Three kinds, one colour each, taking turns; a meteor
+     that runs alone has all three, mint at the end of its tail and aqua at the head.
+     menu-grid.ts reads these, so hex colours or palette names only. */
+  --meteor-1: #8eecf5;
+  --meteor-2: #98f5e1;
+  --meteor-3: #b9fbc0;
+  --meteor-mix: transparent, var(--meteor-3) 50%, var(--meteor-2) 78%, var(--meteor-1);
 
   --ink: var(--charcoal);   /* background */
   --ink-2: #1f1f1f;
@@ -73,7 +81,7 @@
   --memo-ice: radial-gradient(120% 120% at 50% 12%, var(--porcelain) 0%, #dfe3ff 34%, var(--periwinkle) 78%, var(--periwinkle) 100%); /* circle behind the memoji: header and dialog */
 
   /* Type: Inter Tight everywhere. Only the two big names, in the hero and the footer,
-     and the marquee under the hero are set in Marcellus (--f-name) */
+     the marquee under the hero and the preloader are set in Marcellus (--f-name) */
   --f-body: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-head: var(--f-body);
   --f-name: "Marcellus", Georgia, "Times New Roman", serif;
@@ -287,14 +295,20 @@ html:not(.anim) .loader { display: none; }
   position: absolute; left: 0; right: 0; top: calc(50% - var(--cell) / 2); height: var(--cell);
   display: flex; align-items: center; justify-content: center; gap: .28em;
   background: var(--sheet) 0 0 / 0 0 no-repeat; /* size and position: main.js */
-  color: var(--charcoal); font-family: var(--f-head); font-weight: var(--w-head); white-space: nowrap;
-  font-size: clamp(32px, 4.4vw, 68px); line-height: 1.2; letter-spacing: -.02em;
+  color: var(--charcoal); font-family: var(--f-name); font-weight: 400; white-space: nowrap; /* the font of the hero name */
+  font-size: clamp(34px, 4.8vw, 74px); line-height: 1.2; letter-spacing: -.01em;
 }
 .loader__lead, .loader__words { display: block; opacity: 0; } /* faded in by main.js */
 .loader__words { height: 1.2em; overflow: hidden; }
+.loader__words, .loader__word { padding: 0 .06em; margin: 0 -.06em; } /* room, so the clipped gradient never cuts the edge of a letter */
 .loader__stack { display: block; will-change: transform; }
-.loader__word { display: block; height: 1.2em; }
-.loader__word:last-child { color: var(--sheet-accent); }
+.loader__word { display: block; width: fit-content; height: 1.2em; }
+/* "Web" stays charcoal. The word next to it has the colours of the big name in the hero: its blue,
+   periwinkle, mauve and blush, a few steps darker, because the pastels cannot be read on mint. */
+.loader__word {
+  background: linear-gradient(90deg, #3f74dc, #6d5ce0 32%, #c448ae 68%, #dc4f69);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
 
 /* ---------- Split text (built by JS) ---------- */
 /* The mask gets generous padding so descenders (j, p, q, y) and italic overhangs are never cut.

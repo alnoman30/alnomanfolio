@@ -1,5 +1,5 @@
 /** One meteor that keeps travelling around the edge of its parent: a single thin line,
-    blue tail to white head, same colours as the hero meteors, no halo (styles/header-hero.css).
+    mint tail to aqua head, the three colours of the meteors (--meteor-*), no halo (styles/header-hero.css).
     The parent needs `position: relative` (or absolute) and a full pill radius.
 
     A stroke cannot carry a gradient along its own path, so the line is built from dashes of
@@ -10,7 +10,7 @@ const TAIL = 110; // tail length, in thousandths of the way around
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
-// clear to blue over the first 60%, then ice at 88% and a white head, like .hero__meteor--v
+// clear to mint over the first 60%, then the second colour at 88% and the aqua head
 const strength = (at: number) => Math.min(1, at / 0.6);
 const colour = (at: number) => {
   if (at <= 0.6) return "var(--m-tail)";

@@ -34,8 +34,7 @@
    long as the page is open. No halo and no fixed coloured edge. One ring sits on the
    links pill, one on the island; the one you cannot see is paused.
    The line runs just outside the edge, so the white head never sinks into the glass. */
-.icy { --m-tail: var(--accent-soft); --m-mid: var(--spark); --m-head: #fffffc; }
-.nav.is-over-light .icy { --m-tail: var(--accent-soft); --m-mid: var(--accent); --m-head: var(--accent-deep); } /* white on white would vanish */
+.icy { --m-tail: var(--meteor-3); --m-mid: var(--meteor-2); --m-head: var(--meteor-1); }
 .icy { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; container-type: size; }
 .icy__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .icy rect {
@@ -215,7 +214,7 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 .menu__links a::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent 85%); transition: opacity .4s var(--ease); }
 .menu__links a::after {
   content: ""; position: absolute; left: 0; bottom: -1px; width: 150px; height: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, transparent, var(--accent) 60%, var(--accent-deep)); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 90%, transparent));
+  background: linear-gradient(90deg, var(--meteor-mix)); filter: drop-shadow(0 0 5px var(--meteor-1));
 }
 @keyframes menu-row { 0% { translate: -150px 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { translate: var(--panel) 0; opacity: 0; } }
 @media (hover: hover) {
@@ -286,16 +285,17 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
   mask-image: radial-gradient(ellipse 90% 85% at 50% 42%, #000 45%, transparent 92%);
 }
 .hero__meteor {
-  --tail: color-mix(in srgb, var(--baby-blue-ice) 70%, transparent); --near: var(--electric-aqua);
+  --m: var(--meteor-1); --run: transparent, color-mix(in srgb, var(--m) 70%, transparent) 55%, var(--m) 88%;
   position: absolute; left: 0; top: 0; opacity: 0; border-radius: 1px; will-change: transform, opacity;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-soft) 95%, transparent)) drop-shadow(0 0 1px color-mix(in srgb, var(--spark) 90%, transparent));
+  filter: drop-shadow(0 0 5px var(--m)) drop-shadow(0 0 1px var(--m));
 }
-/* every third one is warm */
-.hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 70%, transparent); --near: var(--powder-blush); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
-.hero__meteor--v { width: 1px; height: var(--len, 96px); background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
-.hero__meteor--h { width: var(--len, 96px); height: 1px; background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
-.hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
-.hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near) 88%, #fffffc); }
+/* the three colours take turns (on the footer's border: one line each) */
+.hero__meteor:nth-child(3n + 2), .row-meteor + .row-meteor .hero__meteor { --m: var(--meteor-2); }
+.hero__meteor:nth-child(3n) { --m: var(--meteor-3); }
+.hero__meteor--v { width: 1px; height: var(--len, 96px); background: linear-gradient(to bottom, var(--run)); }
+.hero__meteor--h { width: var(--len, 96px); height: 1px; background: linear-gradient(to right, var(--run)); }
+.hero__meteor--v.is-reverse { background: linear-gradient(to top, var(--run)); }
+.hero__meteor--h.is-reverse { background: linear-gradient(to left, var(--run)); }
 
 /* Giant name behind the portrait */
 .hero__name, .hero__echo {
@@ -393,15 +393,9 @@ body.menu-open .nav__burger span:last-child { top: 22px; right: 13px; transform:
 @media (min-width: 901px) { .hero__socials { margin-right: var(--chat-gap); } }
 
 /* ---------- Hero: light surfaces ----------
-   The hero is the one light stage on top of a dark page: its meteors and tiles, and the
-   header while it still lies on the hero, wear the light look. Once scrolled, the header is the
+   The hero is the one light stage on top of a dark page: its tiles, and the header while it
+   still lies on the hero, wear the light look. Once scrolled, the header is the
    same glass island as on every page. */
-:is(.hero, .menu) .hero__meteor { --tail: color-mix(in srgb, var(--accent-soft) 80%, transparent); --near: var(--accent-deep); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 70%, transparent)); }
-:is(.hero, .menu) .hero__meteor:nth-child(3n) { --tail: color-mix(in srgb, var(--mauve) 90%, transparent); --near: #f08fd8; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 90%, transparent)); }
-:is(.hero, .menu) .hero__meteor--v { background: linear-gradient(to bottom, transparent, var(--tail) 55%, var(--near)); }
-:is(.hero, .menu) .hero__meteor--h { background: linear-gradient(to right, transparent, var(--tail) 55%, var(--near)); }
-:is(.hero, .menu) .hero__meteor--v.is-reverse { background: linear-gradient(to top, transparent, var(--tail) 55%, var(--near)); }
-:is(.hero, .menu) .hero__meteor--h.is-reverse { background: linear-gradient(to left, transparent, var(--tail) 55%, var(--near)); }
 .hero .tile:not(.tile--ai) .tile__face {
   background: linear-gradient(155deg, var(--porcelain) 0%, #f3f0ff 100%);
   box-shadow:

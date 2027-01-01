@@ -209,7 +209,7 @@ export function initMain(): void {
     });
   }
 
-  // over a white section the meteor around the island switches to its darker blues (.is-over-light)
+  // over a white section the header and the blur behind the menu change a little (.is-over-light)
   if ("IntersectionObserver" in window) {
     var lightUnder = new Set();
     var lightIO = new IntersectionObserver(function (entries) {

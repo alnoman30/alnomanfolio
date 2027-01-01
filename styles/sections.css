@@ -113,8 +113,6 @@ html:not(.anim) .marquee__track { animation: marquee 32s linear infinite; }
 }
 @media (max-width: 900px) { .toss { --cell: 64px; } }
 .toss__head { position: relative; z-index: 2; max-width: 1545px; margin: 0 auto; pointer-events: none; flex: none; }
-/* on this panel the meteors are charcoal: a light one would not show */
-.toss__meteors .hero__meteor:nth-child(n) { --tail: rgba(23, 23, 23, .3); --near: rgba(23, 23, 23, .7); filter: none; }
 .toss__title { margin: 0 0 22px; font-family: var(--f-head); font-weight: var(--w-head); text-transform: none; font-size: calc(clamp(44px, 5.4vw, 100px) * var(--title-scale)); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
 .toss__title span { display: block; }
 .toss__head p { max-width: 620px; margin: 0 auto 22px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; color: rgba(23, 23, 23, .82); text-wrap: pretty; }
@@ -339,13 +337,10 @@ html:has(.tsearch__clear:hover) .cursor { opacity: 0; }
 .timeline { position: relative; padding-left: 34px; }
 .timeline__line { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
 /* Meteor on the line: same streak as the hero and services ones;
-   the gradient comes from .hero__meteor--v. main.ts moves it with the scroll.
-   The section is white, so it has no white head. */
+   it runs alone, so it has all three colours. main.ts moves it with the scroll. */
 .timeline__line { clip-path: inset(0 -16px -14px); }
 .timeline__line .hero__meteor--v {
-  --len: 70px; opacity: 1; width: 2px; margin-left: -.5px;
-  background: linear-gradient(to bottom, transparent, var(--accent) 50%, var(--accent-deep));
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 80%, transparent));
+  --len: 70px; --run: var(--meteor-mix); opacity: 1; width: 2px; margin-left: -.5px;
 }
 html:not(.anim) .timeline__line .hero__meteor--v { display: none; }
 .tl { position: relative; padding-bottom: 38px; }

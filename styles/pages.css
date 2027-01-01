@@ -51,7 +51,7 @@
 .pnext__w .dface { font-size: .5em; margin-top: .2em; transition: scale .5s var(--ease), rotate .5s var(--ease); }
 .pnext a::before { content: ""; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 28%, transparent), transparent 80%); transition: opacity .45s var(--ease); }
 .pnext a > * { position: relative; }
-.pnext a::after { content: ""; position: absolute; left: 0; top: 0; width: 220px; height: 1px; opacity: 0; background: linear-gradient(90deg, transparent, var(--accent-soft) 70%, #fffffc); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-soft) 90%, transparent)); }
+.pnext a::after { content: ""; position: absolute; left: 0; top: 0; width: 220px; height: 1px; opacity: 0; background: linear-gradient(90deg, var(--meteor-mix)); filter: drop-shadow(0 0 5px var(--meteor-1)); }
 @keyframes pnext-row { 0% { translate: -220px 0; opacity: 0; } 10%, 85% { opacity: 1; } 100% { translate: 100vw 0; opacity: 0; } }
 @media (hover: hover) {
   .pnext a:hover::before { opacity: 1; }
@@ -204,7 +204,7 @@ html.anim .chapter:not(.is-on) .print { translate: 6% 62vh; rotate: calc(var(--r
 .steps__lines path { fill: none; stroke-width: 2.2; stroke-linecap: round; }
 .steps__line { stroke: var(--accent); stroke-dasharray: 100; transition: stroke-dashoffset 1s cubic-bezier(.5, 0, .3, 1) calc(var(--i) * .42s + .35s); }
 /* the light: a short, brighter piece that runs from card to card, one line after the other */
-.steps__light { stroke: var(--accent-deep); stroke-dasharray: 12 300; stroke-dashoffset: 13; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 80%, transparent)); animation: step-light 6.4s linear calc(var(--i) * 1.6s + 2.4s) infinite backwards paused; }
+.steps__light { stroke: var(--meteor-1); stroke-dasharray: 12 300; stroke-dashoffset: 13; filter: drop-shadow(0 0 5px var(--meteor-1)); animation: step-light 6.4s linear calc(var(--i) * 1.6s + 2.4s) infinite backwards paused; }
 .is-seen .steps__light { animation-play-state: running; }
 @keyframes step-light { 0% { stroke-dashoffset: 13; } 24%, 100% { stroke-dashoffset: -101; } }
 

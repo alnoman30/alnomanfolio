@@ -9,7 +9,8 @@
 
    draw(t) only depends on t (0 = nothing, duration = the finished panel), so the
    menu can play it, reverse it or turn around halfway (main.ts).
-   The gradient comes from --sheet-from, --sheet-to and --sheet-angle (styles/base.css).
+   The gradient comes from --sheet-from, --sheet-to and --sheet-angle, the meteors from
+   --meteor-1, -2 and -3 (styles/base.css): the same three colours as everywhere on the site.
 
    The page transition (page-cover.ts) uses the same drawing over the whole screen,
    with { cells: "page" }: its lines then lie exactly on the grid of the page.
@@ -35,9 +36,33 @@ const smooth = (n: number) => { const p = clamp(n); return p * p * (3 - 2 * p); 
 /** quick start, soft landing */
 const run = (n: number) => 1 - Math.pow(1 - clamp(n), 1.9);
 
-/* The meteors cross light and dark pages before the sheet is behind them, so they are a
-   strong periwinkle (--accent-deep), which reads on both. */
-const METEOR = "143, 128, 242";
+/** One kind of meteor: its colour as "r, g, b", and the light around its head */
+type Meteor = { colour: string; glow: HTMLCanvasElement };
+
+/** "#8eecf5" → "142, 236, 245" */
+function rgb(hex: string): string {
+  const h = hex.trim().replace("#", "");
+  const full = h.length < 6 ? [...h].map((c) => c + c).join("") : h;
+  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)).join(", ");
+}
+
+function makeMeteor(colour: string): Meteor {
+  const glow = document.createElement("canvas");
+  glow.width = glow.height = 64;
+  const g = glow.getContext("2d");
+  if (g) {
+    const light = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    light.addColorStop(0, `rgba(${colour}, 1)`);
+    light.addColorStop(0.12, `rgba(${colour}, 1)`);
+    light.addColorStop(0.2, `rgba(${colour}, .6)`);
+    light.addColorStop(0.5, `rgba(${colour}, .22)`);
+    light.addColorStop(1, `rgba(${colour}, 0)`);
+    g.fillStyle = light;
+    g.fillRect(0, 0, 64, 64);
+  }
+  return { colour, glow };
+}
+
 const LINE = "23, 23, 23"; // the quiet grid of the finished sheet, same as --sheet-line
 /* Where the header is, in px: the name next to the memoji, and the menu button */
 const HEADER = { left: 110, right: 60, y: 44 };
@@ -60,22 +85,9 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
   let hWait: number[] = [];
   let paint: CanvasGradient | string = "#ffffff";
   let flash = "#b9fbc0"; // a cell lights up in the stronger colour of the gradient while it fills
+  let kinds: Meteor[] = []; // made from the CSS colours in measure()
   let offset = 0; // from the left side of the screen to the sheet
   let last = 0;
-
-  const glow = document.createElement("canvas"); // the light around a meteor's head
-  glow.width = glow.height = 64;
-  const g = glow.getContext("2d");
-  if (g) {
-    const light = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    light.addColorStop(0, `rgba(${METEOR}, 1)`);
-    light.addColorStop(0.1, `rgba(${METEOR}, .8)`);
-    light.addColorStop(0.16, `rgba(${METEOR}, .34)`);
-    light.addColorStop(0.45, `rgba(${METEOR}, .12)`);
-    light.addColorStop(1, `rgba(${METEOR}, 0)`);
-    g.fillStyle = light;
-    g.fillRect(0, 0, 64, 64);
-  }
 
   /** The same picture as the CSS gradient --sheet, over the whole sheet */
   function sheetPaint(c: CanvasRenderingContext2D) {
@@ -88,6 +100,12 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
     flash = css.getPropertyValue("--sheet-to").trim() || flash;
     g.addColorStop(1, flash);
     return g;
+  }
+
+  function readMeteors() {
+    const css = getComputedStyle(sheet);
+    kinds = [["--meteor-1", "#8eecf5"], ["--meteor-2", "#98f5e1"], ["--meteor-3", "#b9fbc0"]]
+      .map(([name, or]) => makeMeteor(rgb(css.getPropertyValue(name).trim() || or)));
   }
 
   function measure() {
@@ -127,6 +145,7 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
     }
 
     paint = sheetPaint(ctx);
+    if (!kinds.length) readMeteors();
     offset = sheet.getBoundingClientRect().left;
 
     // a little different every time
@@ -143,21 +162,22 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
   const fill = (i: number, j: number, t: number) =>
     smooth((headV(i, t) - ys[j]) / ((h / rows) * 1.8)) * smooth((headH(j + 1, t) - (w - xs[i + 1])) / ((w / cols) * 1.8));
 
-  function meteor(c: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
+  function meteor(c: CanvasRenderingContext2D, m: Meteor, x0: number, y0: number, x1: number, y1: number) {
     const tail = c.createLinearGradient(x0, y0, x1, y1);
-    tail.addColorStop(0, `rgba(${METEOR}, 0)`);
-    tail.addColorStop(0.55, `rgba(${METEOR}, .5)`);
-    tail.addColorStop(1, `rgba(${METEOR}, 1)`);
+    tail.addColorStop(0, `rgba(${m.colour}, 0)`);
+    tail.addColorStop(0.55, `rgba(${m.colour}, .8)`);
+    tail.addColorStop(1, `rgba(${m.colour}, 1)`);
     c.fillStyle = tail;
     if (x0 === x1) c.fillRect(x0 - 0.25, y0, 1.5, y1 - y0);
     else c.fillRect(x1, y0 - 0.25, x0 - x1, 1.5);
-    c.drawImage(glow, x1 - 22, y1 - 22, 45, 45);
+    c.drawImage(m.glow, x1 - 22, y1 - 22, 45, 45);
   }
 
   function draw(t: number) {
     last = t;
-    if (!ctx || !w) return;
+    if (!ctx || !w || !kinds.length) return;
     const c = ctx;
+    const kindOf = (line: number) => kinds[line % kinds.length];
     c.clearRect(0, 0, w, h);
     if (t <= 0) return;
 
@@ -185,15 +205,14 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
       c.globalAlpha = 1;
     }
 
-    /* 2. the lines left behind: periwinkle while they are drawn, then as quiet as on the page */
+    /* 2. the lines left behind: in the colour of their meteor while they are drawn, then as quiet as on the page */
     const settle = smooth((t - duration * 0.55) / (duration * 0.45));
-    const grid = (colour: string) => {
-      c.fillStyle = colour;
-      for (let i = 1; i < cols; i++) c.fillRect(xs[i], 0, 1, Math.min(h, headV(i, t)));
-      for (let j = 1; j < rows; j++) { const to = Math.min(w, headH(j, t)); c.fillRect(w - to, ys[j], to, 1); }
+    const grid = (colour: (line: number) => string) => {
+      for (let i = 1; i < cols; i++) { c.fillStyle = colour(i); c.fillRect(xs[i], 0, 1, Math.min(h, headV(i, t))); }
+      for (let j = 1; j < rows; j++) { const to = Math.min(w, headH(j, t)); c.fillStyle = colour(j); c.fillRect(w - to, ys[j], to, 1); }
     };
-    grid(`rgba(${LINE}, .08)`);
-    if (settle < 1) grid(`rgba(${METEOR}, ${(0.5 * (1 - settle)).toFixed(3)})`);
+    grid(() => `rgba(${LINE}, .08)`);
+    if (settle < 1) grid((line) => `rgba(${kindOf(line).colour}, ${(0.8 * (1 - settle)).toFixed(3)})`);
     c.fillStyle = `rgba(${LINE}, .14)`; // the left edge of the panel
     c.fillRect(0, 0, 1, Math.min(h, headV(0, t)));
 
@@ -201,11 +220,11 @@ export function createMenuGrid(sheet: HTMLElement, canvas: HTMLCanvasElement, { 
     if (done) return;
     for (let i = 0; i < cols; i++) {
       const y = headV(i, t);
-      if (y > 0 && y - TAIL < h) meteor(c, xs[i], y - TAIL, xs[i], y);
+      if (y > 0 && y - TAIL < h) meteor(c, kindOf(i), xs[i], y - TAIL, xs[i], y);
     }
     for (let j = 1; j < rows; j++) {
       const x = w - headH(j, t);
-      if (x < w && x + TAIL > 0) meteor(c, x + TAIL, ys[j], x, ys[j]);
+      if (x < w && x + TAIL > 0) meteor(c, kindOf(j), x + TAIL, ys[j], x, ys[j]);
     }
   }
 

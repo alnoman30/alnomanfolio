@@ -77,7 +77,7 @@ Create `app/<name>/page.tsx` (copy an existing one), add a line to `lib/pages.ts
 
 ## License
  
-Code: [MIT](LICENSE). Fonts (Inter Tight, Marcellus for the two big names, JetBrains Mono for code in the tools): SIL Open Font License 1.1. Photos, screenshots and written content © Abdullah Al Noman, not for reuse.
+Code: [MIT](LICENSE). Fonts (Inter Tight, Marcellus for the two big names and the marquee, JetBrains Mono for code in the tools): SIL Open Font License 1.1. Photos, screenshots and written content © Abdullah Al Noman, not for reuse.
  
 ## Contact
  

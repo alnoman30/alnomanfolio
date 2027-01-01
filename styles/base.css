@@ -5,7 +5,7 @@
 
 /* ---------- Fonts (self-hosted from Google Fonts) ---------- */
 @font-face { font-family: "Inter Tight"; src: url("/assets/fonts/inter-tight-var.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
-/* only the big name in the hero and the footer */
+/* the big name in the hero and the footer, and the marquee */
 @font-face { font-family: "Marcellus"; src: url("/assets/fonts/marcellus-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 /* code inside the tools (/tools/…); only downloaded on those pages */
 @font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-var.woff2") format("woff2-variations"); font-weight: 100 800; font-display: swap; }
@@ -64,7 +64,7 @@
   --memo-ice: radial-gradient(120% 120% at 50% 12%, var(--porcelain) 0%, #dfe3ff 34%, var(--periwinkle) 78%, var(--periwinkle) 100%); /* circle behind the memoji: header and dialog */
 
   /* Type: Inter Tight everywhere. Only the two big names, in the hero and the footer,
-     are set in Marcellus (--f-name) */
+     and the marquee under the hero are set in Marcellus (--f-name) */
   --f-body: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-head: var(--f-body);
   --f-name: "Marcellus", Georgia, "Times New Roman", serif;
@@ -95,7 +95,10 @@
 }
 
 /* ---------- Reset & base ---------- */
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; }
+html {
+  -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px;
+  scrollbar-color: var(--accent) var(--charcoal); /* thumb, track */
+}
 html:not(.lenis) { scroll-behavior: smooth; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

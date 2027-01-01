@@ -696,48 +696,44 @@ export function initMain(): void {
      there is no scroll-driven page colour change any more. */
 
   /* ---------- about statement: letter-by-letter fill + photo reveal on scroll ----------
-     Split into words + characters. Every character starts faint (opacity .2)
-     and turns solid one after another as the paragraph scrolls through the
-     viewport (scrubbed, so scrolling back up fades them again).
-     - characters, not whole words: at 66px a whole word switching on reads
-       as a jump; a short run of letters fading together reads as a sweep
+     Every letter starts faint and turns solid one after another while the paragraph
+     travels up the screen (scrubbed, so scrolling back up fades them again).
+     - the fill uses the whole way up, from the bottom edge to below the header: over a
+       shorter way this short text is full after three turns of the wheel
+     - scrub 1: after a fast flick the letters still take a second to catch up, so the
+       sweep is seen
      - opacity, not colour: no colour maths and repaint on every frame
      - each letter fades over 10 letters' worth of scroll (duration 1,
        stagger .1), so the edge of the fill is a soft gradient
-     - the small photo inside the sentence sits on the same scrubbed
-       timeline: it opens (clip + scale + untilt) exactly when the fill
-       reaches it, and closes again when scrolling back up
-     - split only after the web fonts have loaded, so line breaks and the
-       ScrollTrigger start/end points don't move afterwards */
-  var faces = $$(".about__face");
-  var FACE_FROM = { clipPath: "inset(50% 50% 50% 50% round 30%)", scale: 0.4, rotate: -18 }; // CSS keeps its own -6deg tilt
-  var FACE_TO = { clipPath: "inset(0% 0% 0% 0% round 30%)", scale: 1, rotate: 0 };
-  faces.forEach(function (face) {
-    gsap.set(face, FACE_FROM);
-    var img = face.querySelector("img");
-    if (img) gsap.set(img, { scale: 1.6 });
-  });
-
-  if (typeof window.SplitText !== "undefined") {
+     - the photo pill is filled by the same sweep: the photo is uncovered from left
+       to right while the fill passes the pill
+     - split only after the web fonts have loaded, so the line breaks don't move
+       afterwards */
+  var FAINT = 0.16;
+  var PILL_EMPTY = { clipPath: "inset(0% 100% 0% 0%)", scale: 1.25 };
+  var PILL_FULL = { clipPath: "inset(0% 0% 0% 0%)", scale: 1 };
+  var canSplit = typeof window.SplitText !== "undefined";
+  if (canSplit) {
     gsap.registerPlugin(SplitText);
+    gsap.set("[data-split-color] .about__face img", PILL_EMPTY);
     var initStatementFill = function () {
       $$("[data-split-color]").forEach(function (el) {
         var split = SplitText.create(el, { type: "words,chars", wordsClass: "word", charsClass: "char" });
         var STEP = 0.1;
+        var PILL = 1.2; // the sweep takes as long over the pill as over 12 letters
         var tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 50%", scrub: 0.6 }
+          scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 36%", scrub: 1 }
         });
-        tl.fromTo(split.chars, { opacity: 0.2 }, { opacity: 1, duration: 1, ease: "none", stagger: STEP }, 0);
-
-        $$(".about__face", el).forEach(function (face) {
-          // start the reveal when the letters just before the photo start filling
-          var before = split.chars.filter(function (c) {
-            return c.compareDocumentPosition(face) & Node.DOCUMENT_POSITION_FOLLOWING;
-          }).length;
-          var at = Math.max(0, before - 3) * STEP;
-          var img = face.querySelector("img");
-          tl.fromTo(face, FACE_FROM, Object.assign({ duration: 1.6, ease: "power3.out" }, FACE_TO), at);
-          if (img) tl.fromTo(img, { scale: 1.6 }, { scale: 1, duration: 1.9, ease: "power3.out" }, at);
+        var at = 0;
+        var faces = $$(".about__face", el);
+        split.chars.forEach(function (c) {
+          // a pill between the last letter and this one: fill it first, then go on
+          while (faces.length && faces[0].compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            tl.fromTo(faces.shift().querySelector("img"), PILL_EMPTY, Object.assign({ duration: PILL, ease: "none" }, PILL_FULL), at);
+            at += PILL;
+          }
+          tl.fromTo(c, { opacity: FAINT }, { opacity: 1, duration: 1, ease: "none" }, at);
+          at += STEP;
         });
       });
       ScrollTrigger.refresh();
@@ -745,18 +741,6 @@ export function initMain(): void {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(initStatementFill);
     else initStatementFill();
   }
-
-  /* photos outside a split statement (or if SplitText is missing): one-off
-     clip reveal when they come into view */
-  faces.forEach(function (face) {
-    if (face.closest("[data-split-color]") && typeof window.SplitText !== "undefined") return;
-    var img = face.querySelector("img");
-    whenVisible(face, function (d) {
-      var tl = gsap.timeline({ delay: (d || 0) + 0.15 });
-      tl.to(face, Object.assign({ duration: 1.1, ease: "expo.out", clearProps: "clipPath,scale,rotate" }, FACE_TO), 0);
-      if (img) tl.to(img, { scale: 1, duration: 1.4, ease: "expo.out", clearProps: "scale" }, 0);
-    }, 0.85);
-  });
 
   /* ---------- counters ---------- */
   // The real number stays in the HTML. It only drops to 0 at the moment the

@@ -11,7 +11,7 @@ export default function About() {
       <p className="about__statement" data-split-color="">
         {"I'm Abdullah Al Noman "}
         <span className="about__face">
-          <img src="/assets/images/gallery/abdullah-al-noman-mirror-selfie.webp" alt="" width="240" height="240" loading="lazy" />
+          <img src="/assets/images/noman-about-pill.webp" alt="" width="648" height="240" loading="lazy" />
         </span>
         , a web developer from Dhaka who builds fast websites and web apps, and uses AI tools to ship them quicker.
       </p>

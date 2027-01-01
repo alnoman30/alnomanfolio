@@ -40,14 +40,14 @@ export const metadata: Metadata = {
     description: SOCIAL_DESC,
     images: [{ url: OG_IMAGE, alt: "Abdullah Al Noman, web developer in Dhaka, Bangladesh" }],
   },
-  // the memoji on one solid colour (--periwinkle), square; after changing a file raise the number after ?v=
+  // the N of the hero name (Marcellus) in charcoal on --tea-green, square; after changing a file raise the number after ?v=
   icons: {
     icon: [
-      { url: "/assets/images/favicon/favicon-512.png?v=4", type: "image/png", sizes: "512x512" },
-      { url: "/assets/images/favicon/favicon.ico?v=4", sizes: "any" },
-      { url: "/assets/images/favicon/favicon-32.png?v=4", type: "image/png", sizes: "32x32" },
+      { url: "/assets/images/favicon/favicon-512.png?v=5", type: "image/png", sizes: "512x512" },
+      { url: "/assets/images/favicon/favicon.ico?v=5", sizes: "any" },
+      { url: "/assets/images/favicon/favicon-32.png?v=5", type: "image/png", sizes: "32x32" },
     ],
-    apple: [{ url: "/assets/images/favicon/favicon-180.png?v=4", sizes: "180x180" }],
+    apple: [{ url: "/assets/images/favicon/favicon-180.png?v=5", sizes: "180x180" }],
   },
 };
 

@@ -10,7 +10,7 @@
    ========================================================================= */
 import { onWindowLoad } from "./ready";
 
-const DELAY_MS = 15000; // time on the site before it opens
+const DELAY_MS = 90000; // time on the site before it opens
 const PRELOAD_MS = 6000; // the photo and the font are fetched this long before that
 const SETTLE_MS = 1500; // the least time on a new page before it opens there
 const RETRY_MS = 1000; // visitor is busy: look again after this

@@ -1,6 +1,6 @@
 /* =========================================================================
-   Howdy popup · opens by itself, 15 seconds after someone enters the site.
-   - the 15 seconds run on from page to page, they do not start again
+   Howdy popup · opens by itself, 30 seconds after someone enters the site.
+   - the 30 seconds run on from page to page, they do not start again
    - once per visit: after it has been shown it stays away until the
      browser tab is closed (sessionStorage)
    - it waits while the visitor is busy: menu, calendar, chat, an open photo,
@@ -10,7 +10,7 @@
    ========================================================================= */
 import { onWindowLoad } from "./ready";
 
-const DELAY_MS = 90000; // time on the site before it opens
+const DELAY_MS = 30000; // time on the site before it opens
 const PRELOAD_MS = 6000; // the photo and the font are fetched this long before that
 const SETTLE_MS = 1500; // the least time on a new page before it opens there
 const RETRY_MS = 1000; // visitor is busy: look again after this
